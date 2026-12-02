@@ -50,14 +50,17 @@ export default function ClientHome() {
       </div>
 
       <div className="px-6 pt-4">
-        <Link to="/categoria/hogar" className="flex items-center gap-3 rounded-pill bg-navy px-4 py-2">
+        <Link
+          to="/categoria/hogar"
+          className="flex items-center gap-3 rounded-pill bg-gradient-to-r from-[#052c7c] to-[#052361] px-4 py-2"
+        >
           <img src={lupaIcon} alt="" className="h-[50px] w-[50px] shrink-0" />
           <span className="font-tech text-base text-cream">¿Qué necesitás resolver hoy?</span>
         </Link>
       </div>
 
-      <section className="px-6 pt-6">
-        <p className="mb-2 font-logo text-2xl font-normal text-[#070f33] dark:text-cream">categorías</p>
+      <section className="px-6 pt-4">
+        <p className="mb-1 font-logo text-2xl font-normal text-[#070f33] dark:text-cream">categorías</p>
         <div className="grid grid-cols-2 gap-3">
           {oficios.map((sp) => (
             <Link key={sp.id} to={`/categoria/${hogar.id}/${sp.id}`}>
@@ -70,8 +73,8 @@ export default function ClientHome() {
         </div>
       </section>
 
-      <section className="px-6 pt-6">
-        <p className="mb-2 font-logo text-2xl font-normal text-[#070f33] dark:text-cream">cerca tuyo ahora</p>
+      <section className="px-6 pt-4">
+        <p className="mb-1 font-logo text-2xl font-normal text-[#070f33] dark:text-cream">cerca tuyo ahora</p>
 
         {isLoading && <p className="font-tech text-sm text-navy/40 dark:text-cream/40">Buscando profesionales...</p>}
         {!isLoading && !nearby?.length && (
