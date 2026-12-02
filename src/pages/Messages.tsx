@@ -4,6 +4,16 @@ import { Avatar } from "@/components/ui/Avatar";
 import { useAuth } from "@/context/AuthContext";
 import { useConversationsList } from "@/hooks/useConversationsList";
 
+// "Hace cuánto" del último mensaje (al lado del nombre, pedido de
+// Natalia) — en días para no quedar desactualizado con el tiempo.
+function lastMessageLabel(lastMessageAt: string | null): string | null {
+  if (!lastMessageAt) return null;
+  const days = Math.floor((Date.now() - new Date(lastMessageAt).getTime()) / (24 * 60 * 60 * 1000));
+  if (days <= 0) return "Hoy";
+  if (days === 1) return "Ayer";
+  return `${days} días`;
+}
+
 export default function Messages({ mode }: { mode: "client" | "provider" }) {
   const { profile } = useAuth();
   const { data: conversations, isLoading } = useConversationsList(profile?.id);
@@ -24,7 +34,12 @@ export default function Messages({ mode }: { mode: "client" | "provider" }) {
               <span className="flex-1 font-caption text-base font-bold text-cream">
                 {c.other_name ?? "Conversación"}
               </span>
-              {c.archived && <span className="font-tech text-xs text-cream/50">Finalizada</span>}
+              <div className="flex flex-col items-end gap-0.5">
+                {lastMessageLabel(c.last_message_at) && (
+                  <span className="font-tech text-xs text-cream/50">{lastMessageLabel(c.last_message_at)}</span>
+                )}
+                {c.archived && <span className="font-tech text-xs text-cream/50">Finalizada</span>}
+              </div>
             </div>
           </Link>
         ))}

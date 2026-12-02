@@ -3,7 +3,7 @@
 // conversación de demo entre el invitado (cliente) y Juan Pérez
 // (mock-plomeria, ver mockProviders.ts), con una solicitud ya aceptada
 // para que la tarjeta pineada del chat tenga contenido.
-import juanperezAvatar from "@/assets/avatars/juanperez.webp";
+import juanperezAvatar from "@/assets/avatars/juanperez.png";
 import { GUEST_PROFILE_ID } from "@/context/AuthContext";
 import type { Conversation, Message, ServiceRequest } from "@/types/database";
 
@@ -24,8 +24,8 @@ export const mockServiceRequest: ServiceRequest = {
   scheduled_for: null,
   attempt_count: 1,
   max_attempts: 3,
-  requested_at: "2026-12-02T10:00:00.000Z",
-  responded_at: "2026-12-02T10:02:00.000Z",
+  requested_at: "2026-11-28T10:00:00.000Z",
+  responded_at: "2026-11-28T10:02:00.000Z",
   completed_at: null,
   closed_at: null,
   created_at: "2026-12-02T10:00:00.000Z"
@@ -37,7 +37,7 @@ export const mockConversation: Conversation = {
   client_id: GUEST_PROFILE_ID,
   provider_id: MOCK_PROVIDER_ID,
   archived: false,
-  created_at: "2026-12-02T10:02:00.000Z"
+  created_at: "2026-11-28T10:02:00.000Z"
 };
 
 export const mockConversationParties = {
@@ -51,28 +51,28 @@ const initialMockMessages: Message[] = [
     conversation_id: MOCK_CONVERSATION_ID,
     sender_id: GUEST_PROFILE_ID,
     body: "Hola Juan, gracias por aceptar. Es una pérdida debajo de la pileta de la cocina.",
-    created_at: "2026-12-02T10:03:00.000Z"
+    created_at: "2026-11-28T10:03:00.000Z"
   },
   {
     id: "mock-message-2",
     conversation_id: MOCK_CONVERSATION_ID,
     sender_id: MOCK_PROVIDER_ID,
     body: "Hola! Dale, puedo pasar hoy a la tarde. ¿Hace mucho que pierde?",
-    created_at: "2026-12-02T10:04:00.000Z"
+    created_at: "2026-11-28T10:04:00.000Z"
   },
   {
     id: "mock-message-3",
     conversation_id: MOCK_CONVERSATION_ID,
     sender_id: GUEST_PROFILE_ID,
     body: "Desde ayer a la noche, es goteo lento pero no para.",
-    created_at: "2026-12-02T10:05:00.000Z"
+    created_at: "2026-11-28T10:05:00.000Z"
   },
   {
     id: "mock-message-4",
     conversation_id: MOCK_CONVERSATION_ID,
     sender_id: MOCK_PROVIDER_ID,
     body: "Perfecto, llevo lo necesario para revisar la conexión del sifón. Te aviso cuando salga.",
-    created_at: "2026-12-02T10:06:00.000Z"
+    created_at: "2026-11-28T10:06:00.000Z"
   }
 ];
 
