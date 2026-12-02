@@ -62,9 +62,9 @@ export default function ProviderProfile() {
       </div>
 
       {!isActive ? (
-        <div className="mt-6 rounded-2xl border-2 border-navy/15 dark:border-cream/15 bg-cream dark:bg-navy-dark p-4">
-          <h2 className="font-rounded font-bold text-navy dark:text-cream">Activar modo prestador</h2>
-          <p className="mt-1 font-tech text-sm text-navy/60 dark:text-cream/60">
+        <div className="mt-6 rounded-2xl bg-[#052c7c] p-4">
+          <h2 className="font-rounded font-bold text-cream">Activar modo prestador</h2>
+          <p className="mt-1 font-tech text-sm text-cream/60">
             Especialidad: Plomería (categoría Hogar) — la única disponible en este MVP.
           </p>
           <textarea
@@ -72,13 +72,13 @@ export default function ProviderProfile() {
             value={bio}
             onChange={(e) => setBio(e.target.value)}
             rows={3}
-            className="mt-3 w-full rounded-xl border-2 border-navy/15 dark:border-cream/15 bg-cream dark:bg-navy-dark px-4 py-3 font-tech text-sm text-navy dark:text-cream"
+            className="mt-3 w-full rounded-xl border-2 border-cream/20 bg-transparent px-4 py-3 font-tech text-sm text-cream placeholder:text-cream/40"
           />
           <input
             placeholder="Zona de trabajo"
             value={workZone}
             onChange={(e) => setWorkZone(e.target.value)}
-            className="mt-3 w-full rounded-xl border-2 border-navy/15 dark:border-cream/15 bg-cream dark:bg-navy-dark px-4 py-3 font-tech text-sm text-navy dark:text-cream"
+            className="mt-3 w-full rounded-xl border-2 border-cream/20 bg-transparent px-4 py-3 font-tech text-sm text-cream placeholder:text-cream/40"
           />
           <Button className="mt-4 w-full" onClick={handleActivate} disabled={activate.isPending}>
             {activate.isPending ? "Activando..." : "Activar modo prestador"}
@@ -86,17 +86,17 @@ export default function ProviderProfile() {
         </div>
       ) : (
         <>
-          <div className="mt-4 flex items-center gap-2.5">
-            <Avatar name={profile.full_name} src={profile.avatar_url} size="md" />
+          <div className="mt-4 flex items-center gap-3 rounded-2xl bg-[#052c7c] p-4">
+            <Avatar name={profile.full_name} src={profile.avatar_url} size="xl" />
             <div className="flex-1">
-              <p className="font-caption text-sm font-semibold text-navy dark:text-cream">{profile.full_name}</p>
-              <p className="font-tech text-xs text-navy/50 dark:text-cream/50">{details?.bio ? "Prestador activo" : "Completá tu perfil"}</p>
+              <p className="font-caption text-sm font-bold text-cream">{profile.full_name}</p>
+              <p className="font-tech text-xs text-cream/60">{details?.bio ? "Prestador activo" : "Completá tu perfil"}</p>
             </div>
           </div>
 
-          <div className="mt-4 rounded-xl border-2 border-navy/15 dark:border-cream/15 bg-cream dark:bg-navy-dark px-3 py-1">
+          <div className="mt-3 rounded-xl bg-[#052c7c] px-3 py-1">
             <div className="flex items-center justify-between py-2">
-              <span className="flex items-center gap-1.5 font-tech text-xs text-navy dark:text-cream">
+              <span className="flex items-center gap-1.5 font-caption text-base text-cream">
                 <Icon name="fingerprint" className="text-sm text-green-functional" />
                 Identidad verificada
               </span>
@@ -106,9 +106,9 @@ export default function ProviderProfile() {
                 <Badge tone="warning">Pendiente</Badge>
               )}
             </div>
-            <div className="h-px bg-navy/10 dark:bg-cream/10" />
+            <div className="h-px bg-cream/10" />
             <div className="flex items-center justify-between py-2">
-              <span className="flex items-center gap-1.5 font-tech text-xs text-navy dark:text-cream">
+              <span className="flex items-center gap-1.5 font-caption text-base text-cream">
                 <Icon name="file-invoice" className="text-sm text-amber-700" />
                 Situación fiscal
               </span>
@@ -120,7 +120,7 @@ export default function ProviderProfile() {
             </div>
           </div>
 
-          <p className="mb-1 mt-4 font-logo text-2xl font-normal text-[#070f33] dark:text-cream">Especialidades</p>
+          <p className="mb-1 mt-6 font-logo text-2xl font-normal text-[#070f33] dark:text-cream">Especialidades</p>
           <div className="flex flex-wrap gap-1.5">
             {details?.specialties?.map((s) => (
               <span key={s} className="rounded-pill bg-navy px-3 py-1.5 font-tech text-xs capitalize text-cream">
@@ -129,53 +129,49 @@ export default function ProviderProfile() {
             ))}
           </div>
 
-          <div className="mt-4 flex items-center justify-between rounded-xl border-2 border-navy/15 dark:border-cream/15 bg-cream dark:bg-navy-dark px-3 py-2.5">
-            <span className="flex items-center gap-1.5 font-tech text-xs text-navy dark:text-cream">
-              <Icon name="map-pin" className="text-sm text-navy dark:text-cream" />
-              Zona de trabajo
-            </span>
-            <span className="font-tech text-xs text-navy/50 dark:text-cream/50">{details?.work_zone || "No configurado"}</span>
-          </div>
+          <div className="mt-3 divide-y divide-cream/10 rounded-xl bg-[#052c7c]">
+            <div className="flex items-center justify-between px-3 py-3">
+              <span className="flex items-center gap-1.5 font-caption text-base text-cream">
+                <Icon name="map-pin" className="text-cream" />
+                Zona de trabajo
+              </span>
+              <span className="font-tech text-xs text-cream/60">{details?.work_zone || "No configurado"}</span>
+            </div>
 
-          <div className="mt-2 flex items-center justify-between rounded-xl border-2 border-navy/15 dark:border-cream/15 bg-cream dark:bg-navy-dark px-3 py-2.5">
-            <span className="flex items-center gap-1.5 font-tech text-xs text-navy dark:text-cream">
-              <Icon name="clock" className="text-sm text-navy dark:text-cream" />
-              Horarios habituales
-            </span>
-            <span className="font-tech text-xs text-navy/50 dark:text-cream/50">No configurado</span>
-          </div>
+            <div className="flex items-center justify-between px-3 py-3">
+              <span className="flex items-center gap-1.5 font-caption text-base text-cream">
+                <Icon name="clock" className="text-cream" />
+                Horarios habituales
+              </span>
+              <span className="font-tech text-xs text-cream/60">No configurado</span>
+            </div>
 
-          <Link to="/prestador/suscripcion">
-            <div className="mt-2 flex items-center justify-between rounded-xl border-2 border-navy/15 dark:border-cream/15 bg-cream dark:bg-navy-dark px-3 py-2.5">
-              <span className="flex items-center gap-1.5 font-tech text-xs text-navy dark:text-cream">
-                <Icon name="credit-card" className="text-sm text-navy dark:text-cream" />
+            <Link to="/prestador/suscripcion" className="flex items-center justify-between px-3 py-3">
+              <span className="flex items-center gap-1.5 font-caption text-base text-cream">
+                <Icon name="credit-card" className="text-cream" />
                 Suscripción
               </span>
-              <span className="font-tech text-xs text-navy/50 dark:text-cream/50">
+              <span className="font-tech text-xs text-cream/60">
                 {subscription ? (subscription.status === "activa" ? "Activa" : subscription.status.replace("_", " ")) : "Sin activar"}
               </span>
-            </div>
-          </Link>
+            </Link>
 
-          <Link to="/ayuda">
-            <div className="mt-2 flex items-center justify-between rounded-xl border-2 border-navy/15 dark:border-cream/15 bg-cream dark:bg-navy-dark px-3 py-2.5">
-              <span className="flex items-center gap-1.5 font-tech text-xs text-navy dark:text-cream">
-                <Icon name="help-circle" className="text-sm text-navy dark:text-cream" />
+            <Link to="/ayuda" className="flex items-center justify-between px-3 py-3">
+              <span className="flex items-center gap-1.5 font-caption text-base text-cream">
+                <Icon name="help-circle" className="text-cream" />
                 Ayuda y soporte
               </span>
-              <Icon name="chevron-right" className="text-sm text-navy/30 dark:text-cream/30" />
-            </div>
-          </Link>
+              <Icon name="chevron-right" className="text-cream/40" />
+            </Link>
 
-          <Link to="/terminos">
-            <div className="mt-2 flex items-center justify-between rounded-xl border-2 border-navy/15 dark:border-cream/15 bg-cream dark:bg-navy-dark px-3 py-2.5">
-              <span className="flex items-center gap-1.5 font-tech text-xs text-navy dark:text-cream">
-                <Icon name="file-text" className="text-sm text-navy dark:text-cream" />
+            <Link to="/terminos" className="flex items-center justify-between px-3 py-3">
+              <span className="flex items-center gap-1.5 font-caption text-base text-cream">
+                <Icon name="file-text" className="text-cream" />
                 Términos y política de privacidad
               </span>
-              <Icon name="chevron-right" className="text-sm text-navy/30 dark:text-cream/30" />
-            </div>
-          </Link>
+              <Icon name="chevron-right" className="text-cream/40" />
+            </Link>
+          </div>
 
           <p className="mb-1 mt-6 font-logo text-2xl font-normal text-[#070f33] dark:text-cream">Trabajos realizados</p>
           <div className="flex gap-2">

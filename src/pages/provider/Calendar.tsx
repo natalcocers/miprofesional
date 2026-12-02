@@ -1,20 +1,23 @@
 import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { TabBar } from "@/components/layout/TabBar";
+import { Icon } from "@/components/ui/Icon";
 import { useAuth } from "@/context/AuthContext";
 import { useProviderAgenda } from "@/hooks/useServiceRequests";
 
 const dayLabels = ["D", "L", "M", "M", "J", "V", "S"];
 
-function startOfWeek(date: Date) {
-  const d = new Date(date);
-  d.setHours(0, 0, 0, 0);
-  d.setDate(d.getDate() - d.getDay());
-  return d;
+function startOfMonth(date: Date) {
+  return new Date(date.getFullYear(), date.getMonth(), 1);
+}
+
+function addMonths(date: Date, amount: number) {
+  return new Date(date.getFullYear(), date.getMonth() + amount, 1);
 }
 
 // Calendario del prestador (mapa de UX sección 8, docs/promatch_calendario_prestador_mockup.html).
-// Muestra los turnos confirmados reales (service_requests agendados y
+// Vista mensual (pedido de Natalia) en vez de la tira semanal original —
+// muestra los turnos confirmados reales (service_requests agendados y
 // aceptados) del día elegido. Sin franjas de "disponibilidad base"
 // dibujadas todavía: ese dato viviría en un horario semanal recurrente que
 // este MVP no modela (solo hay bio/zona de trabajo en provider_details) —
@@ -23,16 +26,23 @@ export default function ProviderCalendar() {
   const navigate = useNavigate();
   const { profile } = useAuth();
   const [selected, setSelected] = useState(() => new Date());
-  const weekStart = useMemo(() => startOfWeek(selected), [selected]);
-  const week = useMemo(
-    () => Array.from({ length: 7 }, (_, i) => new Date(weekStart.getTime() + i * 86400000)),
-    [weekStart]
-  );
+  const [viewDate, setViewDate] = useState(() => startOfMonth(new Date()));
+
+  const monthCells = useMemo(() => {
+    const firstWeekday = viewDate.getDay();
+    const totalDays = new Date(viewDate.getFullYear(), viewDate.getMonth() + 1, 0).getDate();
+    const cells: (Date | null)[] = Array.from({ length: firstWeekday }, () => null);
+    for (let d = 1; d <= totalDays; d++) cells.push(new Date(viewDate.getFullYear(), viewDate.getMonth(), d));
+    return cells;
+  }, [viewDate]);
 
   const { data: agenda } = useProviderAgenda(profile?.id);
 
   const sameDay = (a: Date, b: Date) =>
     a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+
+  const today = new Date();
+  const monthLabel = viewDate.toLocaleDateString("es-AR", { month: "long", year: "numeric" });
 
   const dayAppointments = (agenda ?? [])
     .filter((r) => r.scheduled_for && sameDay(new Date(r.scheduled_for), selected))
@@ -48,35 +58,58 @@ export default function ProviderCalendar() {
     <div className="min-h-screen bg-cream dark:bg-navy-dark px-6 pb-24 pt-10">
       <h1 className="mb-4 font-logo text-4xl font-normal text-[#070f33] dark:text-cream">mi calendario</h1>
 
-      <div className="flex justify-between">
-        {week.map((day) => {
-          const isSelected = sameDay(day, selected);
-          const isPast = day < startOfWeek(new Date());
-          return (
+      <div className="flex items-center justify-between">
+        <button onClick={() => setViewDate((d) => addMonths(d, -1))} aria-label="Mes anterior">
+          <Icon name="chevron-left" className="text-lg text-navy dark:text-cream" />
+        </button>
+        <p className="font-rounded text-sm font-bold text-navy dark:text-cream">
+          {monthLabel.charAt(0).toUpperCase() + monthLabel.slice(1)}
+        </p>
+        <button onClick={() => setViewDate((d) => addMonths(d, 1))} aria-label="Mes siguiente">
+          <Icon name="chevron-right" className="text-lg text-navy dark:text-cream" />
+        </button>
+      </div>
+
+      <div className="mt-3 grid grid-cols-7 gap-1.5">
+        {dayLabels.map((label, i) => (
+          <span key={i} className="text-center font-tech text-[10px] text-navy/40 dark:text-cream/40">
+            {label}
+          </span>
+        ))}
+      </div>
+
+      <div className="mt-1 grid grid-cols-7 gap-1.5">
+        {monthCells.map((day, i) =>
+          day ? (
             <button
               key={day.toISOString()}
               onClick={() => setSelected(day)}
-              className="flex flex-col items-center gap-0.5"
+              className={`relative flex aspect-square flex-col items-center justify-center rounded-xl ${
+                sameDay(day, selected) ? "bg-navy" : sameDay(day, today) ? "bg-navy/10 dark:bg-cream/10" : ""
+              }`}
             >
-              <span className={`font-tech text-[10px] ${isSelected ? "font-bold text-accent" : "text-navy/40 dark:text-cream/40"}`}>
-                {dayLabels[day.getDay()]}
-              </span>
               <span
-                className={`relative flex h-7 w-7 items-center justify-center rounded-full font-tech text-xs ${
-                  isSelected ? "bg-navy text-cream" : isPast ? "text-navy/30 dark:text-cream/30" : "text-navy dark:text-cream"
+                className={`font-rounded text-sm font-bold ${
+                  sameDay(day, selected)
+                    ? "text-cream"
+                    : day < new Date(today.getFullYear(), today.getMonth(), today.getDate())
+                      ? "text-navy/30 dark:text-cream/30"
+                      : "text-navy dark:text-cream"
                 }`}
               >
                 {day.getDate()}
-                {urgentDays.has(day.toDateString()) && (
-                  <span className="absolute -bottom-1 left-1/2 h-[3px] w-[3px] -translate-x-1/2 rounded-full bg-orange" />
-                )}
               </span>
+              {urgentDays.has(day.toDateString()) && (
+                <span className="absolute bottom-1 h-[3px] w-[3px] rounded-full bg-orange" />
+              )}
             </button>
-          );
-        })}
+          ) : (
+            <span key={i} />
+          )
+        )}
       </div>
 
-      <div className="mt-6 flex items-center gap-1.5">
+      <div className="mt-4 flex items-center gap-1.5">
         <span className="h-2 w-2 rounded-sm bg-accent" />
         <span className="font-tech text-[10px] text-navy/50 dark:text-cream/50">Turno confirmado</span>
       </div>
