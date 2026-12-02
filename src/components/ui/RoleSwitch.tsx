@@ -10,7 +10,7 @@ import { useCircleTransition, CIRCLE_TRANSITION_DURATION_MS } from "@/context/Ci
 // La píldora interna (el relleno accent) se desliza entre los dos
 // tramos según cuál está seleccionado, en vez de prender/apagar cada
 // botón por separado — pedido explícito de Natalia.
-const SEGMENT_WIDTH = 58;
+const SEGMENT_WIDTH = 66;
 
 export function RoleSwitch({ active }: { active: "client" | "provider" }) {
   const navigate = useNavigate();
@@ -34,7 +34,7 @@ export function RoleSwitch({ active }: { active: "client" | "provider" }) {
   }
 
   return (
-    <div className="relative flex h-10 items-center rounded-pill bg-navy p-1" style={{ width: SEGMENT_WIDTH * 2 + 8 }}>
+    <div className="relative flex h-[50px] items-center rounded-pill bg-navy p-1" style={{ width: SEGMENT_WIDTH * 2 + 8 }}>
       <div
         className="absolute inset-y-1 left-1 rounded-pill bg-accent transition-transform duration-200 ease-out"
         style={{ width: SEGMENT_WIDTH, transform: active === "provider" ? `translateX(${SEGMENT_WIDTH}px)` : "translateX(0)" }}
