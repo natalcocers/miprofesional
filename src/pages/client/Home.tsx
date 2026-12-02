@@ -48,9 +48,9 @@ export default function ClientHome() {
       </div>
 
       <div className="px-6 pt-4">
-        <Link to="/categoria/hogar" className="flex items-center gap-2 rounded-pill bg-accent px-4 py-2.5">
-          <Icon name="search" className="text-cream" />
-          <span className="font-tech text-sm text-cream/80">¿Qué necesitás resolver hoy?</span>
+        <Link to="/categoria/hogar" className="flex items-center gap-2 rounded-pill bg-navy px-4 py-2.5">
+          <img src="/icons/lupa.png" alt="" className="h-5 w-5" />
+          <span className="font-tech text-sm text-cream">¿Qué necesitás resolver hoy?</span>
         </Link>
       </div>
 
@@ -59,7 +59,7 @@ export default function ClientHome() {
         <div className="grid grid-cols-2 gap-3">
           {oficios.map((sp) => (
             <Link key={sp.id} to={`/categoria/${hogar.id}/${sp.id}`}>
-              <div className="flex items-center gap-3 rounded-2xl bg-accent px-4 py-4 hover:brightness-110">
+              <div className="flex items-center gap-3 rounded-2xl bg-navy px-4 py-4 hover:brightness-110">
                 <Icon name={sp.icon} className="text-2xl text-cream" />
                 <span className="font-caption text-base font-bold text-cream">{sp.label}</span>
               </div>
