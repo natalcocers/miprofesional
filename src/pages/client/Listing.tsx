@@ -43,27 +43,26 @@ export default function ClientListing() {
       <BackHeader label="Categorías" to="/" />
       <h1 className="mb-3 mt-2 font-logo text-4xl font-normal text-[#070f33] dark:text-cream">{specialtyLabel(specialtyId)}</h1>
 
-      <div className="flex items-center justify-between gap-2">
-        <div className="flex gap-2 overflow-x-auto pb-1">
-          {filters.map((f) => {
-            const selected = activeFilters.includes(f);
-            return (
-              <button
-                key={f}
-                onClick={() => toggleFilter(f)}
-                className={`shrink-0 rounded-pill border-2 px-3.5 py-2 font-tech text-base ${
-                  selected
-                    ? "border-[#327af3] bg-navy text-[#327af3] dark:bg-cream dark:text-navy"
-                    : "border-navy/15 dark:border-cream/15 bg-cream dark:bg-navy-dark text-navy dark:text-cream"
-                }`}
-              >
-                {f}
-              </button>
-            );
-          })}
-        </div>
+      <div className="flex gap-2 overflow-x-auto pb-1">
+        {filters.map((f) => {
+          const selected = activeFilters.includes(f);
+          return (
+            <button
+              key={f}
+              onClick={() => toggleFilter(f)}
+              className={`shrink-0 rounded-pill border-2 px-3.5 py-2 font-tech text-base ${
+                selected
+                  ? "border-navy bg-navy text-cream dark:border-cream dark:bg-cream dark:text-navy"
+                  : "border-navy/15 dark:border-cream/15 bg-cream dark:bg-navy-dark text-navy dark:text-cream"
+              }`}
+            >
+              {f}
+            </button>
+          );
+        })}
+      </div>
 
-        <div className="flex shrink-0 gap-2">
+      <div className="mt-2 flex justify-end gap-2">
           <button
             onClick={() => setView("lista")}
             aria-pressed={view === "lista"}
@@ -84,7 +83,6 @@ export default function ClientListing() {
           >
             <Icon name="map-2" />
           </button>
-        </div>
       </div>
 
       <section className="mt-4 space-y-2.5">
