@@ -74,7 +74,7 @@ export default function ClientContact() {
   if (step === "modalidad") {
     return (
       <div className="min-h-screen bg-cream dark:bg-navy-dark px-6 pt-10">
-        <h1 className="font-rounded text-xl font-bold text-navy dark:text-cream">¿Ahora o agendado?</h1>
+        <h1 className="font-logo text-4xl font-normal text-[#070f33] dark:text-cream">¿Ahora o agendado?</h1>
         <div className="mt-6 space-y-3">
           <button
             onClick={() => {
@@ -110,7 +110,7 @@ export default function ClientContact() {
             {categoryLabel(specialtyId)} · {specialtyLabel(specialtyId)}
           </span>
         </button>
-        <h1 className="mb-4 mt-1 font-rounded text-lg font-bold text-navy dark:text-cream">¿Qué necesitás?</h1>
+        <h1 className="mb-4 mt-1 font-logo text-4xl font-normal text-[#070f33] dark:text-cream">¿Qué necesitás?</h1>
 
         <div className="flex flex-wrap gap-2">
           {reasonChips.map((chip) => {
