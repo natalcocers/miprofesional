@@ -10,7 +10,7 @@ import { useCircleTransition, CIRCLE_TRANSITION_DURATION_MS } from "@/context/Ci
 // La píldora interna (el relleno accent) se desliza entre los dos
 // tramos según cuál está seleccionado, en vez de prender/apagar cada
 // botón por separado — pedido explícito de Natalia.
-const SEGMENT_WIDTH = 68;
+const SEGMENT_WIDTH = 72;
 
 export function RoleSwitch({ active }: { active: "client" | "provider" }) {
   const navigate = useNavigate();
@@ -42,7 +42,7 @@ export function RoleSwitch({ active }: { active: "client" | "provider" }) {
       <button
         onClick={(e) => switchTo("client", e)}
         style={{ width: SEGMENT_WIDTH }}
-        className={clsx("relative z-10 font-rounded text-[11px] font-bold", active === "client" ? "text-cream" : "text-accent/60")}
+        className={clsx("relative z-10 font-rounded text-xs font-bold", active === "client" ? "text-cream" : "text-accent/60")}
       >
         Cliente
       </button>
@@ -50,7 +50,7 @@ export function RoleSwitch({ active }: { active: "client" | "provider" }) {
         onClick={(e) => switchTo("provider", e)}
         style={{ width: SEGMENT_WIDTH }}
         className={clsx(
-          "relative z-10 font-rounded text-[11px] font-bold",
+          "relative z-10 font-rounded text-xs font-bold",
           active === "provider" ? "text-cream" : "text-accent/60"
         )}
       >

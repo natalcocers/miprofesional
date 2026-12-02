@@ -24,11 +24,11 @@ export default function ClientHome() {
       <header className="flex items-center justify-between px-6 pt-10">
         <Link to="/perfil" className="flex items-center gap-1">
           <Avatar name={profile?.full_name || "Invitado"} src={profile?.avatar_url} size="lg" />
-          <span className="font-caption text-sm font-semibold text-navy dark:text-cream">
+          <span className="font-caption text-base font-semibold text-navy dark:text-cream">
             {profile?.full_name || "Invitado"}
           </span>
         </Link>
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-1">
           <NotificationBell />
           {profile?.is_provider_active && <RoleSwitch active="client" />}
         </div>
@@ -51,7 +51,7 @@ export default function ClientHome() {
       <div className="px-6 pt-4">
         <Link to="/categoria/hogar" className="flex items-center gap-3 rounded-pill bg-navy px-4 py-2">
           <img src="/icons/lupa.png" alt="" className="h-[50px] w-[50px] shrink-0" />
-          <span className="font-tech text-sm text-cream">¿Qué necesitás resolver hoy?</span>
+          <span className="font-tech text-base text-cream">¿Qué necesitás resolver hoy?</span>
         </Link>
       </div>
 

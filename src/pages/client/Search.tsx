@@ -19,7 +19,7 @@ export default function Search() {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Buscar un profesional por nombre"
-          className="flex-1 bg-transparent font-tech text-sm text-cream placeholder:text-cream/60 focus:outline-none"
+          className="flex-1 bg-transparent font-tech text-base text-cream placeholder:text-cream/60 focus:outline-none"
         />
       </div>
 
