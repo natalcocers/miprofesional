@@ -57,7 +57,7 @@ export default function ClientHome() {
       </div>
 
       <section className="px-6 pt-6">
-        <p className="mb-2 font-logo text-xl font-normal text-navy dark:text-cream">categorías</p>
+        <p className="mb-2 font-logo text-2xl font-normal text-navy dark:text-cream">categorías</p>
         <div className="grid grid-cols-2 gap-3">
           {oficios.map((sp) => (
             <Link key={sp.id} to={`/categoria/${hogar.id}/${sp.id}`}>
@@ -71,7 +71,7 @@ export default function ClientHome() {
       </section>
 
       <section className="px-6 pt-6">
-        <p className="mb-2 font-logo text-xl font-normal text-navy dark:text-cream">cerca tuyo ahora</p>
+        <p className="mb-2 font-logo text-2xl font-normal text-navy dark:text-cream">cerca tuyo ahora</p>
 
         {isLoading && <p className="font-tech text-sm text-navy/40 dark:text-cream/40">Buscando profesionales...</p>}
         {!isLoading && !nearby?.length && (
