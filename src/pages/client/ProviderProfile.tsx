@@ -37,7 +37,7 @@ export default function ProviderProfile() {
   return (
     <div className="min-h-screen bg-cream dark:bg-navy-dark pb-32">
       <div className="flex items-center justify-between px-6 pt-6">
-        <BackHeader label={categoryLabel(provider.specialties[0]) || "Profesional"} to="/" />
+        <BackHeader label={categoryLabel(provider.specialties[0]) || "Profesional"} />
         {profile && profile.id !== providerId && (
           <button
             onClick={() =>

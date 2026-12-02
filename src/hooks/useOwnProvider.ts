@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/lib/supabaseClient";
+import { GUEST_PROFILE_ID } from "@/context/AuthContext";
 import type { ProviderDetails } from "@/types/database";
 
 export function useOwnProviderDetails(profileId: string | undefined) {
@@ -7,6 +8,11 @@ export function useOwnProviderDetails(profileId: string | undefined) {
     queryKey: ["own-provider-details", profileId],
     enabled: !!profileId,
     queryFn: async (): Promise<ProviderDetails | null> => {
+      // El invitado no tiene fila real en provider_details — ver
+      // AuthContext.tsx. Sin este corte, intentaría leerla de Supabase
+      // igual (y no pasa nada si falla, pero depende de un backend que
+      // el resto de la app ya dejó de necesitar).
+      if (profileId === GUEST_PROFILE_ID) return null;
       const { data, error } = await supabase
         .from("provider_details")
         .select("*")

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { TabBar } from "@/components/layout/TabBar";
+import { BackHeader } from "@/components/layout/BackHeader";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
@@ -19,7 +20,7 @@ import { supabase } from "@/lib/supabaseClient";
 // (solo bio/zona en provider_details), así que se marca honestamente sin
 // dato en vez de inventar un horario.
 export default function ProviderProfile() {
-  const { profile, refreshProfile } = useAuth();
+  const { profile, refreshProfile, guest, activateGuestProviderMode } = useAuth();
   const { data: details } = useOwnProviderDetails(profile?.id);
   const { data: subscription } = useSubscription(profile?.id);
   const { data: gallery } = useProviderGallery(profile?.id);
@@ -31,6 +32,13 @@ export default function ProviderProfile() {
 
   async function handleActivate() {
     if (!profile) return;
+    // El invitado no tiene fila en Supabase para activar (ver
+    // AuthContext.tsx) — pedido de Natalia: que se pueda ver la pantalla
+    // de prestador activo sin pasar por el formulario ni el backend.
+    if (guest) {
+      activateGuestProviderMode();
+      return;
+    }
     await activate.mutateAsync({ profileId: profile.id, specialties: ["plomeria"], bio, workZone });
     await refreshProfile();
   }
@@ -41,7 +49,12 @@ export default function ProviderProfile() {
 
   return (
     <div className="min-h-screen bg-cream dark:bg-navy-dark px-6 pb-24 pt-10">
-      <div className="flex items-center justify-between">
+      {/* Antes de activar es un sub-paso (se llega acá desde "Activar modo
+          prestador" en el perfil de cliente), así que necesita flecha para
+          volver — una vez activo pasa a ser una pestaña de nivel superior,
+          como Mensajes o Mi perfil del lado cliente, que tampoco la tienen. */}
+      {!isActive && <BackHeader label="Perfil" to="/perfil" />}
+      <div className="mt-2 flex items-center justify-between">
         <h1 className="font-rounded text-base font-semibold text-navy dark:text-cream">Mi perfil profesional</h1>
         <button onClick={handleLogout} aria-label="Más opciones">
           <Icon name="dots" className="text-navy/50 dark:text-cream/50" />

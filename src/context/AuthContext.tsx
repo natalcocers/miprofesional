@@ -9,26 +9,54 @@ interface AuthContextValue {
   loading: boolean;
   guest: boolean;
   enterAsGuest: () => void;
+  activateGuestProviderMode: () => void;
   refreshProfile: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
 // Modo invitado: entra sin pasar por Supabase (pedido de Natalia mientras
-// el proyecto de Supabase está pausado/caído). No hay sesión ni profile
-// reales — las pantallas que dependen de datos ya caen a su estado vacío
-// en vez de romperse (ver comentario en supabaseClient.ts).
+// el proyecto de Supabase está pausado/caído). No hay sesión real, pero sí
+// un profile local mínimo (ver GUEST_PROFILE) para que "Activar modo
+// prestador" y las pantallas de prestador funcionen sin backend — full_name
+// vacío a propósito, así el saludo del home cae a "hola de nuevo" en vez
+// de mostrar un nombre inventado.
 const GUEST_KEY = "pm_guest";
+const GUEST_PROVIDER_KEY = "pm_guest_provider_active";
+export const GUEST_PROFILE_ID = "guest";
+
+function buildGuestProfile(isProviderActive: boolean): Profile {
+  return {
+    id: GUEST_PROFILE_ID,
+    full_name: "",
+    avatar_url: null,
+    phone: null,
+    location_label: null,
+    identity_verified: true,
+    is_provider_active: isProviderActive,
+    fiscal_status: "aprobado",
+    created_at: "",
+    updated_at: ""
+  };
+}
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [loading, setLoading] = useState(true);
   const [guest, setGuest] = useState(() => localStorage.getItem(GUEST_KEY) === "1");
+  const [guestProviderActive, setGuestProviderActive] = useState(
+    () => localStorage.getItem(GUEST_PROVIDER_KEY) === "1"
+  );
 
   function enterAsGuest() {
     localStorage.setItem(GUEST_KEY, "1");
     setGuest(true);
+  }
+
+  function activateGuestProviderMode() {
+    localStorage.setItem(GUEST_PROVIDER_KEY, "1");
+    setGuestProviderActive(true);
   }
 
   async function loadProfile(userId: string) {
@@ -56,8 +84,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (session) await loadProfile(session.user.id);
   }
 
+  const effectiveProfile = guest ? buildGuestProfile(guestProviderActive) : profile;
+
   return (
-    <AuthContext.Provider value={{ session, profile, loading, guest, enterAsGuest, refreshProfile }}>
+    <AuthContext.Provider
+      value={{
+        session,
+        profile: effectiveProfile,
+        loading,
+        guest,
+        enterAsGuest,
+        activateGuestProviderMode,
+        refreshProfile
+      }}
+    >
       {children}
     </AuthContext.Provider>
   );
