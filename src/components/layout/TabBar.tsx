@@ -8,6 +8,17 @@ interface Tab {
   icon: string;
 }
 
+// Set de íconos redondeados que trajo Natalia (ver imgs/) para esta
+// barra — reemplaza al de Tabler solo donde hay reemplazo (Solicitudes
+// y Calendario, del lado prestador, siguen con el de Tabler).
+const TAB_IMAGES: Record<string, string> = {
+  "home-2": "/icons/home.png",
+  search: "/icons/lupa.png",
+  heart: "/icons/corazon.png",
+  message: "/icons/chats.png",
+  user: "/icons/usuario.png"
+};
+
 // Íconos y orden tomados 1:1 de los mockups de home cliente/prestador
 // (docs/promatch_home_*_mockup.html): tab bar sin texto, solo ícono,
 // activo en cream, inactivo en gris. A diferencia del resto de la app,
@@ -47,7 +58,17 @@ export function TabBar({ mode }: { mode: "client" | "provider" }) {
                 clsx("flex items-center justify-center p-2 text-xl", isActive ? "text-cream" : "text-cream/30")
               }
             >
-              <Icon name={tab.icon} />
+              {({ isActive }) =>
+                TAB_IMAGES[tab.icon] ? (
+                  <img
+                    src={TAB_IMAGES[tab.icon]}
+                    alt=""
+                    className={clsx("h-6 w-6", !isActive && "opacity-30")}
+                  />
+                ) : (
+                  <Icon name={tab.icon} />
+                )
+              }
             </NavLink>
           </li>
         ))}

@@ -29,8 +29,7 @@ export default function ClientHome() {
           </span>
         </Link>
         <div className="flex items-center gap-2">
-          <NotificationBell />
-          {profile?.is_provider_active && <RoleSwitch active="client" />}
+          {profile?.is_provider_active ? <RoleSwitch active="client" /> : <NotificationBell />}
         </div>
       </header>
 

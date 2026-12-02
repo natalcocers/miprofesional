@@ -29,7 +29,7 @@ function buildGuestProfile(isProviderActive: boolean): Profile {
   return {
     id: GUEST_PROFILE_ID,
     full_name: "",
-    avatar_url: null,
+    avatar_url: "/avatars/guest.png",
     phone: null,
     location_label: null,
     identity_verified: true,
