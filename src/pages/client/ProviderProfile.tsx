@@ -9,7 +9,7 @@ import { useProvider } from "@/hooks/useProviders";
 import { useProviderReviews } from "@/hooks/useReviews";
 import { useProviderGallery } from "@/hooks/useGallery";
 import { useIsFavorite, useToggleFavorite } from "@/hooks/useFavorites";
-import { categoryLabel, specialtyLabel } from "@/lib/catalog";
+import { specialtyLabel } from "@/lib/catalog";
 
 // Perfil del profesional (mapa de UX 2.4, docs/promatch_perfil_profesional_mockup.html).
 // Sin precio publicado a propósito — se negocia en el chat (Transparencia
@@ -37,7 +37,7 @@ export default function ProviderProfile() {
   return (
     <div className="min-h-screen bg-cream dark:bg-navy-dark pb-32">
       <div className="flex items-center justify-between px-6 pt-6">
-        <BackHeader label={categoryLabel(provider.specialties[0]) || "Profesional"} />
+        <BackHeader label="Cerca tuyo ahora" />
         {profile && profile.id !== providerId && (
           <button
             onClick={() =>
