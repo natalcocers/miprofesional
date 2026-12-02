@@ -1,48 +1,96 @@
 // Reseñas de ejemplo para los profesionales de mockProviders.ts (pedido
 // de Natalia — sin depender de Supabase, ver src/hooks/useReviews.ts).
+// Se generan a partir de la lista de profesionales en vez de escribirse
+// una por una: son 50 profesionales y "unas cuantas reseñas" cada uno,
+// a mano serían cientos de objetos casi idénticos.
+import { mockProviders } from "@/lib/mockProviders";
 import type { Review } from "@/types/database";
 
-function review(id: string, providerId: string, rating: number, tags: string[], comment: string): Review {
-  return {
-    id,
-    service_request_id: `mock-request-${id}`,
-    reviewer_id: `mock-reviewer-${id}`,
-    provider_id: providerId,
-    rating,
-    quick_tags: tags,
-    comment,
-    created_at: ""
-  };
-}
+const TAGS = ["Puntual", "Prolijo", "Buena comunicación", "Precio justo"];
 
-export const mockReviews: Review[] = [
-  review("r1", "mock-plomeria", 5, ["Puntual", "Prolijo"], "Vino rápido y solucionó la pérdida en media hora. Re recomendable."),
-  review("r2", "mock-plomeria", 5, ["Precio justo"], "Buen trabajo y precio justo, volvería a llamarlo."),
+const COMMENT_BANK: Record<string, string[]> = {
+  plomeria: [
+    "Vino rápido y solucionó la pérdida en media hora.",
+    "Buen trabajo y precio justo, volvería a llamarlo.",
+    "Dejó todo limpio después de arreglar la cañería.",
+    "Resolvió un problema que otros no habían podido."
+  ],
+  electricidad: [
+    "Dejó todo prolijo y me explicó cada paso.",
+    "Llegó en hora y resolvió el problema del tablero.",
+    "Cambió la instalación vieja sin cortar la luz todo el día.",
+    "Muy profesional, instaló todo rápido."
+  ],
+  gas: [
+    "Detectó la pérdida que otros no encontraban.",
+    "Certificó la instalación sin vueltas.",
+    "Vino el mismo día que llamé.",
+    "Trabajo prolijo y dentro del presupuesto."
+  ],
+  cerrajeria: [
+    "Abrió la puerta en minutos, muy rápido.",
+    "Me avisó todo por WhatsApp antes de llegar.",
+    "Cambió la cerradura sin romper nada.",
+    "Vino de madrugada sin problema."
+  ],
+  pintura: [
+    "Pintó el living y quedó impecable.",
+    "Buen precio para el trabajo que hizo.",
+    "Prolijo con los bordes y los zócalos.",
+    "Terminó en el tiempo que había dicho."
+  ],
+  carpinteria: [
+    "Restauró una mesa antigua, trabajo espectacular.",
+    "Muy atento/a a los detalles que le pedí.",
+    "El mueble a medida quedó perfecto.",
+    "Reparó la puerta que no cerraba bien."
+  ],
+  limpieza: [
+    "Dejó el departamento impecable.",
+    "Buen servicio y precio accesible.",
+    "Limpieza profunda, mejor de lo esperado.",
+    "Puntual y muy prolijo/a."
+  ],
+  jardinero: [
+    "Podó todo el jardín en una mañana.",
+    "Me asesoró sobre qué plantas poner.",
+    "Dejó el patio irreconocible de prolijo.",
+    "Buen trato y conocimiento de plantas."
+  ],
+  piletero: [
+    "Dejó la pileta cristalina para el verano.",
+    "Vino a la hora acordada y cobró lo justo.",
+    "Resolvió un problema con la bomba rápido.",
+    "Mantenimiento mensual sin complicaciones."
+  ],
+  tecnico: [
+    "Reparó el lavarropas y me explicó qué había pasado.",
+    "Precio justo y solucionó todo en una visita.",
+    "Vino el mismo día, muy rápido.",
+    "Arregló el aire acondicionado sin cambiar piezas caras."
+  ]
+};
 
-  review("r3", "mock-electricidad", 5, ["Prolijo", "Buena comunicación"], "Dejó todo prolijo y me explicó cada paso."),
-  review("r4", "mock-electricidad", 4, ["Puntual"], "Llegó en hora y resolvió el problema del tablero."),
+// 2 reseñas por profesional, a partir del banco de comentarios de su
+// oficio — rotando con el índice del profesional para que no se repitan
+// siempre las mismas dos primeras.
+export const mockReviews: Review[] = mockProviders.flatMap((p, i) => {
+  const specialtyId = p.specialties[0];
+  const bank = COMMENT_BANK[specialtyId] ?? COMMENT_BANK.tecnico;
+  const baseRating = Math.round(p.rating_avg ?? 4.5);
 
-  review("r5", "mock-carpintero-2", 5, ["Prolijo"], "Me hizo un mueble a medida, quedó excelente."),
-  review("r6", "mock-carpintero-2", 4, ["Precio justo", "Puntual"], "Cumplió con los tiempos y el presupuesto acordado."),
-
-  review("r7", "mock-cerrajeria", 5, ["Puntual"], "Abrió la puerta en minutos, muy rápido."),
-  review("r8", "mock-cerrajeria", 4, ["Buena comunicación"], "Me avisó todo por WhatsApp antes de llegar."),
-
-  review("r9", "mock-pintura", 5, ["Prolijo"], "Pintó el living y quedó impecable, muy prolijo con los bordes."),
-  review("r10", "mock-pintura", 4, ["Precio justo"], "Buen precio para el trabajo que hizo."),
-
-  review("r11", "mock-carpinteria", 5, ["Prolijo", "Puntual"], "Restauró una mesa antigua, trabajo espectacular."),
-  review("r12", "mock-carpinteria", 5, ["Buena comunicación"], "Muy atenta a los detalles que le pedí."),
-
-  review("r13", "mock-limpieza", 5, ["Puntual", "Prolijo"], "Dejó el departamento impecable, súper recomendable."),
-  review("r14", "mock-limpieza", 4, ["Precio justo"], "Buen servicio y precio accesible."),
-
-  review("r15", "mock-jardinero", 4, ["Puntual"], "Podó todo el jardín en una mañana, quedó muy prolijo."),
-  review("r16", "mock-jardinero", 5, ["Buena comunicación"], "Me asesoró sobre qué plantas poner, excelente."),
-
-  review("r17", "mock-piletero", 5, ["Prolijo"], "Dejó la pileta cristalina para el verano."),
-  review("r18", "mock-piletero", 4, ["Puntual", "Precio justo"], "Vino a la hora acordada y cobró lo justo."),
-
-  review("r19", "mock-tecnico", 5, ["Prolijo", "Buena comunicación"], "Reparó el lavarropas y me explicó qué había pasado."),
-  review("r20", "mock-tecnico", 5, ["Precio justo"], "Precio justo y solucionó todo en una visita.")
-];
+  return [0, 1].map((n) => {
+    const commentIdx = (i + n) % bank.length;
+    const tagIdx = (i + n) % TAGS.length;
+    return {
+      id: `${p.profile_id}-r${n + 1}`,
+      service_request_id: `${p.profile_id}-sr${n + 1}`,
+      reviewer_id: `${p.profile_id}-reviewer${n + 1}`,
+      provider_id: p.profile_id,
+      rating: n === 0 ? Math.min(5, baseRating) : Math.max(3, baseRating - 1),
+      quick_tags: [TAGS[tagIdx], TAGS[(tagIdx + 1) % TAGS.length]],
+      comment: bank[commentIdx],
+      created_at: ""
+    } satisfies Review;
+  });
+});
