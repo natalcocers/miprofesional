@@ -11,10 +11,10 @@ import type { ProviderListItem } from "@/types/database";
 export function ProviderCard({ provider }: { provider: ProviderListItem }) {
   return (
     <Link to={`/profesional/${provider.profile_id}`}>
-      <div className="flex flex-col items-center justify-center gap-2 rounded-2xl bg-accent p-4">
+      <div className="flex flex-col items-center justify-center gap-2 rounded-2xl bg-accent p-6">
         <Avatar name={provider.profile.full_name} src={provider.profile.avatar_url} size="xl" />
         <div className="text-center">
-          <p className="font-caption text-base font-bold text-cream">{provider.profile.full_name}</p>
+          <p className="font-caption text-lg font-normal text-cream">{provider.profile.full_name}</p>
           <p className="font-caption text-xs text-cream">{specialtyLabel(provider.specialties[0])}</p>
           {provider.rating_avg !== null && (
             <p className="mt-0.5 flex items-center justify-center gap-0.5 font-tech text-xs text-[#bce1fc]">

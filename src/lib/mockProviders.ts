@@ -44,7 +44,7 @@ export const mockProviders: ProviderListItem[] = [
     location_lng: -58.4546,
     created_at: "",
     updated_at: "",
-    profile: { id: "mock-plomeria-2", full_name: "Martín Pérez", avatar_url: null, identity_verified: true }
+    profile: { id: "mock-plomeria-2", full_name: "Martín Correa", avatar_url: null, identity_verified: true }
   },
   {
     profile_id: "mock-plomeria-3",
