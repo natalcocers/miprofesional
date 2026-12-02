@@ -32,7 +32,6 @@ import {
   IconTrash,
   IconHeart,
   IconHeartFilled,
-  IconTools,
   IconUserSearch,
   IconHome,
   IconMessage,
@@ -60,7 +59,6 @@ import {
   IconDatabase,
   IconPrinter,
   IconDeviceDesktop,
-  IconPlant,
   IconMusic,
   IconCode,
   IconClipboardCheck,
@@ -68,8 +66,10 @@ import {
   IconPaw,
   IconWalk,
   IconArrowRight,
-  IconVacuumCleaner,
-  IconPool
+  IconSpray,
+  IconLeaf,
+  IconTool,
+  IconWaveSine
 } from "@tabler/icons-react";
 
 // Tipado laxo a propósito: cada ícono de @tabler/icons-react trae su
@@ -117,7 +117,7 @@ const ICONS: Record<string, IconComponent> = {
   trash: IconTrash,
   heart: IconHeart,
   "heart-solid": IconHeartFilled,
-  tools: IconTools,
+  tools: IconTool,
   "user-search": IconUserSearch,
   "home-2": IconHome,
   message: IconMessage,
@@ -145,7 +145,7 @@ const ICONS: Record<string, IconComponent> = {
   database: IconDatabase,
   printer: IconPrinter,
   "device-desktop": IconDeviceDesktop,
-  plant: IconPlant,
+  plant: IconLeaf,
   music: IconMusic,
   code: IconCode,
   "clipboard-check": IconClipboardCheck,
@@ -153,8 +153,8 @@ const ICONS: Record<string, IconComponent> = {
   paw: IconPaw,
   walk: IconWalk,
   "arrow-right": IconArrowRight,
-  "vacuum-cleaner": IconVacuumCleaner,
-  pool: IconPool
+  "vacuum-cleaner": IconSpray,
+  pool: IconWaveSine
 };
 
 // Sigue el tamaño de fuente heredado (className="text-lg" etc. en todos
