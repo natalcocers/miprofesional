@@ -81,20 +81,20 @@ export default function ClientContact() {
               setMode("ahora");
               setStep("formulario");
             }}
-            className="w-full rounded-2xl border-2 border-navy/15 dark:border-cream/15 bg-cream dark:bg-navy-dark p-5 text-left hover:border-orange"
+            className="w-full rounded-2xl bg-[#052c7c] p-5 text-left"
           >
-            <p className="font-rounded font-bold text-navy dark:text-cream">Ahora</p>
-            <p className="font-tech text-sm text-navy/60 dark:text-cream/60">Necesito que alguien venga lo antes posible.</p>
+            <p className="font-logo text-2xl font-normal text-cream">Ahora</p>
+            <p className="font-tech text-sm text-cream/60">Necesito que alguien venga lo antes posible.</p>
           </button>
           <button
             onClick={() => {
               setMode("agendado");
               setStep("formulario");
             }}
-            className="w-full rounded-2xl border-2 border-navy/15 dark:border-cream/15 bg-cream dark:bg-navy-dark p-5 text-left hover:border-orange"
+            className="w-full rounded-2xl bg-[#052c7c] p-5 text-left"
           >
-            <p className="font-rounded font-bold text-navy dark:text-cream">Agendado</p>
-            <p className="font-tech text-sm text-navy/60 dark:text-cream/60">Puedo coordinar un día y horario.</p>
+            <p className="font-logo text-2xl font-normal text-cream">Agendado</p>
+            <p className="font-tech text-sm text-cream/60">Puedo coordinar un día y horario.</p>
           </button>
         </div>
       </div>
