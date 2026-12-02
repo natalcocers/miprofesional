@@ -21,11 +21,9 @@ const TAB_IMAGES: Record<string, string> = {
 
 // Íconos y orden tomados 1:1 de los mockups de home cliente/prestador
 // (docs/promatch_home_*_mockup.html): tab bar sin texto, solo ícono,
-// activo en cream, inactivo en gris. A diferencia del resto de la app,
-// esta barra NO sigue el fondo cream/navy-dark del toggle de modo
-// oscuro — se pidió que se quede siempre "navy oscura" en los dos modos,
-// pero con un tono de navy específico por modo (#05256a en claro,
-// pedido explícito; navy-dark #070d34 en oscuro, el mismo de siempre).
+// activo en cream, inactivo en gris. Píldora flotante #070d34 fija en
+// los dos modos (pedido explícito de Natalia) — ya no sigue el fondo
+// cream/navy-dark del toggle de modo oscuro.
 const clientTabs: Tab[] = [
   { to: "/", label: "Inicio", icon: "home-2" },
   { to: "/buscar", label: "Buscar", icon: "search" },
@@ -46,8 +44,8 @@ export function TabBar({ mode }: { mode: "client" | "provider" }) {
   const tabs = mode === "client" ? clientTabs : providerTabs;
 
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-20 border-t border-cream/10 bg-[#05256a]/95 dark:bg-navy-dark/95 backdrop-blur">
-      <ul className="mx-auto flex max-w-md items-center justify-around px-2 py-1.5">
+    <nav className="fixed inset-x-6 bottom-6 z-20 rounded-pill bg-[#070d34]">
+      <ul className="mx-auto flex max-w-md items-center justify-around px-4 py-3">
         {tabs.map((tab) => (
           <li key={tab.to}>
             <NavLink
