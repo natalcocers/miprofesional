@@ -97,21 +97,21 @@ export const categories: Category[] = [
       },
       {
         id: "jardinero",
-        label: "Jardinero",
+        label: "Jardinería",
         icon: "plant",
         enabled: true,
         reasonChips: ["Mantenimiento de jardín", "Poda", "Diseño de espacios verdes", "Armado de huerta"]
       },
       {
         id: "piletero",
-        label: "Piletero",
+        label: "Piletas",
         icon: "pool",
         enabled: true,
         reasonChips: ["Mantenimiento de pileta", "Limpieza de pileta", "Reparación de bomba", "Apertura/cierre de temporada"]
       },
       {
         id: "tecnico",
-        label: "Técnico",
+        label: "Reparaciones",
         icon: "tools",
         enabled: true,
         reasonChips: ["Reparación de electrodomésticos", "Instalación de electrodomésticos", "Mantenimiento general"]

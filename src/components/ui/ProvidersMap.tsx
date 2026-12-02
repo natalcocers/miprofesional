@@ -50,13 +50,14 @@ export function ProvidersMap({ providers }: { providers: ProviderListItem[] }) {
   return (
     <div className="pm-map h-64 w-full overflow-hidden rounded-xl border-2 border-navy/15 dark:border-cream/15">
       <MapContainer center={center} zoom={12} scrollWheelZoom={false} style={{ height: "100%", width: "100%" }}>
-        {/* Tiles de Wikimedia en vez del OSM estándar: estilo más limpio y
-            gratuito sin API key (CartoDB Positron, la primera opción,
-            empezó a pedir key). Igual que cualquier tile raster por zoom,
-            las calles chicas recién aparecen al acercar el zoom. */}
+        {/* OSM estándar: Wikimedia (la opción anterior) empezó a devolver
+            403 en los tiles, y CartoDB Positron (la opción antes de esa)
+            empezó a pedir API key. Este no pide key y no tiene ese
+            problema. Igual que cualquier tile raster por zoom, las calles
+            chicas recién aparecen al acercar el zoom. */}
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-          url="https://maps.wikimedia.org/osm-intl/{z}/{x}/{y}{r}.png"
+          url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
         {withLocation.map((p) => (
           <Marker
