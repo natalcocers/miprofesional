@@ -74,7 +74,7 @@ export default function ClientProfile() {
 
       <div className="mt-3 rounded-xl bg-[#052c7c] px-3 py-3">
         <div className="flex items-center justify-between">
-          <span className="flex items-center gap-1.5 font-caption text-sm text-cream">
+          <span className="flex items-center gap-1.5 font-caption text-base text-cream">
             <Icon name="map-pin" className="text-cream" />
             Ubicación
           </span>
@@ -110,7 +110,7 @@ export default function ClientProfile() {
 
       <Link to="/prestador/perfil">
         <div className="mt-3 flex items-center justify-between rounded-xl bg-[#052c7c] px-3 py-3">
-          <span className="flex items-center gap-1.5 font-caption text-sm text-cream">
+          <span className="flex items-center gap-1.5 font-caption text-base text-cream">
             <Icon name="briefcase" className="text-cream" />
             {profile?.is_provider_active ? "Mi perfil profesional" : "Activar modo prestador"}
           </span>
