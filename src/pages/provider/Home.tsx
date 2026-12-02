@@ -15,45 +15,68 @@ import { useSubscription } from "@/hooks/useSubscription";
 // el único lugar donde ese verde se usa como "acción" (la acción en sí es
 // "estoy disponible").
 export default function ProviderHome() {
-  const { profile } = useAuth();
+  const { profile, guest, guestAvailableNow, toggleGuestAvailability } = useAuth();
   const { data: details } = useOwnProviderDetails(profile?.id);
   const { data: requests } = useIncomingRequests(profile?.id);
   const { data: subscription } = useSubscription(profile?.id);
   const toggleAvailability = useToggleAvailability();
+  const firstName = profile?.full_name?.split(" ")[0] ?? "";
+  const greeting = firstName ? `hola, ${firstName}` : "hola de nuevo";
+  // El invitado no tiene fila en provider_details (ver AuthContext.tsx), así
+  // que useOwnProviderDetails siempre devuelve null para él — sin este
+  // corte, el toggle quedaba pegado en "No estás disponible" y el click
+  // intentaba actualizar un prestador que no existe en Supabase.
+  const availableNow = guest ? guestAvailableNow : details?.available_now;
 
   return (
     <div className="min-h-screen bg-cream dark:bg-navy-dark pb-24">
-      <header className="flex items-center justify-end gap-2 px-6 pt-10">
-        <NotificationBell />
-        <RoleSwitch active="provider" />
+      <header className="flex items-center justify-between px-4 pt-10">
+        <Link to="/prestador/perfil" className="flex items-center gap-1">
+          <Avatar name={profile?.full_name || "Invitado"} src={profile?.avatar_url} size="lg" />
+          <span className="font-caption text-sm font-semibold text-navy dark:text-cream">
+            {profile?.full_name || "Invitado"}
+          </span>
+        </Link>
+        <div className="flex items-center gap-1">
+          <NotificationBell />
+          <RoleSwitch active="provider" />
+        </div>
       </header>
 
       <div className="px-6 pt-4">
+        <p className="font-logo text-3xl font-normal text-[#070f33] dark:text-cream">{greeting}</p>
+      </div>
+
+      <div className="px-6 pt-4">
         <button
-          onClick={() =>
+          onClick={() => {
+            if (guest) {
+              toggleGuestAvailability();
+              return;
+            }
             profile &&
-            toggleAvailability.mutate({ profileId: profile.id, availableNow: !details?.available_now })
-          }
+              toggleAvailability.mutate({ profileId: profile.id, availableNow: !details?.available_now });
+          }}
           className={`flex w-full items-center justify-between rounded-2xl px-5 py-4 text-left ${
-            details?.available_now ? "bg-green-functional" : "bg-navy/5 dark:bg-cream/5"
+            availableNow ? "bg-green-functional" : "bg-navy/5 dark:bg-cream/5"
           }`}
         >
           <div>
-            <p className={`font-rounded text-sm font-bold ${details?.available_now ? "text-[#173404]" : "text-navy dark:text-cream"}`}>
-              {details?.available_now ? "Estás disponible ahora" : "No estás disponible"}
+            <p className={`font-rounded text-sm font-bold ${availableNow ? "text-[#173404]" : "text-navy dark:text-cream"}`}>
+              {availableNow ? "Estás disponible ahora" : "No estás disponible"}
             </p>
-            <p className={`mt-0.5 font-tech text-xs ${details?.available_now ? "text-[#27500a]" : "text-navy/50 dark:text-cream/50"}`}>
-              {details?.available_now
+            <p className={`mt-0.5 font-tech text-xs ${availableNow ? "text-[#27500a]" : "text-navy/50 dark:text-cream/50"}`}>
+              {availableNow
                 ? "Los clientes cercanos te ven en sus búsquedas"
                 : "Tocá para empezar a recibir solicitudes"}
             </p>
           </div>
           <span
-            className={`relative h-5 w-9 shrink-0 rounded-pill ${details?.available_now ? "bg-[#173404]" : "bg-navy/20 dark:bg-cream/20"}`}
+            className={`relative h-5 w-9 shrink-0 rounded-pill ${availableNow ? "bg-[#173404]" : "bg-navy/20 dark:bg-cream/20"}`}
           >
             <span
               className={`absolute top-0.5 h-4 w-4 rounded-full bg-cream transition-all ${
-                details?.available_now ? "right-0.5" : "left-0.5"
+                availableNow ? "right-0.5" : "left-0.5"
               }`}
             />
           </span>
@@ -61,7 +84,7 @@ export default function ProviderHome() {
       </div>
 
       <section className="px-6 pt-6">
-        <p className="mb-2 font-rounded text-sm font-bold text-navy dark:text-cream">Solicitudes nuevas</p>
+        <p className="mb-1 font-logo text-2xl font-normal text-[#070f33] dark:text-cream">Solicitudes nuevas</p>
 
         {!requests?.length && (
           <p className="font-tech text-sm text-navy/50 dark:text-cream/50">No tenés solicitudes pendientes.</p>
@@ -87,7 +110,7 @@ export default function ProviderHome() {
       </section>
 
       <section className="px-6 pt-6">
-        <p className="mb-2 font-rounded text-sm font-bold text-navy dark:text-cream">Tu perfil</p>
+        <p className="mb-1 font-logo text-2xl font-normal text-[#070f33] dark:text-cream">Tu perfil</p>
         <Link to="/prestador/perfil">
           <div className="flex items-center gap-2.5 rounded-xl border-2 border-navy/15 dark:border-cream/15 bg-cream dark:bg-navy-dark p-2.5">
             <Avatar name={profile?.full_name ?? ""} src={profile?.avatar_url} size="sm" />
