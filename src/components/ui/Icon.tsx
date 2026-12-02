@@ -39,11 +39,11 @@ import {
   IconListDetails,
   IconCalendar,
   IconCalendarPlus,
-  IconHammer,
   IconDroplet,
   IconFlame,
-  IconKey,
-  IconBrush,
+  IconLock,
+  IconColorSwatch,
+  IconRuler,
   IconDeviceLaptop,
   IconDeviceMobile,
   IconRouter,
@@ -66,10 +66,10 @@ import {
   IconPaw,
   IconWalk,
   IconArrowRight,
-  IconSpray,
-  IconLeaf,
-  IconTool,
-  IconWaveSine
+  IconWashMachine,
+  IconPlant,
+  IconSettings,
+  IconPool
 } from "@tabler/icons-react";
 
 // Tipado laxo a propósito: cada ícono de @tabler/icons-react trae su
@@ -81,8 +81,8 @@ import {
 type IconComponent = React.ComponentType<Record<string, unknown>>;
 
 // Set de íconos elegido por Natalia en el laboratorio de opciones
-// ("línea amigable": trazo grueso y redondeado) — antes esto era el
-// webfont de Tabler (glyphs fijos, imposible engrosar); ahora son
+// ("línea amigable": trazo fino y redondeado) — antes esto era el
+// webfont de Tabler (glyphs fijos, imposible adelgazar); ahora son
 // componentes SVG reales de @tabler/icons-react, así que el peso del
 // trazo es un prop (ver STROKE_WIDTH acá abajo).
 const ICONS: Record<string, IconComponent> = {
@@ -117,7 +117,7 @@ const ICONS: Record<string, IconComponent> = {
   trash: IconTrash,
   heart: IconHeart,
   "heart-solid": IconHeartFilled,
-  tools: IconTool,
+  tools: IconSettings,
   "user-search": IconUserSearch,
   "home-2": IconHome,
   message: IconMessage,
@@ -125,11 +125,11 @@ const ICONS: Record<string, IconComponent> = {
   "list-details": IconListDetails,
   calendar: IconCalendar,
   "calendar-plus": IconCalendarPlus,
-  hammer: IconHammer,
+  hammer: IconRuler,
   droplet: IconDroplet,
   flame: IconFlame,
-  key: IconKey,
-  brush: IconBrush,
+  key: IconLock,
+  brush: IconColorSwatch,
   "device-laptop": IconDeviceLaptop,
   "device-mobile": IconDeviceMobile,
   router: IconRouter,
@@ -145,7 +145,7 @@ const ICONS: Record<string, IconComponent> = {
   database: IconDatabase,
   printer: IconPrinter,
   "device-desktop": IconDeviceDesktop,
-  plant: IconLeaf,
+  plant: IconPlant,
   music: IconMusic,
   code: IconCode,
   "clipboard-check": IconClipboardCheck,
@@ -153,15 +153,15 @@ const ICONS: Record<string, IconComponent> = {
   paw: IconPaw,
   walk: IconWalk,
   "arrow-right": IconArrowRight,
-  "vacuum-cleaner": IconSpray,
-  pool: IconWaveSine
+  "vacuum-cleaner": IconWashMachine,
+  pool: IconPool
 };
 
 // Sigue el tamaño de fuente heredado (className="text-lg" etc. en todos
 // los call sites existentes) en vez de un tamaño fijo en px — mismo
 // comportamiento que tenía el webfont, para no tocar ningún call site.
 const SIZE_STYLE: CSSProperties = { width: "1em", height: "1em" };
-const STROKE_WIDTH = 2.5;
+const STROKE_WIDTH = 1.75;
 
 // Pedido puntual sobre la casita del tab bar: un trazo más grueso agranda
 // el redondeo de esquinas que ya trae Tabler (strokeLinejoin: "round"), o
