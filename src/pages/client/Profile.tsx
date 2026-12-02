@@ -63,9 +63,9 @@ export default function ClientProfile() {
       <h1 className="mb-4 font-logo text-4xl font-normal text-[#070f33] dark:text-cream">mi perfil</h1>
 
       <div className="flex items-center gap-3 rounded-2xl bg-[#052c7c] p-4">
-        <Avatar name={profile?.full_name ?? ""} src={profile?.avatar_url} size="lg" />
+        <Avatar name={profile?.full_name || "Invitado"} src={profile?.avatar_url} size="xl" />
         <div>
-          <p className="font-caption text-sm font-bold text-cream">{profile?.full_name}</p>
+          <p className="font-caption text-sm font-bold text-cream">{profile?.full_name || "Invitado"}</p>
           <Badge tone={profile?.identity_verified ? "verified" : "neutral"} className="mt-1">
             {profile?.identity_verified ? "Identidad verificada" : "Identidad pendiente"}
           </Badge>

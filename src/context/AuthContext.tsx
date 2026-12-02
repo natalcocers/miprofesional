@@ -9,8 +9,10 @@ interface AuthContextValue {
   profile: Profile | null;
   loading: boolean;
   guest: boolean;
+  guestAvailableNow: boolean;
   enterAsGuest: () => void;
   activateGuestProviderMode: () => void;
+  toggleGuestAvailability: () => void;
   refreshProfile: () => Promise<void>;
 }
 
@@ -21,9 +23,11 @@ const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 // un profile local mínimo (ver GUEST_PROFILE) para que "Activar modo
 // prestador" y las pantallas de prestador funcionen sin backend — full_name
 // vacío a propósito, así el saludo del home cae a "hola de nuevo" en vez
-// de mostrar un nombre inventado.
+// de mostrar un nombre inventado; location_label sí lleva un valor de
+// ejemplo para que el home y mi perfil no se vean vacíos.
 const GUEST_KEY = "pm_guest";
 const GUEST_PROVIDER_KEY = "pm_guest_provider_active";
+const GUEST_AVAILABLE_KEY = "pm_guest_available_now";
 export const GUEST_PROFILE_ID = "guest";
 
 function buildGuestProfile(isProviderActive: boolean): Profile {
@@ -32,7 +36,7 @@ function buildGuestProfile(isProviderActive: boolean): Profile {
     full_name: "",
     avatar_url: guestAvatar,
     phone: null,
-    location_label: null,
+    location_label: "Palermo, CABA",
     identity_verified: true,
     is_provider_active: isProviderActive,
     fiscal_status: "aprobado",
@@ -49,6 +53,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [guestProviderActive, setGuestProviderActive] = useState(
     () => localStorage.getItem(GUEST_PROVIDER_KEY) === "1"
   );
+  const [guestAvailableNow, setGuestAvailableNow] = useState(
+    () => localStorage.getItem(GUEST_AVAILABLE_KEY) === "1"
+  );
 
   function enterAsGuest() {
     localStorage.setItem(GUEST_KEY, "1");
@@ -58,6 +65,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   function activateGuestProviderMode() {
     localStorage.setItem(GUEST_PROVIDER_KEY, "1");
     setGuestProviderActive(true);
+  }
+
+  function toggleGuestAvailability() {
+    const next = !guestAvailableNow;
+    localStorage.setItem(GUEST_AVAILABLE_KEY, next ? "1" : "0");
+    setGuestAvailableNow(next);
   }
 
   async function loadProfile(userId: string) {
@@ -94,8 +107,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         profile: effectiveProfile,
         loading,
         guest,
+        guestAvailableNow,
         enterAsGuest,
         activateGuestProviderMode,
+        toggleGuestAvailability,
         refreshProfile
       }}
     >
