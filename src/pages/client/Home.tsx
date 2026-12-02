@@ -23,7 +23,7 @@ export default function ClientHome() {
     <div className="min-h-screen bg-cream dark:bg-navy-dark pb-24">
       <header className="flex items-center justify-between px-6 pt-10">
         <Link to="/perfil" className="flex items-center gap-2">
-          <Avatar name={profile?.full_name || "Invitado"} src={profile?.avatar_url} size="sm" />
+          <Avatar name={profile?.full_name || "Invitado"} src={profile?.avatar_url} size="md" />
           <span className="font-caption text-sm font-semibold text-navy dark:text-cream">
             {profile?.full_name || "Invitado"}
           </span>
@@ -48,12 +48,9 @@ export default function ClientHome() {
       </div>
 
       <div className="px-6 pt-4">
-        <Link
-          to="/categoria/hogar"
-          className="flex items-center gap-2 rounded-pill border-2 border-navy/15 dark:border-cream/15 bg-cream dark:bg-navy-dark px-4 py-2.5"
-        >
-          <Icon name="search" className="text-navy dark:text-cream" />
-          <span className="font-tech text-sm text-navy/40 dark:text-cream/40">¿Qué necesitás resolver hoy?</span>
+        <Link to="/categoria/hogar" className="flex items-center gap-2 rounded-pill bg-accent px-4 py-2.5">
+          <Icon name="search" className="text-cream" />
+          <span className="font-tech text-sm text-cream/80">¿Qué necesitás resolver hoy?</span>
         </Link>
       </div>
 

@@ -32,20 +32,20 @@ export function RoleSwitch({ active }: { active: "client" | "provider" }) {
   }
 
   return (
-    <div className="flex h-9 items-center rounded-pill bg-navy p-1">
-      <Link to="/notificaciones" aria-label="Notificaciones" className="flex h-7 w-7 items-center justify-center rounded-l-pill bg-accent">
-        <img src="/icons/campana.png" alt="" className="h-4 w-4" />
+    <div className="flex h-12 items-center rounded-pill bg-navy p-1">
+      <Link to="/notificaciones" aria-label="Notificaciones" className="flex h-10 w-10 items-center justify-center rounded-l-pill bg-accent">
+        <img src="/icons/campana.png" alt="" className="h-5 w-5" />
       </Link>
       <button
         onClick={(e) => switchTo("client", e)}
-        className={clsx("h-7 px-3 font-rounded text-xs font-bold", active === "client" ? "bg-accent text-cream" : "text-accent/60")}
+        className={clsx("h-10 px-3 font-rounded text-xs font-bold", active === "client" ? "bg-accent text-cream" : "text-accent/60")}
       >
         Cliente
       </button>
       <button
         onClick={(e) => switchTo("provider", e)}
         className={clsx(
-          "h-7 rounded-r-pill px-3 font-rounded text-xs font-bold",
+          "h-10 rounded-r-pill px-3 font-rounded text-xs font-bold",
           active === "provider" ? "bg-accent text-cream" : "text-accent/60"
         )}
       >
