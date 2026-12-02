@@ -3,6 +3,7 @@ import { TabBar } from "@/components/layout/TabBar";
 import { Icon } from "@/components/ui/Icon";
 import { Avatar } from "@/components/ui/Avatar";
 import { Badge } from "@/components/ui/Badge";
+import { NotificationBell } from "@/components/ui/NotificationBell";
 import { RoleSwitch } from "@/components/ui/RoleSwitch";
 import { useAuth } from "@/context/AuthContext";
 import { useOwnProviderDetails, useToggleAvailability } from "@/hooks/useOwnProvider";
@@ -22,7 +23,8 @@ export default function ProviderHome() {
 
   return (
     <div className="min-h-screen bg-cream dark:bg-navy-dark pb-24">
-      <header className="flex items-center justify-end px-6 pt-10">
+      <header className="flex items-center justify-end gap-2 px-6 pt-10">
+        <NotificationBell />
         <RoleSwitch active="provider" />
       </header>
 
