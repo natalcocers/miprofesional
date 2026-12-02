@@ -12,7 +12,7 @@ export default function Favorites() {
 
   return (
     <div className="min-h-screen bg-cream dark:bg-navy-dark px-6 pb-24 pt-10">
-      <h1 className="font-logo text-3xl font-normal text-navy dark:text-cream">favoritos</h1>
+      <h1 className="font-logo text-4xl font-normal text-navy dark:text-cream">favoritos</h1>
       <p className="mb-4 font-tech text-xs text-navy/50 dark:text-cream/50">Tus profesionales de confianza</p>
 
       {isLoading && <p className="font-tech text-sm text-navy/50 dark:text-cream/50">Cargando...</p>}
