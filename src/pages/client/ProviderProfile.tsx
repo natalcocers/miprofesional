@@ -57,66 +57,74 @@ export default function ProviderProfile() {
       </div>
 
       <div className="px-6 pt-3">
-        <div className="flex items-center gap-3">
-          <Avatar name={provider.profile.full_name} src={provider.profile.avatar_url} size="lg" />
-          <div className="flex-1">
-            <p className="flex items-center gap-1 font-caption text-xl font-bold text-navy dark:text-cream">
-              {provider.profile.full_name}
-              {provider.profile.identity_verified && (
-                <Icon name="rosette-discount-check" className="text-base text-green-functional" />
-              )}
-            </p>
-            <p className="font-caption text-xs text-navy/50 dark:text-cream/50">
-              {specialtyLabel(provider.specialties[0])} · {provider.work_zone}
-            </p>
-            {ratingCount > 0 && (
-              <p className="font-tech text-xs text-amber-700">
-                {ratingAvg.toFixed(1)} <Icon name="star" /> · {ratingCount} reseñas
+        <div className="rounded-2xl bg-[#052c7c] p-5">
+          <div className="flex items-center gap-3">
+            <Avatar name={provider.profile.full_name} src={provider.profile.avatar_url} size="xl" />
+            <div className="flex-1">
+              <p className="flex items-center gap-1.5 font-logo text-4xl font-normal text-cream">
+                {provider.profile.full_name}
+                {provider.profile.identity_verified && (
+                  <Icon name="rosette-discount-check" className="text-xl text-green-functional" />
+                )}
               </p>
+              <p className="font-caption text-xs text-cream/60">
+                {specialtyLabel(provider.specialties[0])} · {provider.work_zone}
+              </p>
+              {ratingCount > 0 && (
+                <p className="font-tech text-xs text-[#bce1fc]">
+                  {ratingAvg.toFixed(1)} <Icon name="star-solid" /> · {ratingCount} reseñas
+                </p>
+              )}
+            </div>
+          </div>
+
+          {provider.available_now ? (
+            <Badge tone="available" className="mt-4">Disponible ahora</Badge>
+          ) : (
+            provider.next_slot_label && (
+              <Badge tone="neutral" className="mt-4 !font-caption !bg-cream/10 !text-cream">Agendado — {provider.next_slot_label}</Badge>
+            )
+          )}
+
+          <p className="mb-1 mt-6 font-logo text-2xl font-normal text-cream">Sobre mí</p>
+          <p className="font-caption text-sm leading-relaxed text-cream/80">{provider.bio || "Todavía no cargó su bio."}</p>
+
+          <p className="mb-2 mt-6 font-logo text-2xl font-normal text-cream">Trabajos realizados</p>
+          <div className="flex gap-2">
+            {(gallery?.length ? gallery : [null, null, null]).slice(0, 3).map((item, i) =>
+              item ? (
+                <img key={item.id} src={item.image_url} alt="" className="h-16 w-16 rounded-lg object-cover" />
+              ) : (
+                <div key={i} className="h-16 w-16 rounded-lg bg-cream/10" />
+              )
             )}
           </div>
         </div>
 
-        {provider.available_now ? (
-          <Badge tone="available" className="mt-4">Disponible ahora</Badge>
-        ) : (
-          provider.next_slot_label && (
-            <Badge tone="neutral" className="mt-4 !font-caption">Agendado — {provider.next_slot_label}</Badge>
-          )
-        )}
-
-        <p className="mb-1.5 mt-6 font-rounded text-lg font-bold text-navy dark:text-cream">Sobre mí</p>
-        <p className="font-caption text-sm leading-relaxed text-navy/70 dark:text-cream/70">{provider.bio || "Todavía no cargó su bio."}</p>
-
-        <p className="mb-2 mt-6 font-rounded text-lg font-bold text-navy dark:text-cream">Trabajos realizados</p>
-        <div className="flex gap-2">
-          {(gallery?.length ? gallery : [null, null, null]).slice(0, 3).map((item, i) =>
-            item ? (
-              <img key={item.id} src={item.image_url} alt="" className="h-16 w-16 rounded-lg object-cover" />
-            ) : (
-              <div key={i} className="h-16 w-16 rounded-lg bg-navy/10 dark:bg-cream/10" />
-            )
+        <div className="mt-4 rounded-2xl bg-[#bce1fc] p-5">
+          <p className="mb-2 font-logo text-2xl font-normal text-[#052c7c]">Reseñas</p>
+          {!reviews?.length && <p className="font-tech text-sm text-[#052c7c]/60">Todavía sin reseñas.</p>}
+          {reviews?.slice(0, 2).map((r) => (
+            <div key={r.id} className="mb-2 rounded-xl bg-cream p-2.5">
+              <p className="flex items-center gap-0.5 text-sm text-amber-700">
+                {Array.from({ length: r.rating }).map((_, i) => (
+                  <Icon key={i} name="star-solid" />
+                ))}
+              </p>
+              {r.comment && <p className="mt-1 font-caption text-sm text-navy">{r.comment}</p>}
+              <div className="mt-1 flex flex-wrap gap-1">
+                {r.quick_tags.map((tag) => (
+                  <span key={tag} className="rounded-pill bg-navy/5 px-2 py-0.5 text-xs text-navy/60">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+          {ratingCount > 2 && (
+            <p className="text-center font-tech text-xs text-[#052c7c] underline">Ver las {ratingCount} reseñas</p>
           )}
         </div>
-
-        <p className="mb-2 mt-6 font-rounded text-lg font-bold text-navy dark:text-cream">Reseñas</p>
-        {!reviews?.length && <p className="font-tech text-sm text-navy/50 dark:text-cream/50">Todavía sin reseñas.</p>}
-        {reviews?.slice(0, 2).map((r) => (
-          <div key={r.id} className="mb-2 rounded-xl border-2 border-navy/15 dark:border-cream/15 bg-cream dark:bg-navy-dark p-2.5">
-            <p className="text-xs text-amber-700">{"★".repeat(r.rating)}</p>
-            {r.comment && <p className="mt-1 font-caption text-sm text-navy dark:text-cream">{r.comment}</p>}
-            <div className="mt-1 flex flex-wrap gap-1">
-              {r.quick_tags.map((tag) => (
-                <span key={tag} className="rounded-pill bg-navy/5 dark:bg-cream/5 px-2 py-0.5 text-xs text-navy/60 dark:text-cream/60">
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </div>
-        ))}
-        {ratingCount > 2 && (
-          <p className="text-center font-tech text-xs text-accent underline">Ver las {ratingCount} reseñas</p>
-        )}
       </div>
 
       <div className="fixed inset-x-0 bottom-0 border-t border-navy/10 dark:border-cream/10 bg-cream dark:bg-navy-dark p-4">
