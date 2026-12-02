@@ -43,7 +43,7 @@ export default function ClientHome() {
             {profile.location_label}
           </p>
         ) : (
-          <Link to="/perfil" className="mt-0.5 block font-tech text-xs text-accent underline">
+          <Link to="/perfil" className="mt-0.5 block font-tech text-xs text-navy/50 dark:text-cream/50">
             Agregá tu ubicación
           </Link>
         )}
@@ -64,7 +64,7 @@ export default function ClientHome() {
         <div className="grid grid-cols-2 gap-3">
           {oficios.map((sp) => (
             <Link key={sp.id} to={`/categoria/${hogar.id}/${sp.id}`}>
-              <div className="flex items-center gap-3 rounded-2xl bg-gradient-to-r from-[#052c7c] to-[#052361] px-4 py-6 hover:brightness-110">
+              <div className="flex items-center gap-3 rounded-2xl bg-navy px-4 py-6 hover:brightness-110">
                 <Icon name={sp.icon} className="text-4xl text-[#bce1fc]" />
                 <span className="font-caption text-lg font-normal text-[#bce1fc]">{sp.label}</span>
               </div>
