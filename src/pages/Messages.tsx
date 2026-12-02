@@ -19,12 +19,12 @@ export default function Messages({ mode }: { mode: "client" | "provider" }) {
         )}
         {conversations?.map((c) => (
           <Link key={c.id} to={`/chat/${c.id}?request=${c.service_request_id}`}>
-            <div className="flex items-center gap-2.5 rounded-xl border-2 border-navy/15 dark:border-cream/15 bg-cream dark:bg-navy-dark p-2.5">
+            <div className="flex items-center gap-2.5 rounded-xl bg-[#052c7c] p-2.5">
               <Avatar name={c.other_name ?? "?"} src={c.other_avatar} size="sm" />
-              <span className="flex-1 font-caption text-sm font-semibold text-navy dark:text-cream">
+              <span className="flex-1 font-caption text-base font-bold text-cream">
                 {c.other_name ?? "Conversación"}
               </span>
-              {c.archived && <span className="font-tech text-xs text-navy/40 dark:text-cream/40">Finalizada</span>}
+              {c.archived && <span className="font-tech text-xs text-cream/50">Finalizada</span>}
             </div>
           </Link>
         ))}
