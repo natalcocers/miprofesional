@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
 
 import Onboarding from "@/pages/Onboarding";
@@ -45,13 +45,8 @@ function RequireProviderMode({ children }: { children: ReactNode }) {
 }
 
 export default function App() {
-  const location = useLocation();
-
   return (
-    // key={pathname} remonta este div en cada cambio de ruta para que la
-    // animación pm-page-in (index.css) se repita — un fade + slide sutil,
-    // no un cambio de layout real.
-    <div key={location.pathname} className="pm-page-in">
+    <>
       <Routes>
       <Route path="/bienvenida" element={<Onboarding />} />
       <Route path="/login" element={<Login />} />
@@ -249,6 +244,6 @@ export default function App() {
 
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
-    </div>
+    </>
   );
 }

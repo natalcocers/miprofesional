@@ -117,27 +117,6 @@
   animation-delay: 1.4s;
 }
 
-/* Transición de entrada al cambiar de pantalla (App.tsx envuelve cada
-   ruta con esta clase, remontada por key={pathname}) — sutil, sin
-   bloquear la interacción ni tapar contenido.
-   Solo opacity, sin transform: un transform activo convierte a este div
-   en el contenedor de posición de sus descendientes "fixed" (spec CSS)
-   mientras dura la animación — y la TabBar, y los CTA fijos de Chat/perfil
-   de profesional, viven adentro. Con translateY se despegaban un instante
-   de su posición real en cada cambio de pantalla si había scroll. */
-@keyframes pm-page-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-.pm-page-in {
-  animation: pm-page-in 0.22s ease-out both;
-}
-
 /* Aparición de badges de estado (Disponible ahora, Nueva, Agendado, etc.)
    — un pequeño "pop" para que el estado se sienta vivo en vez de aparecer
    de golpe. Ver Badge.tsx. */
