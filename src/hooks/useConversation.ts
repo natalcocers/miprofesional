@@ -1,6 +1,14 @@
 import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/lib/supabaseClient";
+import {
+  MOCK_CONVERSATION_ID,
+  addMockMessage,
+  getMockMessages,
+  mockConversation,
+  mockConversationParties,
+  subscribeMockMessages
+} from "@/lib/mockConversations";
 import type { Conversation, Message } from "@/types/database";
 
 // Busca (o crea) la conversación de un pedido. Un service_request tiene
@@ -66,6 +74,10 @@ export function useConversationDetails(conversationId: string | undefined) {
     queryKey: ["conversation-details", conversationId],
     enabled: !!conversationId,
     queryFn: async (): Promise<ConversationWithParties> => {
+      if (conversationId === MOCK_CONVERSATION_ID) {
+        return { ...mockConversation, ...mockConversationParties };
+      }
+
       const { data, error } = await supabase
         .from("conversations")
         .select(
@@ -87,6 +99,13 @@ export function useMessages(conversationId: string | undefined) {
 
   useEffect(() => {
     if (!conversationId) return;
+
+    if (conversationId === MOCK_CONVERSATION_ID) {
+      setMessages(getMockMessages());
+      setLoading(false);
+      return subscribeMockMessages(() => setMessages(getMockMessages()));
+    }
+
     let active = true;
     setLoading(true);
 
@@ -125,6 +144,17 @@ export function useMessages(conversationId: string | undefined) {
 export function useSendMessage() {
   return useMutation({
     mutationFn: async (input: { conversationId: string; senderId: string; body: string }) => {
+      if (input.conversationId === MOCK_CONVERSATION_ID) {
+        addMockMessage({
+          id: `mock-message-${Date.now()}`,
+          conversation_id: input.conversationId,
+          sender_id: input.senderId,
+          body: input.body,
+          created_at: new Date().toISOString()
+        });
+        return;
+      }
+
       const { error } = await supabase.from("messages").insert({
         conversation_id: input.conversationId,
         sender_id: input.senderId,

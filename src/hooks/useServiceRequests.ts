@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/lib/supabaseClient";
 import { GUEST_PROFILE_ID } from "@/context/AuthContext";
+import { mockServiceRequest } from "@/lib/mockConversations";
 import type { Notification, RequestMode, ServiceRequest } from "@/types/database";
 
 // El invitado no tiene filas reales en service_requests (ver
@@ -121,6 +122,8 @@ export function useServiceRequest(id: string | undefined, options?: { refetchInt
     enabled: !!id,
     refetchInterval: options?.refetchInterval,
     queryFn: async (): Promise<ServiceRequest> => {
+      if (id === mockServiceRequest.id) return mockServiceRequest;
+
       const { data, error } = await supabase.from("service_requests").select("*").eq("id", id).single();
       if (error) throw error;
       return data as ServiceRequest;
