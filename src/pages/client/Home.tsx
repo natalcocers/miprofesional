@@ -61,7 +61,7 @@ export default function ClientHome() {
           {oficios.map((sp) => (
             <Link key={sp.id} to={`/categoria/${hogar.id}/${sp.id}`}>
               <div className="flex items-center gap-3 rounded-2xl bg-navy px-4 py-6 hover:brightness-110">
-                <Icon name={sp.icon} className="text-3xl text-cream" />
+                <Icon name={sp.icon} className="text-4xl text-[#bce1fc]" />
                 <span className="font-caption text-base font-bold text-[#bce1fc]">{sp.label}</span>
               </div>
             </Link>
