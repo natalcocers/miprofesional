@@ -50,7 +50,7 @@ export default function ClientListing() {
             <button
               key={f}
               onClick={() => toggleFilter(f)}
-              className={`shrink-0 rounded-pill border-2 px-3.5 py-2 font-tech text-base ${
+              className={`shrink-0 rounded-pill border-2 px-3.5 py-2 font-tech text-base transition duration-150 active:scale-95 ${
                 selected
                   ? "border-navy bg-navy text-cream dark:border-cream dark:bg-cream dark:text-navy"
                   : "border-navy/15 dark:border-cream/15 bg-cream dark:bg-navy-dark text-navy dark:text-cream"
@@ -67,7 +67,7 @@ export default function ClientListing() {
             onClick={() => setView("lista")}
             aria-pressed={view === "lista"}
             aria-label="Ver como lista"
-            className={`flex h-[50px] w-[50px] items-center justify-center rounded-full text-2xl ${
+            className={`flex h-[50px] w-[50px] items-center justify-center rounded-full text-2xl transition duration-150 active:scale-90 ${
               view === "lista" ? "bg-navy text-cream" : "bg-navy/10 text-navy/60 dark:bg-cream/10 dark:text-cream/60"
             }`}
           >
@@ -77,7 +77,7 @@ export default function ClientListing() {
             onClick={() => setView("mapa")}
             aria-pressed={view === "mapa"}
             aria-label="Ver como mapa"
-            className={`flex h-[50px] w-[50px] items-center justify-center rounded-full text-2xl ${
+            className={`flex h-[50px] w-[50px] items-center justify-center rounded-full text-2xl transition duration-150 active:scale-90 ${
               view === "mapa" ? "bg-navy text-cream" : "bg-navy/10 text-navy/60 dark:bg-cream/10 dark:text-cream/60"
             }`}
           >
@@ -110,8 +110,8 @@ export default function ClientListing() {
 
         {view === "lista" && (
           <div className="grid grid-cols-2 gap-3">
-            {visible.map((p) => (
-              <ProviderCard key={p.profile_id} provider={p} />
+            {visible.map((p, i) => (
+              <ProviderCard key={p.profile_id} provider={p} index={i} />
             ))}
           </div>
         )}
