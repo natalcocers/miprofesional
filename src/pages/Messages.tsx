@@ -27,14 +27,9 @@ export default function Messages({ mode }: { mode: "client" | "provider" }) {
         {!isLoading && !conversations?.length && (
           <p className="font-tech text-sm text-navy/50 dark:text-cream/50">Todavía no tenés conversaciones.</p>
         )}
-        {conversations?.map((c, i) => (
-          <Link
-            key={c.id}
-            to={`/chat/${c.id}?request=${c.service_request_id}`}
-            className="block animate-[pm-pop_0.3s_ease-out_both]"
-            style={{ animationDelay: `${i * 60}ms` }}
-          >
-            <div className="flex items-center gap-2.5 rounded-xl bg-[#052c7c] p-2.5 transition duration-150 active:scale-[0.98]">
+        {conversations?.map((c) => (
+          <Link key={c.id} to={`/chat/${c.id}?request=${c.service_request_id}`}>
+            <div className="flex items-center gap-2.5 rounded-xl bg-[#052c7c] p-2.5">
               <Avatar name={c.other_name ?? "?"} src={c.other_avatar} size="sm" />
               <span className="flex-1 font-caption text-base font-bold text-cream">
                 {c.other_name ?? "Conversación"}

@@ -112,7 +112,7 @@ export default function ClientContact() {
               setMode("ahora");
               setStep("formulario");
             }}
-            className="w-full rounded-2xl bg-[#052c7c] p-5 text-left transition duration-150 active:scale-[0.98]"
+            className="w-full rounded-2xl bg-[#052c7c] p-5 text-left"
           >
             <p className="font-logo text-2xl font-normal text-cream">Ahora</p>
             <p className="font-tech text-sm text-cream/60">Necesito que alguien venga lo antes posible.</p>
@@ -122,7 +122,7 @@ export default function ClientContact() {
               setMode("agendado");
               setStep("formulario");
             }}
-            className="w-full rounded-2xl bg-[#052c7c] p-5 text-left transition duration-150 active:scale-[0.98]"
+            className="w-full rounded-2xl bg-[#052c7c] p-5 text-left"
           >
             <p className="font-logo text-2xl font-normal text-cream">Agendado</p>
             <p className="font-tech text-sm text-cream/60">Puedo coordinar un día y horario.</p>
@@ -150,7 +150,7 @@ export default function ClientContact() {
               <button
                 key={chip}
                 onClick={() => toggleChip(chip)}
-                className={`rounded-pill px-3.5 py-2 font-tech text-xs transition duration-150 active:scale-95 ${
+                className={`rounded-pill px-3.5 py-2 font-tech text-xs ${
                   selected ? "bg-navy text-cream" : "border-2 border-navy/15 dark:border-cream/15 bg-cream dark:bg-navy-dark text-navy dark:text-cream"
                 }`}
               >
@@ -160,7 +160,7 @@ export default function ClientContact() {
           })}
           <button
             onClick={() => setOtherSelected((v) => !v)}
-            className={`rounded-pill px-3.5 py-2 font-tech text-xs transition duration-150 active:scale-95 ${
+            className={`rounded-pill px-3.5 py-2 font-tech text-xs ${
               otherSelected ? "bg-navy text-cream" : "border-2 border-dashed border-navy/30 dark:border-cream/30 bg-cream dark:bg-navy-dark text-navy/60 dark:text-cream/60"
             }`}
           >
@@ -263,9 +263,9 @@ export default function ClientContact() {
                 setSelectedDate(day);
                 setSelectedTime(null);
               }}
-              className={`relative flex aspect-square flex-col items-center justify-center rounded-xl transition duration-150 ${
-                available ? "active:scale-90" : ""
-              } ${isSelected ? "bg-navy" : available ? "bg-navy/10 dark:bg-cream/10" : ""}`}
+              className={`relative flex aspect-square flex-col items-center justify-center rounded-xl ${
+                isSelected ? "bg-navy" : available ? "bg-navy/10 dark:bg-cream/10" : ""
+              }`}
             >
               <span
                 className={`font-rounded text-sm font-bold ${
@@ -290,15 +290,12 @@ export default function ClientContact() {
             {selectedDate.toLocaleDateString("es-AR", { month: "long" })}
           </p>
           <div className="flex flex-wrap gap-2">
-            {slots.map((slot, i) => (
+            {slots.map((slot) => (
               <button
                 key={slot.time}
                 disabled={!slot.available}
                 onClick={() => setSelectedTime(slot.time)}
-                style={{ animationDelay: `${i * 40}ms` }}
-                className={`animate-[pm-pop_0.25s_ease-out_both] rounded-pill px-3.5 py-2 font-tech text-xs transition duration-150 ${
-                  slot.available ? "active:scale-95" : ""
-                } ${
+                className={`rounded-pill px-3.5 py-2 font-tech text-xs ${
                   selectedTime === slot.time
                     ? "bg-navy text-cream"
                     : slot.available

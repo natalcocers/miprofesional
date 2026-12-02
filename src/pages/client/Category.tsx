@@ -21,7 +21,7 @@ export default function ClientCategory() {
         {specialties.map((sp) =>
           sp.enabled ? (
             <Link key={sp.id} to={`/categoria/${categoryId}/${sp.id}`}>
-              <div className="flex items-center justify-center gap-2 rounded-pill border-2 border-navy/15 dark:border-cream/15 bg-cream dark:bg-navy-dark px-4 py-3 transition duration-150 hover:border-accent active:scale-95">
+              <div className="flex items-center justify-center gap-2 rounded-pill border-2 border-navy/15 dark:border-cream/15 bg-cream dark:bg-navy-dark px-4 py-3 hover:border-accent">
                 <Icon name={sp.icon} className="text-lg text-navy dark:text-cream" />
                 <span className="font-caption text-base font-bold text-navy dark:text-cream">{sp.label}</span>
               </div>

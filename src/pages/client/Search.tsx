@@ -35,8 +35,8 @@ export default function Search() {
         )}
         {!!results?.length && (
           <div className="grid grid-cols-2 gap-3">
-            {results.map((p, i) => (
-              <ProviderCard key={p.profile_id} provider={p} index={i} />
+            {results.map((p) => (
+              <ProviderCard key={p.profile_id} provider={p} />
             ))}
           </div>
         )}

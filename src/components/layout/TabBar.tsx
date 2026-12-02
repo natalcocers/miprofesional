@@ -60,10 +60,7 @@ export function TabBar({ mode }: { mode: "client" | "provider" }) {
               end
               aria-label={tab.label}
               className={({ isActive }) =>
-                clsx(
-                  "flex items-center justify-center p-2 text-4xl transition duration-150 active:scale-90",
-                  isActive ? "text-cream" : "text-cream/30"
-                )
+                clsx("flex items-center justify-center p-2 text-4xl", isActive ? "text-cream" : "text-cream/30")
               }
             >
               {({ isActive }) =>
@@ -71,7 +68,7 @@ export function TabBar({ mode }: { mode: "client" | "provider" }) {
                   <img
                     src={TAB_IMAGES[tab.icon]}
                     alt=""
-                    className={clsx("h-[50px] w-[50px] transition-opacity duration-150", !isActive && "opacity-30")}
+                    className={clsx("h-[50px] w-[50px]", !isActive && "opacity-30")}
                   />
                 ) : (
                   <Icon name={tab.icon} />

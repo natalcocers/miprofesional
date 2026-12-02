@@ -18,9 +18,9 @@ export default function Favorites() {
       {isLoading && <p className="font-tech text-sm text-navy/50 dark:text-cream/50">Cargando...</p>}
 
       <div className="grid grid-cols-2 gap-3">
-        {favorites?.map((p, i) => (
+        {favorites?.map((p) => (
           <div key={p.profile_id}>
-            <ProviderCard provider={p} index={i} />
+            <ProviderCard provider={p} />
             <button
               onClick={() => navigate(`/profesional/${p.profile_id}/contacto`)}
               className="mt-1 block w-full text-center font-tech text-xs text-accent"

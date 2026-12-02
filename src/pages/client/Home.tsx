@@ -64,7 +64,7 @@ export default function ClientHome() {
         <div className="grid grid-cols-2 gap-3">
           {oficios.map((sp) => (
             <Link key={sp.id} to={`/categoria/${hogar.id}/${sp.id}`}>
-              <div className="flex items-center gap-3 rounded-2xl bg-navy px-4 py-6 transition duration-150 hover:brightness-110 active:scale-[0.97]">
+              <div className="flex items-center gap-3 rounded-2xl bg-navy px-4 py-6 hover:brightness-110">
                 <Icon name={sp.icon} className="text-4xl text-[#bce1fc]" />
                 <span className="font-caption text-lg font-normal text-[#bce1fc]">{sp.label}</span>
               </div>
@@ -82,8 +82,8 @@ export default function ClientHome() {
         )}
 
         <div className="grid grid-cols-2 gap-3">
-          {nearby?.map((p, i) => (
-            <ProviderCard key={p.profile_id} provider={p} index={i} />
+          {nearby?.map((p) => (
+            <ProviderCard key={p.profile_id} provider={p} />
           ))}
         </div>
       </section>

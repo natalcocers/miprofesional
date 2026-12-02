@@ -8,18 +8,10 @@ import type { ProviderListItem } from "@/types/database";
 // nombre abajo, en grilla de 2 columnas) — reemplaza a la tarjeta
 // horizontal anterior en las 4 pantallas donde aparecen profesionales
 // (Home, Listing, Search, Favorites).
-// `index` es opcional: cuando el llamador lo pasa (mapeando una lista),
-// cada tarjeta aparece con un pequeño delay escalonado (mismo patrón que
-// las solicitudes nuevas del prestador, ver provider/Home.tsx) en vez de
-// que la grilla entera aparezca de golpe.
-export function ProviderCard({ provider, index = 0 }: { provider: ProviderListItem; index?: number }) {
+export function ProviderCard({ provider }: { provider: ProviderListItem }) {
   return (
-    <Link
-      to={`/profesional/${provider.profile_id}`}
-      className="block animate-[pm-pop_0.3s_ease-out_both]"
-      style={{ animationDelay: `${index * 60}ms` }}
-    >
-      <div className="flex flex-col items-center justify-center gap-2 rounded-2xl bg-accent px-4 py-7 transition duration-150 active:scale-[0.97]">
+    <Link to={`/profesional/${provider.profile_id}`}>
+      <div className="flex flex-col items-center justify-center gap-2 rounded-2xl bg-accent px-4 py-7">
         <Avatar name={provider.profile.full_name} src={provider.profile.avatar_url} size="xl" />
         <div className="text-center">
           <p className="font-caption text-lg font-normal text-cream">{provider.profile.full_name}</p>
