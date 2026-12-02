@@ -83,9 +83,12 @@ export default function ProviderHome() {
           {!requests?.length && <p className="font-tech text-sm text-cream/60">No tenés solicitudes pendientes.</p>}
 
           <div className="space-y-2">
-            {requests?.map((r) => (
+            {requests?.map((r, i) => (
               <Link key={r.id} to={`/prestador/solicitudes/${r.id}`}>
-                <div className="flex items-center gap-2.5 rounded-xl bg-cream p-2.5">
+                <div
+                  className="flex items-center gap-2.5 rounded-xl bg-cream p-2.5 animate-[pm-pop_0.3s_ease-out_both]"
+                  style={{ animationDelay: `${i * 120}ms` }}
+                >
                   <div className="flex-1">
                     <p className="font-rounded text-sm font-semibold text-navy capitalize">{r.specialty}</p>
                     <p className="font-tech text-xs text-navy/50">{r.reason_chips.join(", ")}</p>

@@ -1,6 +1,53 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/lib/supabaseClient";
+import { GUEST_PROFILE_ID } from "@/context/AuthContext";
 import type { Notification, RequestMode, ServiceRequest } from "@/types/database";
+
+// El invitado no tiene filas reales en service_requests (ver
+// AuthContext.tsx) — sin este corte, la consulta a Supabase fallaba
+// (provider_id = "guest" no es un uuid válido) y el home de prestador
+// se veía siempre vacío. Dos ejemplos fijos (uno urgente, uno agendado)
+// para que el invitado vea cómo se ve una solicitud nueva.
+const GUEST_INCOMING_REQUESTS: ServiceRequest[] = [
+  {
+    id: "guest-req-urgente",
+    client_id: "guest-client",
+    provider_id: GUEST_PROFILE_ID,
+    specialty: "plomeria",
+    reason_chips: ["Pérdida de agua"],
+    description: null,
+    photo_url: null,
+    mode: "ahora",
+    status: "buscando",
+    scheduled_for: null,
+    attempt_count: 0,
+    max_attempts: 3,
+    requested_at: new Date().toISOString(),
+    responded_at: null,
+    completed_at: null,
+    closed_at: null,
+    created_at: new Date().toISOString()
+  },
+  {
+    id: "guest-req-agendado",
+    client_id: "guest-client",
+    provider_id: GUEST_PROFILE_ID,
+    specialty: "plomeria",
+    reason_chips: ["Instalación de grifería"],
+    description: null,
+    photo_url: null,
+    mode: "agendado",
+    status: "pendiente",
+    scheduled_for: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString(),
+    attempt_count: 0,
+    max_attempts: 3,
+    requested_at: new Date(Date.now() - 60 * 60 * 1000).toISOString(),
+    responded_at: null,
+    completed_at: null,
+    closed_at: null,
+    created_at: new Date(Date.now() - 60 * 60 * 1000).toISOString()
+  }
+];
 
 // Centro de notificaciones (mapa de UX sección 6) — se dispara acá, en el
 // mismo punto donde cambia el estado real, para no duplicar la lógica de
@@ -87,6 +134,8 @@ export function useIncomingRequests(providerId: string | undefined) {
     queryKey: ["service-requests", "incoming", providerId],
     enabled: !!providerId,
     queryFn: async (): Promise<ServiceRequest[]> => {
+      if (providerId === GUEST_PROFILE_ID) return GUEST_INCOMING_REQUESTS;
+
       const { data, error } = await supabase
         .from("service_requests")
         .select("*")
