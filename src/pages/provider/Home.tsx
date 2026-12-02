@@ -57,7 +57,7 @@ export default function ProviderHome() {
           }`}
         >
           <div>
-            <p className={`font-rounded text-base font-bold ${availableNow ? "text-[#173404]" : "text-navy dark:text-cream"}`}>
+            <p className={`font-tech text-base font-medium ${availableNow ? "text-[#173404]" : "text-navy dark:text-cream"}`}>
               {availableNow ? "Estás disponible ahora" : "No estás disponible"}
             </p>
             <p className={`mt-0.5 font-tech text-xs ${availableNow ? "text-[#27500a]" : "text-navy/50 dark:text-cream/50"}`}>
@@ -82,15 +82,15 @@ export default function ProviderHome() {
 
           {!requests?.length && <p className="font-tech text-sm text-cream/60">No tenés solicitudes pendientes.</p>}
 
-          <div className="space-y-3">
+          <div className="space-y-4">
             {requests?.map((r, i) => (
-              <Link key={r.id} to={`/prestador/solicitudes/${r.id}`}>
+              <Link key={r.id} to={`/prestador/solicitudes/${r.id}`} className="block">
                 <div
-                  className="flex items-center gap-3 rounded-xl bg-cream p-3 animate-[pm-pop_0.3s_ease-out_both]"
+                  className="flex items-center gap-3 rounded-xl bg-cream p-3 shadow-sm animate-[pm-pop_0.3s_ease-out_both]"
                   style={{ animationDelay: `${i * 120}ms` }}
                 >
                   <div className="flex-1">
-                    <p className="font-rounded text-base font-bold text-navy capitalize">{r.specialty}</p>
+                    <p className="font-tech text-base font-medium text-navy capitalize">{r.specialty}</p>
                     <p className="mt-0.5 font-tech text-xs text-navy/50">{r.reason_chips.join(", ")}</p>
                   </div>
                   {r.mode === "ahora" ? (
