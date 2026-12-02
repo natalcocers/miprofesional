@@ -13,7 +13,7 @@ export default function Search() {
 
   return (
     <div className="min-h-screen bg-cream dark:bg-navy-dark px-6 pb-24 pt-10">
-      <h1 className="mb-4 font-logo text-4xl font-normal text-[#070f33] dark:text-cream">buscar</h1>
+      <h1 className="mb-4 font-logo text-4xl font-normal text-[#070f33] dark:text-cream">Buscar</h1>
       <div className="flex items-center gap-3 rounded-pill bg-gradient-to-r from-[#052c7c] to-[#052361] px-4 py-2">
         <img src={lupaIcon} alt="" className="h-[50px] w-[50px] shrink-0" />
         <input

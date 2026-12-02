@@ -14,7 +14,7 @@ export default function ClientHome() {
   const { profile } = useAuth();
   const { data: nearby, isLoading } = useNearbyProviders();
   const firstName = profile?.full_name?.split(" ")[0] ?? "";
-  const greeting = firstName ? `hola, ${firstName}` : "hola de nuevo";
+  const greeting = firstName ? `Hola, ${firstName}` : "Hola de nuevo";
   // Única categoría (Hogar) — la tarjeta de categoría ya no tiene sentido
   // acá, se muestran directo sus oficios (pedido de Natalia).
   const [hogar] = categories;
@@ -60,7 +60,7 @@ export default function ClientHome() {
       </div>
 
       <section className="px-6 pt-4">
-        <p className="mb-1 font-logo text-2xl font-normal text-[#070f33] dark:text-cream">categorías</p>
+        <p className="mb-1 font-logo text-2xl font-normal text-[#070f33] dark:text-cream">Categorías</p>
         <div className="grid grid-cols-2 gap-3">
           {oficios.map((sp) => (
             <Link key={sp.id} to={`/categoria/${hogar.id}/${sp.id}`}>
@@ -74,7 +74,7 @@ export default function ClientHome() {
       </section>
 
       <section className="px-6 pt-4">
-        <p className="mb-1 font-logo text-2xl font-normal text-[#070f33] dark:text-cream">cerca tuyo ahora</p>
+        <p className="mb-1 font-logo text-2xl font-normal text-[#070f33] dark:text-cream">Cerca tuyo ahora</p>
 
         {isLoading && <p className="font-tech text-sm text-navy/40 dark:text-cream/40">Buscando profesionales...</p>}
         {!isLoading && !nearby?.length && (

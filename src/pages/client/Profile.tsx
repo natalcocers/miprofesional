@@ -60,7 +60,7 @@ export default function ClientProfile() {
 
   return (
     <div className="min-h-screen bg-cream px-6 pb-24 pt-10 dark:bg-navy-dark">
-      <h1 className="mb-4 font-logo text-4xl font-normal text-[#070f33] dark:text-cream">mi perfil</h1>
+      <h1 className="mb-4 font-logo text-4xl font-normal text-[#070f33] dark:text-cream">Mi perfil</h1>
 
       <div className="flex items-center gap-3 rounded-2xl bg-[#052c7c] p-4">
         <Avatar name={profile?.full_name || "Invitado"} src={profile?.avatar_url} size="xl" />
