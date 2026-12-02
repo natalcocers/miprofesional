@@ -18,7 +18,7 @@ export default function ProviderHome() {
   const { data: requests } = useIncomingRequests(profile?.id);
   const toggleAvailability = useToggleAvailability();
   const firstName = profile?.full_name?.split(" ")[0] ?? "";
-  const greeting = firstName ? `hola, ${firstName}` : "hola de nuevo";
+  const greeting = firstName ? `Hola, ${firstName}` : "Hola de nuevo";
   // El invitado no tiene fila en provider_details (ver AuthContext.tsx), así
   // que useOwnProviderDetails siempre devuelve null para él — sin este
   // corte, el toggle quedaba pegado en "No estás disponible" y el click
@@ -78,20 +78,20 @@ export default function ProviderHome() {
         </button>
 
         <div className="mt-4 rounded-2xl bg-[#052c7c] p-4">
-          <p className="mb-1 font-logo text-2xl font-normal text-cream">solicitudes nuevas</p>
+          <p className="mb-2 font-logo text-2xl font-normal text-cream">Solicitudes nuevas</p>
 
           {!requests?.length && <p className="font-tech text-sm text-cream/60">No tenés solicitudes pendientes.</p>}
 
-          <div className="space-y-2">
+          <div className="space-y-3">
             {requests?.map((r, i) => (
               <Link key={r.id} to={`/prestador/solicitudes/${r.id}`}>
                 <div
-                  className="flex items-center gap-2.5 rounded-xl bg-cream p-2.5 animate-[pm-pop_0.3s_ease-out_both]"
+                  className="flex items-center gap-3 rounded-xl bg-cream p-3 animate-[pm-pop_0.3s_ease-out_both]"
                   style={{ animationDelay: `${i * 120}ms` }}
                 >
                   <div className="flex-1">
-                    <p className="font-rounded text-sm font-semibold text-navy capitalize">{r.specialty}</p>
-                    <p className="font-tech text-xs text-navy/50">{r.reason_chips.join(", ")}</p>
+                    <p className="font-rounded text-base font-bold text-navy capitalize">{r.specialty}</p>
+                    <p className="mt-0.5 font-tech text-xs text-navy/50">{r.reason_chips.join(", ")}</p>
                   </div>
                   {r.mode === "ahora" ? (
                     <Badge tone="urgent">Nueva</Badge>
