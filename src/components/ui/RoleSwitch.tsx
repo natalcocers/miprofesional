@@ -10,7 +10,7 @@ import { useCircleTransition, CIRCLE_TRANSITION_DURATION_MS } from "@/context/Ci
 // La píldora interna (el relleno accent) se desliza entre los dos
 // tramos según cuál está seleccionado, en vez de prender/apagar cada
 // botón por separado — pedido explícito de Natalia.
-const SEGMENT_WIDTH = 72;
+const SEGMENT_WIDTH = 58;
 
 export function RoleSwitch({ active }: { active: "client" | "provider" }) {
   const navigate = useNavigate();

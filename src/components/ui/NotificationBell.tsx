@@ -9,10 +9,10 @@ export function NotificationBell() {
     <Link
       to="/notificaciones"
       aria-label="Notificaciones"
-      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-navy/10 dark:bg-cream/10"
+      className="flex h-[62px] w-[62px] shrink-0 items-center justify-center rounded-full bg-navy/10 dark:bg-cream/10"
     >
-      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-accent">
-        <img src={campanaIcon} alt="" className="h-3 w-3" />
+      <span className="flex h-[54px] w-[54px] items-center justify-center rounded-full bg-accent">
+        <img src={campanaIcon} alt="" className="h-[50px] w-[50px]" />
       </span>
     </Link>
   );

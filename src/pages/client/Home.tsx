@@ -22,10 +22,10 @@ export default function ClientHome() {
 
   return (
     <div className="min-h-screen bg-cream dark:bg-navy-dark pb-24">
-      <header className="flex items-center justify-between px-6 pt-10">
+      <header className="flex items-center justify-between px-4 pt-10">
         <Link to="/perfil" className="flex items-center gap-1">
           <Avatar name={profile?.full_name || "Invitado"} src={profile?.avatar_url} size="lg" />
-          <span className="font-caption text-base font-semibold text-navy dark:text-cream">
+          <span className="font-caption text-sm font-semibold text-navy dark:text-cream">
             {profile?.full_name || "Invitado"}
           </span>
         </Link>
