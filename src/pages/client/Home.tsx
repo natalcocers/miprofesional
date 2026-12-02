@@ -36,7 +36,7 @@ export default function ClientHome() {
       </header>
 
       <div className="px-6 pt-4">
-        <p className="font-logo text-3xl font-normal text-navy dark:text-cream">{greeting}</p>
+        <p className="font-logo text-3xl font-normal text-[#070f33] dark:text-cream">{greeting}</p>
         {profile?.location_label ? (
           <p className="mt-0.5 flex items-center gap-1 font-tech text-xs text-navy/50 dark:text-cream/50">
             <Icon name="map-pin" className="text-xs" />
@@ -57,13 +57,13 @@ export default function ClientHome() {
       </div>
 
       <section className="px-6 pt-6">
-        <p className="mb-2 font-logo text-2xl font-normal text-navy dark:text-cream">categorías</p>
+        <p className="mb-2 font-logo text-2xl font-normal text-[#070f33] dark:text-cream">categorías</p>
         <div className="grid grid-cols-2 gap-3">
           {oficios.map((sp) => (
             <Link key={sp.id} to={`/categoria/${hogar.id}/${sp.id}`}>
               <div className="flex items-center gap-3 rounded-2xl bg-navy px-4 py-6 hover:brightness-110">
                 <Icon name={sp.icon} className="text-4xl text-[#bce1fc]" />
-                <span className="font-caption text-base font-bold text-[#bce1fc]">{sp.label}</span>
+                <span className="font-caption text-lg font-normal text-[#bce1fc]">{sp.label}</span>
               </div>
             </Link>
           ))}
@@ -71,7 +71,7 @@ export default function ClientHome() {
       </section>
 
       <section className="px-6 pt-6">
-        <p className="mb-2 font-logo text-2xl font-normal text-navy dark:text-cream">cerca tuyo ahora</p>
+        <p className="mb-2 font-logo text-2xl font-normal text-[#070f33] dark:text-cream">cerca tuyo ahora</p>
 
         {isLoading && <p className="font-tech text-sm text-navy/40 dark:text-cream/40">Buscando profesionales...</p>}
         {!isLoading && !nearby?.length && (
