@@ -7,6 +7,9 @@
 //
 // Al menos 5 profesionales por oficio (pedido de Natalia), todos
 // ubicados dentro de CABA (no GBA) para que el mapa los muestre bien.
+import juanperezAvatar from "@/assets/avatars/juanperez.webp";
+import cerrajeraAvatar from "@/assets/avatars/cerrajera.jpeg";
+import carpinteroAvatar from "@/assets/avatars/carpintero.jpeg";
 import type { ProviderListItem } from "@/types/database";
 
 export const mockProviders: ProviderListItem[] = [
@@ -25,7 +28,7 @@ export const mockProviders: ProviderListItem[] = [
     location_lng: -58.4205,
     created_at: "",
     updated_at: "",
-    profile: { id: "mock-plomeria", full_name: "Juan Pérez", avatar_url: "/avatars/juanperez.webp", identity_verified: true }
+    profile: { id: "mock-plomeria", full_name: "Juan Pérez", avatar_url: juanperezAvatar, identity_verified: true }
   },
   {
     profile_id: "mock-plomeria-2",
@@ -271,7 +274,7 @@ export const mockProviders: ProviderListItem[] = [
     location_lng: -58.4635,
     created_at: "",
     updated_at: "",
-    profile: { id: "mock-cerrajeria", full_name: "Lucía Fernández", avatar_url: "/avatars/cerrajera.jpeg", identity_verified: true }
+    profile: { id: "mock-cerrajeria", full_name: "Lucía Fernández", avatar_url: cerrajeraAvatar, identity_verified: true }
   },
   {
     profile_id: "mock-cerrajeria-2",
@@ -435,7 +438,7 @@ export const mockProviders: ProviderListItem[] = [
     location_lng: -58.3816,
     created_at: "",
     updated_at: "",
-    profile: { id: "mock-carpintero-2", full_name: "Carlos Rodríguez", avatar_url: "/avatars/carpintero.jpeg", identity_verified: true }
+    profile: { id: "mock-carpintero-2", full_name: "Carlos Rodríguez", avatar_url: carpinteroAvatar, identity_verified: true }
   },
   {
     profile_id: "mock-carpinteria",

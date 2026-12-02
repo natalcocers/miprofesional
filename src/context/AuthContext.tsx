@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabaseClient";
+import guestAvatar from "@/assets/avatars/guest.png";
 import type { Profile } from "@/types/database";
 
 interface AuthContextValue {
@@ -29,7 +30,7 @@ function buildGuestProfile(isProviderActive: boolean): Profile {
   return {
     id: GUEST_PROFILE_ID,
     full_name: "",
-    avatar_url: "/avatars/guest.png",
+    avatar_url: guestAvatar,
     phone: null,
     location_label: null,
     identity_verified: true,

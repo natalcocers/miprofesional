@@ -1,6 +1,11 @@
 import { NavLink } from "react-router-dom";
 import clsx from "clsx";
 import { Icon } from "@/components/ui/Icon";
+import homeIcon from "@/assets/icons/home.png";
+import lupaIcon from "@/assets/icons/lupa.png";
+import corazonIcon from "@/assets/icons/corazon.png";
+import chatsIcon from "@/assets/icons/chats.png";
+import usuarioIcon from "@/assets/icons/usuario.png";
 
 interface Tab {
   to: string;
@@ -10,13 +15,15 @@ interface Tab {
 
 // Set de íconos redondeados que trajo Natalia (ver imgs/) para esta
 // barra — reemplaza al de Tabler solo donde hay reemplazo (Solicitudes
-// y Calendario, del lado prestador, siguen con el de Tabler).
+// y Calendario, del lado prestador, siguen con el de Tabler). Importados
+// como módulo (no como string suelto) para que Vite les aplique el
+// "base" correcto — ver src/pages/client/Home.tsx para el porqué.
 const TAB_IMAGES: Record<string, string> = {
-  "home-2": "/icons/home.png",
-  search: "/icons/lupa.png",
-  heart: "/icons/corazon.png",
-  message: "/icons/chats.png",
-  user: "/icons/usuario.png"
+  "home-2": homeIcon,
+  search: lupaIcon,
+  heart: corazonIcon,
+  message: chatsIcon,
+  user: usuarioIcon
 };
 
 // Íconos y orden tomados 1:1 de los mockups de home cliente/prestador

@@ -8,6 +8,7 @@ import { RoleSwitch } from "@/components/ui/RoleSwitch";
 import { useAuth } from "@/context/AuthContext";
 import { useNearbyProviders } from "@/hooks/useProviders";
 import { categories } from "@/lib/catalog";
+import lupaIcon from "@/assets/icons/lupa.png";
 
 export default function ClientHome() {
   const { profile } = useAuth();
@@ -50,7 +51,7 @@ export default function ClientHome() {
 
       <div className="px-6 pt-4">
         <Link to="/categoria/hogar" className="flex items-center gap-3 rounded-pill bg-navy px-4 py-2">
-          <img src="/icons/lupa.png" alt="" className="h-[50px] w-[50px] shrink-0" />
+          <img src={lupaIcon} alt="" className="h-[50px] w-[50px] shrink-0" />
           <span className="font-tech text-base text-cream">¿Qué necesitás resolver hoy?</span>
         </Link>
       </div>

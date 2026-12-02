@@ -2,6 +2,7 @@ import { useState } from "react";
 import { TabBar } from "@/components/layout/TabBar";
 import { ProviderCard } from "@/components/ui/ProviderCard";
 import { useSearchProviders } from "@/hooks/useProviders";
+import lupaIcon from "@/assets/icons/lupa.png";
 
 // Tab "Buscar" del home cliente (ícono de lupa en la barra inferior,
 // docs/promatch_home_cliente_mockup.html) — búsqueda libre por nombre de
@@ -13,7 +14,7 @@ export default function Search() {
   return (
     <div className="min-h-screen bg-cream dark:bg-navy-dark px-6 pb-24 pt-10">
       <div className="flex items-center gap-3 rounded-pill bg-navy px-4 py-2">
-        <img src="/icons/lupa.png" alt="" className="h-[50px] w-[50px] shrink-0" />
+        <img src={lupaIcon} alt="" className="h-[50px] w-[50px] shrink-0" />
         <input
           autoFocus
           value={query}
