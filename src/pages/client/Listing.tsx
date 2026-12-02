@@ -7,7 +7,7 @@ import { Icon } from "@/components/ui/Icon";
 import { Button } from "@/components/ui/Button";
 import { useProviders } from "@/hooks/useProviders";
 import { useProviderRatings } from "@/hooks/useReviews";
-import { categoryLabel, specialtyLabel } from "@/lib/catalog";
+import { specialtyLabel } from "@/lib/catalog";
 import { ProvidersMap } from "@/components/ui/ProvidersMap";
 
 const filters = ["Disponible ahora", "Mejor calificado", "Más cerca"] as const;
@@ -16,7 +16,7 @@ const filters = ["Disponible ahora", "Mejor calificado", "Más cerca"] as const;
 // junto al nombre, no como chip — el badge verde queda reservado para
 // "Disponible ahora".
 export default function ClientListing() {
-  const { categoryId, specialtyId } = useParams();
+  const { specialtyId } = useParams();
   const [activeFilters, setActiveFilters] = useState<string[]>([]);
   const [view, setView] = useState<"lista" | "mapa">("lista");
   const { data: providers, isLoading, error } = useProviders(specialtyId ?? "");
@@ -39,9 +39,9 @@ export default function ClientListing() {
   }
 
   return (
-    <div className="min-h-screen bg-cream dark:bg-navy-dark px-6 pb-24 pt-6">
-      <BackHeader label={categoryLabel(specialtyId) || "Categorías"} to={`/categoria/${categoryId ?? "hogar"}`} />
-      <h1 className="mb-3 mt-2 font-rounded text-lg font-bold text-navy dark:text-cream">{specialtyLabel(specialtyId)}</h1>
+    <div className="min-h-screen bg-cream dark:bg-navy-dark px-6 pb-32 pt-6">
+      <BackHeader label="Categorías" to="/" />
+      <h1 className="mb-3 mt-2 font-logo text-4xl font-normal text-[#070f33] dark:text-cream">{specialtyLabel(specialtyId)}</h1>
 
       <div className="flex items-center justify-between gap-2">
         <div className="flex gap-2 overflow-x-auto pb-1">
@@ -51,7 +51,7 @@ export default function ClientListing() {
               <button
                 key={f}
                 onClick={() => toggleFilter(f)}
-                className={`shrink-0 rounded-pill border-2 px-3.5 py-2 font-tech text-xs ${
+                className={`shrink-0 rounded-pill border-2 px-3.5 py-2 font-tech text-base ${
                   selected
                     ? "border-[#327af3] bg-navy text-[#327af3] dark:bg-cream dark:text-navy"
                     : "border-navy/15 dark:border-cream/15 bg-cream dark:bg-navy-dark text-navy dark:text-cream"
@@ -63,12 +63,13 @@ export default function ClientListing() {
           })}
         </div>
 
-        <div className="flex shrink-0 gap-1 rounded-pill border-2 border-navy/15 dark:border-cream/15 p-1">
+        <div className="flex shrink-0 gap-2">
           <button
             onClick={() => setView("lista")}
             aria-pressed={view === "lista"}
-            className={`rounded-pill px-2.5 py-1.5 text-xs ${
-              view === "lista" ? "bg-navy text-cream" : "text-navy/60 dark:text-cream/60"
+            aria-label="Ver como lista"
+            className={`flex h-[50px] w-[50px] items-center justify-center rounded-full text-2xl ${
+              view === "lista" ? "bg-navy text-cream" : "bg-navy/10 text-navy/60 dark:bg-cream/10 dark:text-cream/60"
             }`}
           >
             <Icon name="list" />
@@ -76,8 +77,9 @@ export default function ClientListing() {
           <button
             onClick={() => setView("mapa")}
             aria-pressed={view === "mapa"}
-            className={`rounded-pill px-2.5 py-1.5 text-xs ${
-              view === "mapa" ? "bg-navy text-cream" : "text-navy/60 dark:text-cream/60"
+            aria-label="Ver como mapa"
+            className={`flex h-[50px] w-[50px] items-center justify-center rounded-full text-2xl ${
+              view === "mapa" ? "bg-navy text-cream" : "bg-navy/10 text-navy/60 dark:bg-cream/10 dark:text-cream/60"
             }`}
           >
             <Icon name="map-2" />
