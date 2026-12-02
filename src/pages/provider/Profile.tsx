@@ -55,7 +55,7 @@ export default function ProviderProfile() {
           como Mensajes o Mi perfil del lado cliente, que tampoco la tienen. */}
       {!isActive && <BackHeader label="Perfil" to="/perfil" />}
       <div className="mt-2 flex items-center justify-between">
-        <h1 className="font-rounded text-base font-semibold text-navy dark:text-cream">Mi perfil profesional</h1>
+        <h1 className="font-logo text-4xl font-normal text-[#070f33] dark:text-cream">Mi perfil profesional</h1>
         <button onClick={handleLogout} aria-label="Más opciones">
           <Icon name="dots" className="text-navy/50 dark:text-cream/50" />
         </button>
@@ -120,7 +120,7 @@ export default function ProviderProfile() {
             </div>
           </div>
 
-          <p className="mb-2 mt-4 font-rounded text-sm font-bold text-navy dark:text-cream">Especialidades</p>
+          <p className="mb-1 mt-4 font-logo text-2xl font-normal text-[#070f33] dark:text-cream">Especialidades</p>
           <div className="flex flex-wrap gap-1.5">
             {details?.specialties?.map((s) => (
               <span key={s} className="rounded-pill bg-navy px-3 py-1.5 font-tech text-xs capitalize text-cream">
@@ -177,7 +177,7 @@ export default function ProviderProfile() {
             </div>
           </Link>
 
-          <p className="mb-2 mt-6 font-rounded text-sm font-bold text-navy dark:text-cream">Trabajos realizados</p>
+          <p className="mb-1 mt-6 font-logo text-2xl font-normal text-[#070f33] dark:text-cream">Trabajos realizados</p>
           <div className="flex gap-2">
             {gallery?.map((item) => (
               <img key={item.id} src={item.image_url} alt="" className="h-[60px] w-[60px] rounded-lg object-cover" />
