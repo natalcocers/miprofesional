@@ -185,7 +185,7 @@ export const mockProviders: ProviderListItem[] = [
     bio: "Gasista matriculado, certificaciones e instalaciones.",
     work_zone: "Almagro, CABA",
     available_now: true,
-    rating_avg: 4.8,
+    rating_avg: 4.6,
     rating_count: 102,
     next_slot_label: null,
     location_lat: -34.6089,

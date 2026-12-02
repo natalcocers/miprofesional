@@ -13,15 +13,24 @@ export function useProviders(specialty: string) {
   });
 }
 
-// "Cerca tuyo ahora" del home cliente (mapa de UX 2.1) — disponibles
-// primero, cualquier especialidad.
+// "Cerca tuyo ahora" del home cliente (mapa de UX 2.1) — un profesional
+// por oficio distinto (no los primeros N del array, que al estar
+// agrupados por especialidad en mockProviders.ts terminaban mostrando
+// siempre la misma profesión repetida), ordenados por disponibilidad.
 export function useNearbyProviders(limit = 4) {
   return useQuery({
     queryKey: ["providers", "nearby", limit],
     queryFn: async (): Promise<ProviderListItem[]> => {
-      return [...mockProviders]
-        .sort((a, b) => Number(b.available_now) - Number(a.available_now))
-        .slice(0, limit);
+      const seenSpecialties = new Set<string>();
+      const diverse: ProviderListItem[] = [];
+      for (const p of mockProviders) {
+        const specialty = p.specialties[0];
+        if (seenSpecialties.has(specialty)) continue;
+        seenSpecialties.add(specialty);
+        diverse.push(p);
+        if (diverse.length === limit) break;
+      }
+      return diverse.sort((a, b) => Number(b.available_now) - Number(a.available_now));
     }
   });
 }
