@@ -7,9 +7,56 @@
 //
 // Al menos 5 profesionales por oficio (pedido de Natalia), todos
 // ubicados dentro de CABA (no GBA) para que el mapa los muestre bien.
-import juanperezAvatar from "@/assets/avatars/juanperez.webp";
-import cerrajeraAvatar from "@/assets/avatars/cerrajera.jpeg";
-import carpinteroAvatar from "@/assets/avatars/carpintero.jpeg";
+import juanperezAvatar from "@/assets/avatars/juanperez.png";
+import cerrajeraAvatar from "@/assets/avatars/cerrajera.png";
+import carpinteroAvatar from "@/assets/avatars/carpintero.png";
+import mariagarciaAvatar from "@/assets/avatars/mariagarcia.png";
+import martincorreaAvatar from "@/assets/avatars/martincorrea.png";
+import rosarioacostaAvatar from "@/assets/avatars/rosarioacosta.png";
+import hernansuarezAvatar from "@/assets/avatars/hernansuarez.png";
+import agustinavegaAvatar from "@/assets/avatars/agustinavega.png";
+import federicotorresAvatar from "@/assets/avatars/federicotorres.png";
+import antonellaruizAvatar from "@/assets/avatars/antonellaruiz.png";
+import gonzalopazAvatar from "@/assets/avatars/gonzalopaz.png";
+import milagrosherreraAvatar from "@/assets/avatars/milagrosherrera.png";
+import ramirofloresAvatar from "@/assets/avatars/ramiroflores.png";
+import candeladominguezAvatar from "@/assets/avatars/candeladominguez.png";
+import brunonavarroAvatar from "@/assets/avatars/brunonavarro.png";
+import delfinacamposAvatar from "@/assets/avatars/delfinacampos.png";
+import lautaromoralesAvatar from "@/assets/avatars/lautaromorales.png";
+import joaquinsosaAvatar from "@/assets/avatars/joaquinsosa.png";
+import brendaibanezAvatar from "@/assets/avatars/brendaibanez.png";
+import tomascabreraAvatar from "@/assets/avatars/tomascabrera.png";
+import josefinareyesAvatar from "@/assets/avatars/josefinareyes.png";
+import martingomezAvatar from "@/assets/avatars/martingomez.png";
+import carolinalunaAvatar from "@/assets/avatars/carolinaluna.png";
+import facundovargasAvatar from "@/assets/avatars/facundovargas.png";
+import guadalupeaguirreAvatar from "@/assets/avatars/guadalupeaguirre.png";
+import emilianoperaltaAvatar from "@/assets/avatars/emilianoperalta.png";
+import sofiadiazAvatar from "@/assets/avatars/sofiadiaz.png";
+import ignacioortizAvatar from "@/assets/avatars/ignacioortiz.png";
+import abrilsilvaAvatar from "@/assets/avatars/abrilsilva.png";
+import maximilianorojasAvatar from "@/assets/avatars/maximilianorojas.png";
+import valentinalopezAvatar from "@/assets/avatars/valentinalopez.png";
+import sofiamanzurAvatar from "@/assets/avatars/sofiamanzur.png";
+import camilabenitezAvatar from "@/assets/avatars/camilabenitez.png";
+import leandromedinaAvatar from "@/assets/avatars/leandromedina.png";
+import julietalunaAvatar from "@/assets/avatars/julietaluna.png";
+import diegomartinezAvatar from "@/assets/avatars/diegomartinez.png";
+import ezequielmolinaAvatar from "@/assets/avatars/ezequielmolina.png";
+import victoriacamposAvatar from "@/assets/avatars/victoriacampos.png";
+import francoherreraAvatar from "@/assets/avatars/francoherrera.png";
+import pauladominguezAvatar from "@/assets/avatars/pauladominguez.png";
+import rociosanchezAvatar from "@/assets/avatars/rociosanchez.png";
+import matiasreyesAvatar from "@/assets/avatars/matiasreyes.png";
+import danielarojasAvatar from "@/assets/avatars/danielarojas.png";
+import nicolasgimenezAvatar from "@/assets/avatars/nicolasgimenez.png";
+import florenciaacostaAvatar from "@/assets/avatars/florenciaacosta.png";
+import pabloromeroAvatar from "@/assets/avatars/pabloromero.png";
+import micaelafloresAvatar from "@/assets/avatars/micaelaflores.png";
+import alejandronunezAvatar from "@/assets/avatars/alejandronunez.png";
+import lujanortizAvatar from "@/assets/avatars/lujanortiz.png";
+import santiagomolinaAvatar from "@/assets/avatars/santiagomolina.png";
 import type { ProviderListItem } from "@/types/database";
 
 export const mockProviders: ProviderListItem[] = [
@@ -44,7 +91,7 @@ export const mockProviders: ProviderListItem[] = [
     location_lng: -58.4546,
     created_at: "",
     updated_at: "",
-    profile: { id: "mock-plomeria-2", full_name: "Martín Correa", avatar_url: null, identity_verified: true }
+    profile: { id: "mock-plomeria-2", full_name: "Martín Correa", avatar_url: martincorreaAvatar, identity_verified: true }
   },
   {
     profile_id: "mock-plomeria-3",
@@ -60,7 +107,7 @@ export const mockProviders: ProviderListItem[] = [
     location_lng: -58.3731,
     created_at: "",
     updated_at: "",
-    profile: { id: "mock-plomeria-3", full_name: "Rosario Acosta", avatar_url: null, identity_verified: true }
+    profile: { id: "mock-plomeria-3", full_name: "Rosario Acosta", avatar_url: rosarioacostaAvatar, identity_verified: true }
   },
   {
     profile_id: "mock-plomeria-4",
@@ -76,7 +123,7 @@ export const mockProviders: ProviderListItem[] = [
     location_lng: -58.4891,
     created_at: "",
     updated_at: "",
-    profile: { id: "mock-plomeria-4", full_name: "Hernán Suárez", avatar_url: null, identity_verified: true }
+    profile: { id: "mock-plomeria-4", full_name: "Hernán Suárez", avatar_url: hernansuarezAvatar, identity_verified: true }
   },
   {
     profile_id: "mock-plomeria-5",
@@ -92,7 +139,7 @@ export const mockProviders: ProviderListItem[] = [
     location_lng: -58.4407,
     created_at: "",
     updated_at: "",
-    profile: { id: "mock-plomeria-5", full_name: "Agustina Vega", avatar_url: null, identity_verified: true }
+    profile: { id: "mock-plomeria-5", full_name: "Agustina Vega", avatar_url: agustinavegaAvatar, identity_verified: true }
   },
 
   // ── Electricidad ──────────────────────────────────────────────────
@@ -110,7 +157,7 @@ export const mockProviders: ProviderListItem[] = [
     location_lng: -58.4546,
     created_at: "",
     updated_at: "",
-    profile: { id: "mock-electricidad", full_name: "María García", avatar_url: null, identity_verified: true }
+    profile: { id: "mock-electricidad", full_name: "María García", avatar_url: mariagarciaAvatar, identity_verified: true }
   },
   {
     profile_id: "mock-electricidad-2",
@@ -126,7 +173,7 @@ export const mockProviders: ProviderListItem[] = [
     location_lng: -58.4642,
     created_at: "",
     updated_at: "",
-    profile: { id: "mock-electricidad-2", full_name: "Federico Torres", avatar_url: null, identity_verified: true }
+    profile: { id: "mock-electricidad-2", full_name: "Federico Torres", avatar_url: federicotorresAvatar, identity_verified: true }
   },
   {
     profile_id: "mock-electricidad-3",
@@ -142,7 +189,7 @@ export const mockProviders: ProviderListItem[] = [
     location_lng: -58.4472,
     created_at: "",
     updated_at: "",
-    profile: { id: "mock-electricidad-3", full_name: "Antonella Ruiz", avatar_url: null, identity_verified: true }
+    profile: { id: "mock-electricidad-3", full_name: "Antonella Ruiz", avatar_url: antonellaruizAvatar, identity_verified: true }
   },
   {
     profile_id: "mock-electricidad-4",
@@ -158,7 +205,7 @@ export const mockProviders: ProviderListItem[] = [
     location_lng: -58.4017,
     created_at: "",
     updated_at: "",
-    profile: { id: "mock-electricidad-4", full_name: "Gonzalo Paz", avatar_url: null, identity_verified: true }
+    profile: { id: "mock-electricidad-4", full_name: "Gonzalo Paz", avatar_url: gonzalopazAvatar, identity_verified: true }
   },
   {
     profile_id: "mock-electricidad-5",
@@ -174,7 +221,7 @@ export const mockProviders: ProviderListItem[] = [
     location_lng: -58.4823,
     created_at: "",
     updated_at: "",
-    profile: { id: "mock-electricidad-5", full_name: "Milagros Herrera", avatar_url: null, identity_verified: true }
+    profile: { id: "mock-electricidad-5", full_name: "Milagros Herrera", avatar_url: milagrosherreraAvatar, identity_verified: true }
   },
 
   // ── Gas ───────────────────────────────────────────────────────────
@@ -192,7 +239,7 @@ export const mockProviders: ProviderListItem[] = [
     location_lng: -58.4205,
     created_at: "",
     updated_at: "",
-    profile: { id: "mock-gas-1", full_name: "Ramiro Flores", avatar_url: null, identity_verified: true }
+    profile: { id: "mock-gas-1", full_name: "Ramiro Flores", avatar_url: ramirofloresAvatar, identity_verified: true }
   },
   {
     profile_id: "mock-gas-2",
@@ -208,7 +255,7 @@ export const mockProviders: ProviderListItem[] = [
     location_lng: -58.4178,
     created_at: "",
     updated_at: "",
-    profile: { id: "mock-gas-2", full_name: "Candela Domínguez", avatar_url: null, identity_verified: true }
+    profile: { id: "mock-gas-2", full_name: "Candela Domínguez", avatar_url: candeladominguezAvatar, identity_verified: true }
   },
   {
     profile_id: "mock-gas-3",
@@ -224,7 +271,7 @@ export const mockProviders: ProviderListItem[] = [
     location_lng: -58.4395,
     created_at: "",
     updated_at: "",
-    profile: { id: "mock-gas-3", full_name: "Bruno Navarro", avatar_url: null, identity_verified: true }
+    profile: { id: "mock-gas-3", full_name: "Bruno Navarro", avatar_url: brunonavarroAvatar, identity_verified: true }
   },
   {
     profile_id: "mock-gas-4",
@@ -240,7 +287,7 @@ export const mockProviders: ProviderListItem[] = [
     location_lng: -58.4869,
     created_at: "",
     updated_at: "",
-    profile: { id: "mock-gas-4", full_name: "Delfina Campos", avatar_url: null, identity_verified: true }
+    profile: { id: "mock-gas-4", full_name: "Delfina Campos", avatar_url: delfinacamposAvatar, identity_verified: true }
   },
   {
     profile_id: "mock-gas-5",
@@ -256,7 +303,7 @@ export const mockProviders: ProviderListItem[] = [
     location_lng: -58.5243,
     created_at: "",
     updated_at: "",
-    profile: { id: "mock-gas-5", full_name: "Lautaro Morales", avatar_url: null, identity_verified: true }
+    profile: { id: "mock-gas-5", full_name: "Lautaro Morales", avatar_url: lautaromoralesAvatar, identity_verified: true }
   },
 
   // ── Cerrajería ────────────────────────────────────────────────────
@@ -290,7 +337,7 @@ export const mockProviders: ProviderListItem[] = [
     location_lng: -58.4536,
     created_at: "",
     updated_at: "",
-    profile: { id: "mock-cerrajeria-2", full_name: "Joaquín Sosa", avatar_url: null, identity_verified: true }
+    profile: { id: "mock-cerrajeria-2", full_name: "Joaquín Sosa", avatar_url: joaquinsosaAvatar, identity_verified: true }
   },
   {
     profile_id: "mock-cerrajeria-3",
@@ -306,7 +353,7 @@ export const mockProviders: ProviderListItem[] = [
     location_lng: -58.489,
     created_at: "",
     updated_at: "",
-    profile: { id: "mock-cerrajeria-3", full_name: "Brenda Ibáñez", avatar_url: null, identity_verified: true }
+    profile: { id: "mock-cerrajeria-3", full_name: "Brenda Ibáñez", avatar_url: brendaibanezAvatar, identity_verified: true }
   },
   {
     profile_id: "mock-cerrajeria-4",
@@ -322,7 +369,7 @@ export const mockProviders: ProviderListItem[] = [
     location_lng: -58.476,
     created_at: "",
     updated_at: "",
-    profile: { id: "mock-cerrajeria-4", full_name: "Tomás Cabrera", avatar_url: null, identity_verified: true }
+    profile: { id: "mock-cerrajeria-4", full_name: "Tomás Cabrera", avatar_url: tomascabreraAvatar, identity_verified: true }
   },
   {
     profile_id: "mock-cerrajeria-5",
@@ -338,7 +385,7 @@ export const mockProviders: ProviderListItem[] = [
     location_lng: -58.5133,
     created_at: "",
     updated_at: "",
-    profile: { id: "mock-cerrajeria-5", full_name: "Josefina Reyes", avatar_url: null, identity_verified: true }
+    profile: { id: "mock-cerrajeria-5", full_name: "Josefina Reyes", avatar_url: josefinareyesAvatar, identity_verified: true }
   },
 
   // ── Pintura ───────────────────────────────────────────────────────
@@ -356,7 +403,7 @@ export const mockProviders: ProviderListItem[] = [
     location_lng: -58.4891,
     created_at: "",
     updated_at: "",
-    profile: { id: "mock-pintura", full_name: "Martín Gómez", avatar_url: null, identity_verified: true }
+    profile: { id: "mock-pintura", full_name: "Martín Gómez", avatar_url: martingomezAvatar, identity_verified: true }
   },
   {
     profile_id: "mock-pintura-2",
@@ -372,7 +419,7 @@ export const mockProviders: ProviderListItem[] = [
     location_lng: -58.3927,
     created_at: "",
     updated_at: "",
-    profile: { id: "mock-pintura-2", full_name: "Carolina Luna", avatar_url: null, identity_verified: true }
+    profile: { id: "mock-pintura-2", full_name: "Carolina Luna", avatar_url: carolinalunaAvatar, identity_verified: true }
   },
   {
     profile_id: "mock-pintura-3",
@@ -388,7 +435,7 @@ export const mockProviders: ProviderListItem[] = [
     location_lng: -58.4205,
     created_at: "",
     updated_at: "",
-    profile: { id: "mock-pintura-3", full_name: "Facundo Vargas", avatar_url: null, identity_verified: true }
+    profile: { id: "mock-pintura-3", full_name: "Facundo Vargas", avatar_url: facundovargasAvatar, identity_verified: true }
   },
   {
     profile_id: "mock-pintura-4",
@@ -404,7 +451,7 @@ export const mockProviders: ProviderListItem[] = [
     location_lng: -58.4642,
     created_at: "",
     updated_at: "",
-    profile: { id: "mock-pintura-4", full_name: "Guadalupe Aguirre", avatar_url: null, identity_verified: true }
+    profile: { id: "mock-pintura-4", full_name: "Guadalupe Aguirre", avatar_url: guadalupeaguirreAvatar, identity_verified: true }
   },
   {
     profile_id: "mock-pintura-5",
@@ -420,7 +467,7 @@ export const mockProviders: ProviderListItem[] = [
     location_lng: -58.4178,
     created_at: "",
     updated_at: "",
-    profile: { id: "mock-pintura-5", full_name: "Emiliano Peralta", avatar_url: null, identity_verified: true }
+    profile: { id: "mock-pintura-5", full_name: "Emiliano Peralta", avatar_url: emilianoperaltaAvatar, identity_verified: true }
   },
 
   // ── Carpintería ───────────────────────────────────────────────────
@@ -454,7 +501,7 @@ export const mockProviders: ProviderListItem[] = [
     location_lng: -58.3927,
     created_at: "",
     updated_at: "",
-    profile: { id: "mock-carpinteria", full_name: "Sofía Díaz", avatar_url: null, identity_verified: true }
+    profile: { id: "mock-carpinteria", full_name: "Sofía Díaz", avatar_url: sofiadiazAvatar, identity_verified: true }
   },
   {
     profile_id: "mock-carpinteria-3",
@@ -470,7 +517,7 @@ export const mockProviders: ProviderListItem[] = [
     location_lng: -58.4395,
     created_at: "",
     updated_at: "",
-    profile: { id: "mock-carpinteria-3", full_name: "Ignacio Ortiz", avatar_url: null, identity_verified: true }
+    profile: { id: "mock-carpinteria-3", full_name: "Ignacio Ortiz", avatar_url: ignacioortizAvatar, identity_verified: true }
   },
   {
     profile_id: "mock-carpinteria-4",
@@ -486,7 +533,7 @@ export const mockProviders: ProviderListItem[] = [
     location_lng: -58.4407,
     created_at: "",
     updated_at: "",
-    profile: { id: "mock-carpinteria-4", full_name: "Abril Silva", avatar_url: null, identity_verified: true }
+    profile: { id: "mock-carpinteria-4", full_name: "Abril Silva", avatar_url: abrilsilvaAvatar, identity_verified: true }
   },
   {
     profile_id: "mock-carpinteria-5",
@@ -502,7 +549,7 @@ export const mockProviders: ProviderListItem[] = [
     location_lng: -58.4823,
     created_at: "",
     updated_at: "",
-    profile: { id: "mock-carpinteria-5", full_name: "Maximiliano Rojas", avatar_url: null, identity_verified: true }
+    profile: { id: "mock-carpinteria-5", full_name: "Maximiliano Rojas", avatar_url: maximilianorojasAvatar, identity_verified: true }
   },
 
   // ── Limpieza ──────────────────────────────────────────────────────
@@ -520,7 +567,7 @@ export const mockProviders: ProviderListItem[] = [
     location_lng: -58.4205,
     created_at: "",
     updated_at: "",
-    profile: { id: "mock-limpieza", full_name: "Valentina López", avatar_url: null, identity_verified: true }
+    profile: { id: "mock-limpieza", full_name: "Valentina López", avatar_url: valentinalopezAvatar, identity_verified: true }
   },
   {
     profile_id: "mock-limpieza-2",
@@ -536,7 +583,7 @@ export const mockProviders: ProviderListItem[] = [
     location_lng: -58.476,
     created_at: "",
     updated_at: "",
-    profile: { id: "mock-limpieza-2", full_name: "Sofía Manzur", avatar_url: null, identity_verified: true }
+    profile: { id: "mock-limpieza-2", full_name: "Sofía Manzur", avatar_url: sofiamanzurAvatar, identity_verified: true }
   },
   {
     profile_id: "mock-limpieza-3",
@@ -552,7 +599,7 @@ export const mockProviders: ProviderListItem[] = [
     location_lng: -58.489,
     created_at: "",
     updated_at: "",
-    profile: { id: "mock-limpieza-3", full_name: "Camila Benítez", avatar_url: null, identity_verified: true }
+    profile: { id: "mock-limpieza-3", full_name: "Camila Benítez", avatar_url: camilabenitezAvatar, identity_verified: true }
   },
   {
     profile_id: "mock-limpieza-4",
@@ -568,7 +615,7 @@ export const mockProviders: ProviderListItem[] = [
     location_lng: -58.4869,
     created_at: "",
     updated_at: "",
-    profile: { id: "mock-limpieza-4", full_name: "Leandro Medina", avatar_url: null, identity_verified: true }
+    profile: { id: "mock-limpieza-4", full_name: "Leandro Medina", avatar_url: leandromedinaAvatar, identity_verified: true }
   },
   {
     profile_id: "mock-limpieza-5",
@@ -584,7 +631,7 @@ export const mockProviders: ProviderListItem[] = [
     location_lng: -58.4823,
     created_at: "",
     updated_at: "",
-    profile: { id: "mock-limpieza-5", full_name: "Julieta Luna", avatar_url: null, identity_verified: true }
+    profile: { id: "mock-limpieza-5", full_name: "Julieta Luna", avatar_url: julietalunaAvatar, identity_verified: true }
   },
 
   // ── Jardinería ────────────────────────────────────────────────────
@@ -602,7 +649,7 @@ export const mockProviders: ProviderListItem[] = [
     location_lng: -58.4205,
     created_at: "",
     updated_at: "",
-    profile: { id: "mock-jardinero", full_name: "Diego Martínez", avatar_url: null, identity_verified: true }
+    profile: { id: "mock-jardinero", full_name: "Diego Martínez", avatar_url: diegomartinezAvatar, identity_verified: true }
   },
   {
     profile_id: "mock-jardinero-2",
@@ -618,7 +665,7 @@ export const mockProviders: ProviderListItem[] = [
     location_lng: -58.4642,
     created_at: "",
     updated_at: "",
-    profile: { id: "mock-jardinero-2", full_name: "Ezequiel Molina", avatar_url: null, identity_verified: true }
+    profile: { id: "mock-jardinero-2", full_name: "Ezequiel Molina", avatar_url: ezequielmolinaAvatar, identity_verified: true }
   },
   {
     profile_id: "mock-jardinero-3",
@@ -634,7 +681,7 @@ export const mockProviders: ProviderListItem[] = [
     location_lng: -58.4546,
     created_at: "",
     updated_at: "",
-    profile: { id: "mock-jardinero-3", full_name: "Victoria Campos", avatar_url: null, identity_verified: true }
+    profile: { id: "mock-jardinero-3", full_name: "Victoria Campos", avatar_url: victoriacamposAvatar, identity_verified: true }
   },
   {
     profile_id: "mock-jardinero-4",
@@ -650,7 +697,7 @@ export const mockProviders: ProviderListItem[] = [
     location_lng: -58.4891,
     created_at: "",
     updated_at: "",
-    profile: { id: "mock-jardinero-4", full_name: "Franco Herrera", avatar_url: null, identity_verified: true }
+    profile: { id: "mock-jardinero-4", full_name: "Franco Herrera", avatar_url: francoherreraAvatar, identity_verified: true }
   },
   {
     profile_id: "mock-jardinero-5",
@@ -666,7 +713,7 @@ export const mockProviders: ProviderListItem[] = [
     location_lng: -58.4472,
     created_at: "",
     updated_at: "",
-    profile: { id: "mock-jardinero-5", full_name: "Paula Domínguez", avatar_url: null, identity_verified: true }
+    profile: { id: "mock-jardinero-5", full_name: "Paula Domínguez", avatar_url: pauladominguezAvatar, identity_verified: true }
   },
 
   // ── Piletas ───────────────────────────────────────────────────────
@@ -684,7 +731,7 @@ export const mockProviders: ProviderListItem[] = [
     location_lng: -58.4546,
     created_at: "",
     updated_at: "",
-    profile: { id: "mock-piletero", full_name: "Rocío Sánchez", avatar_url: null, identity_verified: true }
+    profile: { id: "mock-piletero", full_name: "Rocío Sánchez", avatar_url: rociosanchezAvatar, identity_verified: true }
   },
   {
     profile_id: "mock-piletero-2",
@@ -700,7 +747,7 @@ export const mockProviders: ProviderListItem[] = [
     location_lng: -58.489,
     created_at: "",
     updated_at: "",
-    profile: { id: "mock-piletero-2", full_name: "Matías Reyes", avatar_url: null, identity_verified: true }
+    profile: { id: "mock-piletero-2", full_name: "Matías Reyes", avatar_url: matiasreyesAvatar, identity_verified: true }
   },
   {
     profile_id: "mock-piletero-3",
@@ -716,7 +763,7 @@ export const mockProviders: ProviderListItem[] = [
     location_lng: -58.4823,
     created_at: "",
     updated_at: "",
-    profile: { id: "mock-piletero-3", full_name: "Daniela Rojas", avatar_url: null, identity_verified: true }
+    profile: { id: "mock-piletero-3", full_name: "Daniela Rojas", avatar_url: danielarojasAvatar, identity_verified: true }
   },
   {
     profile_id: "mock-piletero-4",
@@ -732,7 +779,7 @@ export const mockProviders: ProviderListItem[] = [
     location_lng: -58.4407,
     created_at: "",
     updated_at: "",
-    profile: { id: "mock-piletero-4", full_name: "Nicolás Giménez", avatar_url: null, identity_verified: true }
+    profile: { id: "mock-piletero-4", full_name: "Nicolás Giménez", avatar_url: nicolasgimenezAvatar, identity_verified: true }
   },
   {
     profile_id: "mock-piletero-5",
@@ -748,7 +795,7 @@ export const mockProviders: ProviderListItem[] = [
     location_lng: -58.476,
     created_at: "",
     updated_at: "",
-    profile: { id: "mock-piletero-5", full_name: "Florencia Acosta", avatar_url: null, identity_verified: true }
+    profile: { id: "mock-piletero-5", full_name: "Florencia Acosta", avatar_url: florenciaacostaAvatar, identity_verified: true }
   },
 
   // ── Reparaciones (técnico) ────────────────────────────────────────
@@ -766,7 +813,7 @@ export const mockProviders: ProviderListItem[] = [
     location_lng: -58.4333,
     created_at: "",
     updated_at: "",
-    profile: { id: "mock-tecnico", full_name: "Pablo Romero", avatar_url: null, identity_verified: true }
+    profile: { id: "mock-tecnico", full_name: "Pablo Romero", avatar_url: pabloromeroAvatar, identity_verified: true }
   },
   {
     profile_id: "mock-tecnico-2",
@@ -782,7 +829,7 @@ export const mockProviders: ProviderListItem[] = [
     location_lng: -58.4395,
     created_at: "",
     updated_at: "",
-    profile: { id: "mock-tecnico-2", full_name: "Micaela Flores", avatar_url: null, identity_verified: true }
+    profile: { id: "mock-tecnico-2", full_name: "Micaela Flores", avatar_url: micaelafloresAvatar, identity_verified: true }
   },
   {
     profile_id: "mock-tecnico-3",
@@ -798,7 +845,7 @@ export const mockProviders: ProviderListItem[] = [
     location_lng: -58.3731,
     created_at: "",
     updated_at: "",
-    profile: { id: "mock-tecnico-3", full_name: "Alejandro Núñez", avatar_url: null, identity_verified: true }
+    profile: { id: "mock-tecnico-3", full_name: "Alejandro Núñez", avatar_url: alejandronunezAvatar, identity_verified: true }
   },
   {
     profile_id: "mock-tecnico-4",
@@ -814,7 +861,7 @@ export const mockProviders: ProviderListItem[] = [
     location_lng: -58.3927,
     created_at: "",
     updated_at: "",
-    profile: { id: "mock-tecnico-4", full_name: "Luján Ortiz", avatar_url: null, identity_verified: true }
+    profile: { id: "mock-tecnico-4", full_name: "Luján Ortiz", avatar_url: lujanortizAvatar, identity_verified: true }
   },
   {
     profile_id: "mock-tecnico-5",
@@ -830,6 +877,6 @@ export const mockProviders: ProviderListItem[] = [
     location_lng: -58.5133,
     created_at: "",
     updated_at: "",
-    profile: { id: "mock-tecnico-5", full_name: "Santiago Molina", avatar_url: null, identity_verified: true }
+    profile: { id: "mock-tecnico-5", full_name: "Santiago Molina", avatar_url: santiagomolinaAvatar, identity_verified: true }
   }
 ];
