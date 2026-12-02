@@ -161,7 +161,7 @@ const ICONS: Record<string, IconComponent> = {
 // los call sites existentes) en vez de un tamaño fijo en px — mismo
 // comportamiento que tenía el webfont, para no tocar ningún call site.
 const SIZE_STYLE: CSSProperties = { width: "1em", height: "1em" };
-const STROKE_WIDTH = 1.75;
+const STROKE_WIDTH = 1.5;
 
 // Pedido puntual sobre la casita del tab bar: un trazo más grueso agranda
 // el redondeo de esquinas que ya trae Tabler (strokeLinejoin: "round"), o
