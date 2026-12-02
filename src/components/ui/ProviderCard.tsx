@@ -11,7 +11,7 @@ import type { ProviderListItem } from "@/types/database";
 export function ProviderCard({ provider }: { provider: ProviderListItem }) {
   return (
     <Link to={`/profesional/${provider.profile_id}`}>
-      <div className="flex flex-col items-center justify-center gap-2 rounded-2xl bg-accent p-6">
+      <div className="flex flex-col items-center justify-center gap-2 rounded-2xl bg-accent p-7">
         <Avatar name={provider.profile.full_name} src={provider.profile.avatar_url} size="xl" />
         <div className="text-center">
           <p className="font-caption text-lg font-normal text-cream">{provider.profile.full_name}</p>
