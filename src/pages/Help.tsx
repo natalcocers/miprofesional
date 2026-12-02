@@ -18,7 +18,7 @@ const faqs = [
 export default function Help() {
   return (
     <div className="min-h-screen bg-cream px-6 pt-6 pb-10 dark:bg-navy-dark">
-      <BackHeader label="Configuración" to="/perfil" />
+      <BackHeader label="Configuración" />
       <h1 className="mb-5 mt-2 font-rounded text-lg font-bold text-navy dark:text-cream">Ayuda y soporte</h1>
 
       <div className="space-y-4">

@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { TabBar } from "@/components/layout/TabBar";
 import { Icon } from "@/components/ui/Icon";
+import { Avatar } from "@/components/ui/Avatar";
 import { ProviderCard } from "@/components/ui/ProviderCard";
 import { NotificationBell } from "@/components/ui/NotificationBell";
 import { RoleSwitch } from "@/components/ui/RoleSwitch";
@@ -20,27 +21,32 @@ export default function ClientHome() {
 
   return (
     <div className="min-h-screen bg-cream dark:bg-navy-dark pb-24">
-      <header className="flex items-start justify-between px-6 pt-10">
-        <div>
-          <p className="font-logo text-3xl font-normal text-navy dark:text-cream">{greeting}</p>
-          {profile?.location_label ? (
-            <p className="mt-0.5 flex items-center gap-1 font-tech text-xs text-navy/50 dark:text-cream/50">
-              <Icon name="map-pin" className="text-xs" />
-              {profile.location_label}
-            </p>
-          ) : (
-            <Link to="/perfil" className="mt-0.5 block font-tech text-xs text-accent underline">
-              Agregá tu ubicación
-            </Link>
-          )}
-          {profile?.is_provider_active && (
-            <div className="mt-2">
-              <RoleSwitch active="client" />
-            </div>
-          )}
+      <header className="flex items-center justify-between px-6 pt-10">
+        <Link to="/perfil" className="flex items-center gap-2">
+          <Avatar name={profile?.full_name || "Invitado"} src={profile?.avatar_url} size="sm" />
+          <span className="font-caption text-sm font-semibold text-navy dark:text-cream">
+            {profile?.full_name || "Invitado"}
+          </span>
+        </Link>
+        <div className="flex items-center gap-2">
+          <NotificationBell />
+          {profile?.is_provider_active && <RoleSwitch active="client" />}
         </div>
-        <NotificationBell />
       </header>
+
+      <div className="px-6 pt-4">
+        <p className="font-logo text-3xl font-normal text-navy dark:text-cream">{greeting}</p>
+        {profile?.location_label ? (
+          <p className="mt-0.5 flex items-center gap-1 font-tech text-xs text-navy/50 dark:text-cream/50">
+            <Icon name="map-pin" className="text-xs" />
+            {profile.location_label}
+          </p>
+        ) : (
+          <Link to="/perfil" className="mt-0.5 block font-tech text-xs text-accent underline">
+            Agregá tu ubicación
+          </Link>
+        )}
+      </div>
 
       <div className="px-6 pt-4">
         <Link
@@ -57,10 +63,9 @@ export default function ClientHome() {
         <div className="grid grid-cols-2 gap-3">
           {oficios.map((sp) => (
             <Link key={sp.id} to={`/categoria/${hogar.id}/${sp.id}`}>
-              <div className="flex items-center gap-2 rounded-pill bg-accent px-4 py-3.5 hover:brightness-110">
-                <Icon name={sp.icon} className="text-xl text-cream" />
-                <span className="flex-1 text-center font-caption text-base font-bold text-cream">{sp.label}</span>
-                <span className="w-5 shrink-0" aria-hidden="true" />
+              <div className="flex items-center gap-3 rounded-2xl bg-accent px-4 py-4 hover:brightness-110">
+                <Icon name={sp.icon} className="text-2xl text-cream" />
+                <span className="font-caption text-base font-bold text-cream">{sp.label}</span>
               </div>
             </Link>
           ))}

@@ -62,7 +62,7 @@ const sections = [
 export default function Terms() {
   return (
     <div className="min-h-screen bg-cream px-6 pt-6 pb-10 dark:bg-navy-dark">
-      <BackHeader label="Configuración" to="/perfil" />
+      <BackHeader label="Configuración" />
       <h1 className="mb-1 mt-2 font-rounded text-lg font-bold text-navy dark:text-cream">
         Términos y política de privacidad
       </h1>

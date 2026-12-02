@@ -157,6 +157,26 @@ export default function ProviderProfile() {
             </div>
           </Link>
 
+          <Link to="/ayuda">
+            <div className="mt-2 flex items-center justify-between rounded-xl border-2 border-navy/15 dark:border-cream/15 bg-cream dark:bg-navy-dark px-3 py-2.5">
+              <span className="flex items-center gap-1.5 font-tech text-xs text-navy dark:text-cream">
+                <Icon name="help-circle" className="text-sm text-navy dark:text-cream" />
+                Ayuda y soporte
+              </span>
+              <Icon name="chevron-right" className="text-sm text-navy/30 dark:text-cream/30" />
+            </div>
+          </Link>
+
+          <Link to="/terminos">
+            <div className="mt-2 flex items-center justify-between rounded-xl border-2 border-navy/15 dark:border-cream/15 bg-cream dark:bg-navy-dark px-3 py-2.5">
+              <span className="flex items-center gap-1.5 font-tech text-xs text-navy dark:text-cream">
+                <Icon name="file-text" className="text-sm text-navy dark:text-cream" />
+                Términos y política de privacidad
+              </span>
+              <Icon name="chevron-right" className="text-sm text-navy/30 dark:text-cream/30" />
+            </div>
+          </Link>
+
           <p className="mb-2 mt-6 font-rounded text-sm font-bold text-navy dark:text-cream">Trabajos realizados</p>
           <div className="flex gap-2">
             {gallery?.map((item) => (
