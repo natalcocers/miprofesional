@@ -13,7 +13,7 @@ export default function Search() {
   return (
     <div className="min-h-screen bg-cream dark:bg-navy-dark px-6 pb-24 pt-10">
       <div className="flex items-center gap-3 rounded-pill bg-navy px-4 py-2">
-        <img src="/icons/lupa.png" alt="" className="h-[50px] w-[50px] shrink-0" />
+        <img src="/icons/lupa.png" alt="" className="h-[60px] w-[60px] shrink-0" />
         <input
           autoFocus
           value={query}
