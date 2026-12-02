@@ -61,7 +61,7 @@ export function TabBar({ mode }: { mode: "client" | "provider" }) {
                   <img
                     src={TAB_IMAGES[tab.icon]}
                     alt=""
-                    className={clsx("h-8 w-8", !isActive && "opacity-30")}
+                    className={clsx("h-10 w-10", !isActive && "opacity-30")}
                   />
                 ) : (
                   <Icon name={tab.icon} />
