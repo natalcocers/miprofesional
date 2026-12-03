@@ -64,9 +64,9 @@ export default function ClientHome() {
         <div className="grid grid-cols-2 gap-3">
           {oficios.map((sp) => (
             <Link key={sp.id} to={`/categoria/${hogar.id}/${sp.id}`}>
-              <div className="flex items-center gap-3 rounded-2xl bg-navy px-4 py-6 hover:brightness-110">
-                <Icon name={sp.icon} className="text-4xl text-[#bce1fc]" />
-                <span className="font-caption text-lg font-normal text-[#bce1fc]">{sp.label}</span>
+              <div className="flex h-[72px] items-center gap-2 rounded-2xl bg-navy px-3 hover:brightness-110">
+                <Icon name={sp.icon} className="shrink-0 text-2xl text-[#bce1fc]" />
+                <span className="truncate font-caption text-sm font-normal text-[#bce1fc]">{sp.label}</span>
               </div>
             </Link>
           ))}

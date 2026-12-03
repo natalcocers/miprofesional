@@ -21,15 +21,15 @@ export default function ClientCategory() {
         {specialties.map((sp) =>
           sp.enabled ? (
             <Link key={sp.id} to={`/categoria/${categoryId}/${sp.id}`}>
-              <div className="flex items-center justify-center gap-2 rounded-pill border-2 border-navy/15 dark:border-cream/15 bg-cream dark:bg-navy-dark px-4 py-3 hover:border-accent">
-                <Icon name={sp.icon} className="text-lg text-navy dark:text-cream" />
-                <span className="font-caption text-base font-bold text-navy dark:text-cream">{sp.label}</span>
+              <div className="flex h-12 items-center justify-center gap-1.5 rounded-pill border-2 border-navy/15 dark:border-cream/15 bg-cream dark:bg-navy-dark px-3 hover:border-accent">
+                <Icon name={sp.icon} className="shrink-0 text-base text-navy dark:text-cream" />
+                <span className="truncate font-caption text-sm font-bold text-navy dark:text-cream">{sp.label}</span>
               </div>
             </Link>
           ) : (
-            <div key={sp.id} className="flex items-center justify-center gap-2 rounded-pill border-2 border-navy/15 dark:border-cream/15 bg-cream dark:bg-navy-dark px-4 py-3 opacity-40">
-              <Icon name={sp.icon} className="text-lg text-navy dark:text-cream" />
-              <span className="font-caption text-base font-bold text-navy dark:text-cream">{sp.label}</span>
+            <div key={sp.id} className="flex h-12 items-center justify-center gap-1.5 rounded-pill border-2 border-navy/15 dark:border-cream/15 bg-cream dark:bg-navy-dark px-3 opacity-40">
+              <Icon name={sp.icon} className="shrink-0 text-base text-navy dark:text-cream" />
+              <span className="truncate font-caption text-sm font-bold text-navy dark:text-cream">{sp.label}</span>
             </div>
           )
         )}
