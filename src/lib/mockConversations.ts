@@ -122,7 +122,7 @@ const chat2: MockChat = {
       id: "mock-message-5",
       conversation_id: "mock-conversation-2",
       sender_id: GUEST_PROFILE_ID,
-      body: "Hola María, te mando una foto de lo que pasó.",
+      body: "Hola María, se quemó un enchufe de la cocina y saltó la térmica. Te mando una foto de cómo quedó.",
       image_url: enchufeQuemadoPhoto,
       image_caption: "Enchufe quemado después de saltar la térmica",
       created_at: "2026-11-29T16:26:00.000Z"
@@ -145,7 +145,7 @@ const chat2: MockChat = {
       id: "mock-message-8",
       conversation_id: "mock-conversation-2",
       sender_id: "mock-electricidad",
-      body: "Dale, quedamos mañana 14:00. Llevo lo necesario para cambiar el enchufe y revisar el tablero.",
+      body: "Dale, te confirmo la cita: agendada para mañana 14:00. El presupuesto para cambiar el enchufe y revisar el tablero es de $30.000, incluye repuesto.",
       created_at: "2026-11-29T16:34:00.000Z"
     }
   ]
