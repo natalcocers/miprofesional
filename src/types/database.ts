@@ -90,9 +90,11 @@ export interface Message {
   sender_id: string;
   body: string;
   created_at: string;
-  // Leyenda de la foto adjunta, si el mensaje incluye una (chat, mapa de
-  // UX 5.1) — sin backend de archivos todavía, se muestra como una
-  // tarjeta tipo foto con esta leyenda en vez de subir una imagen real.
+  // Foto adjunta, si el mensaje incluye una (chat, mapa de UX 5.1) — sin
+  // backend de archivos todavía, "image_url" es un asset local importado
+  // (ver mockConversations.ts), no una URL subida. "image_caption" es
+  // opcional y se usa como texto alternativo/leyenda corta.
+  image_url?: string;
   image_caption?: string;
 }
 

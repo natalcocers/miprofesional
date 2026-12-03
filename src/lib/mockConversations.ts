@@ -5,6 +5,7 @@
 import juanperezAvatar from "@/assets/avatars/juanperez.png";
 import mariagarciaAvatar from "@/assets/avatars/mariagarcia.png";
 import pabloromeroAvatar from "@/assets/avatars/pabloromero.png";
+import enchufeQuemadoPhoto from "@/assets/gallery/enchufe-quemado.webp";
 import { GUEST_PROFILE_ID } from "@/context/AuthContext";
 import type { Conversation, Message, ServiceRequest } from "@/types/database";
 
@@ -122,6 +123,7 @@ const chat2: MockChat = {
       conversation_id: "mock-conversation-2",
       sender_id: GUEST_PROFILE_ID,
       body: "Hola María, te mando una foto de lo que pasó.",
+      image_url: enchufeQuemadoPhoto,
       image_caption: "Enchufe quemado después de saltar la térmica",
       created_at: "2026-11-29T16:26:00.000Z"
     },

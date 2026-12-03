@@ -121,16 +121,24 @@ export default function Chat() {
               "rounded-bl-md border-2 border-navy/15 dark:border-cream/15 bg-cream dark:bg-navy-dark text-navy dark:text-cream": m.sender_id !== profile?.id
             })}
           >
-            {m.image_caption && (
-              <div
-                className={clsx("mb-1.5 flex flex-col items-center gap-1 rounded-xl border-2 border-dashed px-3 py-4", {
-                  "border-cream/40": m.sender_id === profile?.id,
-                  "border-navy/20 dark:border-cream/20": m.sender_id !== profile?.id
-                })}
-              >
-                <Icon name="camera-plus" className="text-2xl opacity-70" />
-                <span className="font-tech text-xs opacity-70">{m.image_caption}</span>
-              </div>
+            {m.image_url ? (
+              <img
+                src={m.image_url}
+                alt={m.image_caption ?? "Foto adjunta"}
+                className="mb-1.5 w-full rounded-xl object-cover"
+              />
+            ) : (
+              m.image_caption && (
+                <div
+                  className={clsx("mb-1.5 flex flex-col items-center gap-1 rounded-xl border-2 border-dashed px-3 py-4", {
+                    "border-cream/40": m.sender_id === profile?.id,
+                    "border-navy/20 dark:border-cream/20": m.sender_id !== profile?.id
+                  })}
+                >
+                  <Icon name="camera-plus" className="text-2xl opacity-70" />
+                  <span className="font-tech text-xs opacity-70">{m.image_caption}</span>
+                </div>
+              )
             )}
             {m.body}
           </div>
