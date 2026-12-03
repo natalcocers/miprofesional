@@ -160,7 +160,7 @@ const chat3: MockChat = {
     client_id: GUEST_PROFILE_ID,
     provider_id: "mock-tecnico",
     archived: false,
-    created_at: "2026-11-30T09:10:00.000Z"
+    created_at: "2026-12-02T09:10:00.000Z"
   },
   serviceRequest: {
     id: "mock-request-3",
@@ -172,14 +172,14 @@ const chat3: MockChat = {
     photo_url: null,
     mode: "agendado",
     status: "aceptada",
-    scheduled_for: "2026-12-04T11:00:00.000Z",
+    scheduled_for: "2026-12-02T16:00:00.000Z",
     attempt_count: 1,
     max_attempts: 3,
-    requested_at: "2026-11-30T09:05:00.000Z",
-    responded_at: "2026-11-30T09:10:00.000Z",
+    requested_at: "2026-12-02T09:05:00.000Z",
+    responded_at: "2026-12-02T09:10:00.000Z",
     completed_at: null,
     closed_at: null,
-    created_at: "2026-11-30T09:05:00.000Z"
+    created_at: "2026-12-02T09:05:00.000Z"
   },
   parties: { client: CLIENT, provider: { id: "mock-tecnico", full_name: "Pablo Romero", avatar_url: pabloromeroAvatar } },
   initialMessages: [
@@ -188,28 +188,42 @@ const chat3: MockChat = {
       conversation_id: "mock-conversation-3",
       sender_id: GUEST_PROFILE_ID,
       body: "Hola Pablo, el lavarropas carga agua pero no centrifuga. ¿Lo podés ver?",
-      created_at: "2026-11-30T09:06:00.000Z"
+      created_at: "2026-12-02T09:06:00.000Z"
     },
     {
       id: "mock-message-10",
       conversation_id: "mock-conversation-3",
       sender_id: "mock-tecnico",
-      body: "Hola! Sí, seguro es la escobilla del motor. El presupuesto para revisar y cambiarla es de $40.000, incluye repuesto.",
-      created_at: "2026-11-30T09:12:00.000Z"
+      body: "Sí, te lo confirmo. Seguramente es la escobilla del motor, pero tendría que revisarlo. Si es cambio de escobilla serían $40.000 con el repuesto, y si es algo diferente puede ser menos.",
+      created_at: "2026-12-02T09:12:00.000Z"
     },
     {
       id: "mock-message-11",
       conversation_id: "mock-conversation-3",
-      sender_id: GUEST_PROFILE_ID,
-      body: "Me sirve, dale.",
-      created_at: "2026-11-30T09:14:00.000Z"
+      sender_id: "mock-tecnico",
+      body: "¿Hace mucho que pierde agua?",
+      created_at: "2026-12-02T09:13:00.000Z"
     },
     {
       id: "mock-message-12",
       conversation_id: "mock-conversation-3",
+      sender_id: GUEST_PROFILE_ID,
+      body: "Desde ayer a la noche.",
+      created_at: "2026-12-02T09:14:00.000Z"
+    },
+    {
+      id: "mock-message-13",
+      conversation_id: "mock-conversation-3",
+      sender_id: GUEST_PROFILE_ID,
+      body: "¿Cuánto tiempo te va a llevar la reparación?",
+      created_at: "2026-12-02T09:15:00.000Z"
+    },
+    {
+      id: "mock-message-14",
+      conversation_id: "mock-conversation-3",
       sender_id: "mock-tecnico",
-      body: "Perfecto, te confirmo el turno para el jueves 11:00.",
-      created_at: "2026-11-30T09:15:00.000Z"
+      body: "Como una hora. Te confirmo el turno para hoy a las 16:00. Te aviso cuando esté saliendo.",
+      created_at: "2026-12-02T09:16:00.000Z"
     }
   ]
 };
