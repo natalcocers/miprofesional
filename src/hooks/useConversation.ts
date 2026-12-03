@@ -2,11 +2,10 @@ import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/lib/supabaseClient";
 import {
-  MOCK_CONVERSATION_ID,
   addMockMessage,
+  getMockConversationWithParties,
   getMockMessages,
-  mockConversation,
-  mockConversationParties,
+  isMockConversationId,
   subscribeMockMessages
 } from "@/lib/mockConversations";
 import type { Conversation, Message } from "@/types/database";
@@ -74,8 +73,8 @@ export function useConversationDetails(conversationId: string | undefined) {
     queryKey: ["conversation-details", conversationId],
     enabled: !!conversationId,
     queryFn: async (): Promise<ConversationWithParties> => {
-      if (conversationId === MOCK_CONVERSATION_ID) {
-        return { ...mockConversation, ...mockConversationParties };
+      if (isMockConversationId(conversationId)) {
+        return getMockConversationWithParties(conversationId!) as ConversationWithParties;
       }
 
       const { data, error } = await supabase
@@ -100,10 +99,10 @@ export function useMessages(conversationId: string | undefined) {
   useEffect(() => {
     if (!conversationId) return;
 
-    if (conversationId === MOCK_CONVERSATION_ID) {
-      setMessages(getMockMessages());
+    if (isMockConversationId(conversationId)) {
+      setMessages(getMockMessages(conversationId));
       setLoading(false);
-      return subscribeMockMessages(() => setMessages(getMockMessages()));
+      return subscribeMockMessages(conversationId, () => setMessages(getMockMessages(conversationId)));
     }
 
     let active = true;
@@ -144,8 +143,8 @@ export function useMessages(conversationId: string | undefined) {
 export function useSendMessage() {
   return useMutation({
     mutationFn: async (input: { conversationId: string; senderId: string; body: string }) => {
-      if (input.conversationId === MOCK_CONVERSATION_ID) {
-        addMockMessage({
+      if (isMockConversationId(input.conversationId)) {
+        addMockMessage(input.conversationId, {
           id: `mock-message-${Date.now()}`,
           conversation_id: input.conversationId,
           sender_id: input.senderId,
