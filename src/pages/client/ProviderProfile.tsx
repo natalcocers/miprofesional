@@ -112,6 +112,9 @@ export default function ProviderProfile() {
                 ))}
               </p>
               {r.comment && <p className="mt-1 font-caption text-sm text-navy">{r.comment}</p>}
+              {r.image_url && (
+                <img src={r.image_url} alt="" className="mt-2 h-24 w-24 rounded-lg object-cover" />
+              )}
               <div className="mt-1 flex flex-wrap gap-1">
                 {r.quick_tags.map((tag) => (
                   <span key={tag} className="rounded-pill bg-navy/5 px-2 py-0.5 text-xs text-navy/60">

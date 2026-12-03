@@ -107,6 +107,7 @@ export interface Review {
   quick_tags: string[];
   comment: string | null;
   created_at: string;
+  image_url?: string;
 }
 
 export interface ProviderGalleryItem {

@@ -248,6 +248,14 @@ export function getMockServiceRequest(serviceRequestId: string): ServiceRequest 
   return Object.values(mockChats).find((c) => c.serviceRequest.id === serviceRequestId)?.serviceRequest;
 }
 
+// Días con turno agendado del invitado (pedido de Natalia: marcarlos en el
+// calendario del home) — a partir de los pedidos "agendado" de sus chats.
+export function getMockScheduledDates(): Date[] {
+  return Object.values(mockChats)
+    .filter((c) => c.serviceRequest.mode === "agendado" && c.serviceRequest.scheduled_for)
+    .map((c) => new Date(c.serviceRequest.scheduled_for as string));
+}
+
 export function getMockConversationWithParties(conversationId: string) {
   const chat = mockChats[conversationId];
   if (!chat) return undefined;

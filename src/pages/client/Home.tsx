@@ -7,8 +7,29 @@ import { NotificationBell } from "@/components/ui/NotificationBell";
 import { RoleSwitch } from "@/components/ui/RoleSwitch";
 import { useAuth } from "@/context/AuthContext";
 import { useNearbyProviders } from "@/hooks/useProviders";
+import { getMockScheduledDates } from "@/lib/mockConversations";
 import { categories } from "@/lib/catalog";
 import lupaIcon from "@/assets/icons/lupa.png";
+
+function dateKey(d: Date): string {
+  return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+}
+
+// Semana actual (lunes a domingo) para la tira de calendario del home
+// (pedido de Natalia con referencia visual: número + día abreviado, hoy
+// resaltado).
+function getCurrentWeek(): Date[] {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const monday = new Date(today);
+  const offset = today.getDay() === 0 ? -6 : 1 - today.getDay();
+  monday.setDate(today.getDate() + offset);
+  return Array.from({ length: 7 }, (_, i) => {
+    const d = new Date(monday);
+    d.setDate(monday.getDate() + i);
+    return d;
+  });
+}
 
 export default function ClientHome() {
   const { profile } = useAuth();
@@ -19,9 +40,13 @@ export default function ClientHome() {
   // acá, se muestran directo sus oficios (pedido de Natalia).
   const [hogar] = categories;
   const oficios = hogar?.specialties ?? [];
+  const weekDays = getCurrentWeek();
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const scheduledKeys = new Set(getMockScheduledDates().map(dateKey));
 
   return (
-    <div className="min-h-screen bg-cream dark:bg-navy-dark pb-24">
+    <div className="min-h-screen bg-cream dark:bg-navy-dark pb-40">
       <header className="flex items-center justify-between px-4 pt-10">
         <Link to="/perfil" className="flex items-center gap-1">
           <Avatar name={profile?.full_name || "Invitado"} src={profile?.avatar_url} size="lg" />
@@ -85,6 +110,42 @@ export default function ClientHome() {
           {nearby?.map((p) => (
             <ProviderCard key={p.profile_id} provider={p} />
           ))}
+        </div>
+      </section>
+
+      <section className="px-6 pt-4">
+        <p className="mb-1 font-logo text-2xl font-normal text-[#070f33] dark:text-cream">Calendario</p>
+        <div className="flex justify-between gap-1.5">
+          {weekDays.map((day) => {
+            const isToday = day.getTime() === today.getTime();
+            const isAgendado = scheduledKeys.has(dateKey(day));
+            const weekday = day.toLocaleDateString("es-AR", { weekday: "short" }).replace(".", "");
+
+            return (
+              <div
+                key={day.toISOString()}
+                className={`flex flex-1 flex-col items-center gap-0.5 rounded-2xl py-3 ${
+                  isToday ? "bg-navy" : "bg-navy/10 dark:bg-cream/10"
+                } ${isAgendado ? "border-2 border-[#5fc1ff]" : ""}`}
+              >
+                <span className={`font-rounded text-lg font-bold ${isToday ? "text-cream" : "text-navy dark:text-cream"}`}>
+                  {day.getDate()}
+                </span>
+                <span
+                  className={`font-tech text-[10px] uppercase ${
+                    isToday ? "text-cream/70" : "text-navy/50 dark:text-cream/50"
+                  }`}
+                >
+                  {weekday}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="mt-2 flex items-center gap-1.5">
+          <span className="h-2 w-2 rounded-full bg-[#5fc1ff]" />
+          <span className="font-tech text-[10px] text-navy/50 dark:text-cream/50">Agendados</span>
         </div>
       </section>
 

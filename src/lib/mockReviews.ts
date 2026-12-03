@@ -4,7 +4,14 @@
 // una por una: son 50 profesionales y "unas cuantas reseñas" cada uno,
 // a mano serían cientos de objetos casi idénticos.
 import { mockProviders } from "@/lib/mockProviders";
+import juanperezReviewPhoto from "@/assets/reviews/juanperez-review.jpg";
 import type { Review } from "@/types/database";
+
+// Foto que un cliente adjuntó a su reseña (pedido de Natalia), por id de
+// reseña generada más abajo.
+const REVIEW_PHOTOS: Record<string, string> = {
+  "mock-plomeria-r1": juanperezReviewPhoto
+};
 
 const TAGS = ["Puntual", "Prolijo", "Buena comunicación", "Precio justo"];
 
@@ -82,15 +89,17 @@ export const mockReviews: Review[] = mockProviders.flatMap((p, i) => {
   return [0, 1].map((n) => {
     const commentIdx = (i + n) % bank.length;
     const tagIdx = (i + n) % TAGS.length;
+    const id = `${p.profile_id}-r${n + 1}`;
     return {
-      id: `${p.profile_id}-r${n + 1}`,
+      id,
       service_request_id: `${p.profile_id}-sr${n + 1}`,
       reviewer_id: `${p.profile_id}-reviewer${n + 1}`,
       provider_id: p.profile_id,
       rating: n === 0 ? Math.min(5, baseRating) : Math.max(3, baseRating - 1),
       quick_tags: [TAGS[tagIdx], TAGS[(tagIdx + 1) % TAGS.length]],
       comment: bank[commentIdx],
-      created_at: ""
+      created_at: "",
+      image_url: REVIEW_PHOTOS[id]
     } satisfies Review;
   });
 });
