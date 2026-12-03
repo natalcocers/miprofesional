@@ -9,16 +9,6 @@ import { useProvider } from "@/hooks/useProviders";
 import { categoryLabel, getSpecialty, specialtyLabel } from "@/lib/catalog";
 import { isDayAvailable, slotsForDay } from "@/lib/mockAvailability";
 
-const dayLabels = ["D", "L", "M", "M", "J", "V", "S"];
-
-function startOfMonth(date: Date) {
-  return new Date(date.getFullYear(), date.getMonth(), 1);
-}
-
-function addMonths(date: Date, amount: number) {
-  return new Date(date.getFullYear(), date.getMonth() + amount, 1);
-}
-
 function startOfDay(date: Date) {
   return new Date(date.getFullYear(), date.getMonth(), date.getDate());
 }
@@ -46,7 +36,6 @@ export default function ClientContact() {
   const [otherReason, setOtherReason] = useState("");
   const [description, setDescription] = useState("");
   const [photoName, setPhotoName] = useState<string | null>(null);
-  const [viewDate, setViewDate] = useState(() => startOfMonth(new Date()));
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const [selectedTime, setSelectedTime] = useState<string | null>(null);
 
@@ -55,13 +44,13 @@ export default function ClientContact() {
 
   const today = startOfDay(new Date());
 
-  const monthCells = useMemo(() => {
-    const firstWeekday = viewDate.getDay();
-    const totalDays = new Date(viewDate.getFullYear(), viewDate.getMonth() + 1, 0).getDate();
-    const cells: (Date | null)[] = Array.from({ length: firstWeekday }, () => null);
-    for (let d = 1; d <= totalDays; d++) cells.push(new Date(viewDate.getFullYear(), viewDate.getMonth(), d));
-    return cells;
-  }, [viewDate]);
+  // Tira horizontal de los próximos 30 días (referencia visual de Natalia)
+  // en vez de un calendario de mes completo — menos scroll vertical y el
+  // día de hoy siempre visible al entrar.
+  const upcomingDays = useMemo(
+    () => Array.from({ length: 30 }, (_, i) => new Date(today.getFullYear(), today.getMonth(), today.getDate() + i)),
+    [today]
+  );
 
   const slots = selectedDate && providerId ? slotsForDay(providerId, selectedDate) : [];
 
@@ -213,8 +202,6 @@ export default function ClientContact() {
     );
   }
 
-  const monthLabel = viewDate.toLocaleDateString("es-AR", { month: "long", year: "numeric" });
-
   return (
     <div className="min-h-screen bg-cream dark:bg-navy-dark px-6 pb-10 pt-10">
       <button onClick={() => setStep("formulario")} className="flex items-center gap-2 text-navy dark:text-cream">
@@ -227,33 +214,11 @@ export default function ClientContact() {
         Disponibilidad horaria de {provider?.profile.full_name ?? "el profesional"}
       </p>
 
-      <div className="mt-4 flex items-center justify-between">
-        <button onClick={() => setViewDate((d) => addMonths(d, -1))} aria-label="Mes anterior">
-          <Icon name="chevron-left" className="text-lg text-navy dark:text-cream" />
-        </button>
-        <p className="font-rounded text-sm font-bold text-navy dark:text-cream">
-          {monthLabel.charAt(0).toUpperCase() + monthLabel.slice(1)}
-        </p>
-        <button onClick={() => setViewDate((d) => addMonths(d, 1))} aria-label="Mes siguiente">
-          <Icon name="chevron-right" className="text-lg text-navy dark:text-cream" />
-        </button>
-      </div>
-
-      <div className="mt-3 grid grid-cols-7 gap-1.5">
-        {dayLabels.map((label, i) => (
-          <span key={i} className="text-center font-tech text-[10px] text-navy/40 dark:text-cream/40">
-            {label}
-          </span>
-        ))}
-      </div>
-
-      <div className="mt-1 grid grid-cols-7 gap-1.5">
-        {monthCells.map((day, i) => {
-          if (!day) return <span key={i} />;
-
-          const isPast = day < today;
-          const available = !isPast && providerId && isDayAvailable(providerId, day);
+      <div className="mt-4 flex gap-2 overflow-x-auto pb-2">
+        {upcomingDays.map((day) => {
+          const available = providerId && isDayAvailable(providerId, day);
           const isSelected = selectedDate && day.getTime() === selectedDate.getTime();
+          const weekday = day.toLocaleDateString("es-AR", { weekday: "short" }).replace(".", "");
 
           return (
             <button
@@ -263,12 +228,12 @@ export default function ClientContact() {
                 setSelectedDate(day);
                 setSelectedTime(null);
               }}
-              className={`relative flex aspect-square flex-col items-center justify-center rounded-xl ${
+              className={`flex w-14 shrink-0 flex-col items-center gap-0.5 rounded-2xl py-3 ${
                 isSelected ? "bg-navy" : available ? "bg-navy/10 dark:bg-cream/10" : ""
               }`}
             >
               <span
-                className={`font-rounded text-sm font-bold ${
+                className={`font-rounded text-lg font-bold ${
                   isSelected
                     ? "text-cream"
                     : available
@@ -277,6 +242,13 @@ export default function ClientContact() {
                 }`}
               >
                 {day.getDate()}
+              </span>
+              <span
+                className={`font-tech text-[10px] uppercase ${
+                  isSelected ? "text-cream/70" : available ? "text-navy/50 dark:text-cream/50" : "text-navy/25 dark:text-cream/25"
+                }`}
+              >
+                {weekday}
               </span>
             </button>
           );
