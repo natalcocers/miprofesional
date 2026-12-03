@@ -95,7 +95,7 @@ const chat2: MockChat = {
     client_id: GUEST_PROFILE_ID,
     provider_id: "mock-electricidad",
     archived: false,
-    created_at: "2026-11-29T16:30:00.000Z"
+    created_at: "2026-12-02T16:30:00.000Z"
   },
   serviceRequest: {
     id: "mock-request-2",
@@ -107,14 +107,14 @@ const chat2: MockChat = {
     photo_url: null,
     mode: "agendado",
     status: "aceptada",
-    scheduled_for: "2026-11-30T14:00:00.000Z",
+    scheduled_for: "2026-12-03T14:00:00.000Z",
     attempt_count: 1,
     max_attempts: 3,
-    requested_at: "2026-11-29T16:25:00.000Z",
-    responded_at: "2026-11-29T16:30:00.000Z",
+    requested_at: "2026-12-02T16:25:00.000Z",
+    responded_at: "2026-12-02T16:30:00.000Z",
     completed_at: null,
     closed_at: null,
-    created_at: "2026-11-29T16:25:00.000Z"
+    created_at: "2026-12-02T16:25:00.000Z"
   },
   parties: { client: CLIENT, provider: { id: "mock-electricidad", full_name: "María García", avatar_url: mariagarciaAvatar } },
   initialMessages: [
@@ -125,28 +125,28 @@ const chat2: MockChat = {
       body: "Hola María, se quemó un enchufe de la cocina y saltó la térmica. Te mando una foto de cómo quedó.",
       image_url: enchufeQuemadoPhoto,
       image_caption: "Enchufe quemado después de saltar la térmica",
-      created_at: "2026-11-29T16:26:00.000Z"
+      created_at: "2026-12-02T16:26:00.000Z"
     },
     {
       id: "mock-message-6",
       conversation_id: "mock-conversation-2",
       sender_id: "mock-electricidad",
       body: "Uy, menos mal que cortó la térmica. ¿Puedo pasar mañana a la tarde a revisar la instalación?",
-      created_at: "2026-11-29T16:32:00.000Z"
+      created_at: "2026-12-02T16:32:00.000Z"
     },
     {
       id: "mock-message-7",
       conversation_id: "mock-conversation-2",
       sender_id: GUEST_PROFILE_ID,
       body: "Sí, perfecto. ¿A las 14:00 te queda bien?",
-      created_at: "2026-11-29T16:33:00.000Z"
+      created_at: "2026-12-02T16:33:00.000Z"
     },
     {
       id: "mock-message-8",
       conversation_id: "mock-conversation-2",
       sender_id: "mock-electricidad",
       body: "Dale, te confirmo la cita: agendada para mañana 14:00. El presupuesto para cambiar el enchufe y revisar el tablero es de $30.000, incluye repuesto.",
-      created_at: "2026-11-29T16:34:00.000Z"
+      created_at: "2026-12-02T16:34:00.000Z"
     }
   ]
 };
