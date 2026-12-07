@@ -121,6 +121,12 @@ export default function ProviderRequestDetail() {
           ))}
         </div>
         {request.description && <p className="font-tech text-sm leading-relaxed text-navy/70 dark:text-cream/70">{request.description}</p>}
+        {request.location_label && (
+          <p className="mt-2 flex items-center gap-1 font-tech text-xs text-navy/50 dark:text-cream/50">
+            <Icon name="map-pin" />
+            {request.location_label}
+          </p>
+        )}
       </div>
 
       <div className="mt-8 flex flex-col gap-2.5">

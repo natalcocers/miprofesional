@@ -63,6 +63,10 @@ export interface ServiceRequest {
   reason_chips: string[];
   description: string | null;
   photo_url: string | null;
+  // Dirección/zona que el cliente indica al pedir el servicio (mapa de UX
+  // 2.5) — texto libre, no coordenadas: alcanza para que el profesional
+  // sepa adónde tiene que ir antes de postularse.
+  location_label: string | null;
   mode: RequestMode;
   status: RequestStatus;
   scheduled_for: string | null;

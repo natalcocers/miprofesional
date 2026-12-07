@@ -18,6 +18,7 @@ const GUEST_INCOMING_REQUESTS: ServiceRequest[] = [
     reason_chips: ["Pérdida de agua"],
     description: null,
     photo_url: null,
+    location_label: "Palermo, CABA",
     mode: "ahora",
     status: "buscando",
     scheduled_for: null,
@@ -37,6 +38,7 @@ const GUEST_INCOMING_REQUESTS: ServiceRequest[] = [
     reason_chips: ["Instalación de grifería"],
     description: null,
     photo_url: null,
+    location_label: "Belgrano, CABA",
     mode: "agendado",
     status: "pendiente",
     scheduled_for: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString(),
@@ -70,6 +72,7 @@ interface CreateRequestInput {
   specialty: string;
   reasonChips: string[];
   description?: string;
+  locationLabel?: string;
   mode: RequestMode;
   scheduledFor?: string;
 }
@@ -90,6 +93,7 @@ export function useCreateServiceRequest() {
           specialty: input.specialty,
           reason_chips: input.reasonChips,
           description: input.description ?? null,
+          location_label: input.locationLabel ?? null,
           mode: input.mode,
           scheduled_for: input.scheduledFor ?? null,
           status: input.mode === "ahora" ? "buscando" : "pendiente"

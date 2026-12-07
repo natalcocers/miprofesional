@@ -35,6 +35,7 @@ export default function ClientContact() {
   const [otherSelected, setOtherSelected] = useState(false);
   const [otherReason, setOtherReason] = useState("");
   const [description, setDescription] = useState("");
+  const [location, setLocation] = useState(() => profile?.location_label ?? "");
   const [photoName, setPhotoName] = useState<string | null>(null);
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const [selectedTime, setSelectedTime] = useState<string | null>(null);
@@ -74,6 +75,7 @@ export default function ClientContact() {
       specialty: specialtyId ?? "plomeria",
       reasonChips: chips,
       description: description || undefined,
+      locationLabel: location || undefined,
       mode,
       scheduledFor
     });
@@ -191,9 +193,17 @@ export default function ClientContact() {
           onChange={(e) => setPhotoName(e.target.files?.[0]?.name ?? null)}
         />
 
+        <p className="mb-2 mt-4 font-tech text-xs text-navy/50 dark:text-cream/50">Tu ubicación</p>
+        <input
+          placeholder="Barrio o dirección"
+          value={location}
+          onChange={(e) => setLocation(e.target.value)}
+          className="w-full rounded-xl border-2 border-navy/15 dark:border-cream/15 bg-cream dark:bg-navy-dark px-4 py-3 font-tech text-sm text-navy dark:text-cream placeholder:text-navy/30 dark:placeholder:text-cream/30"
+        />
+
         <Button
           className="mt-6 w-full"
-          disabled={selectedChips.length === 0 && !otherReason}
+          disabled={(selectedChips.length === 0 && !otherReason) || !location.trim()}
           onClick={() => (mode === "agendado" ? setStep("agenda") : handleSubmit())}
         >
           {createRequest.isPending ? "Enviando..." : "Continuar"}
