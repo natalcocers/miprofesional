@@ -1,53 +1,56 @@
 import { useEffect } from "react";
-import { useNavigate, useParams, useSearchParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { Icon } from "@/components/ui/Icon";
+import { Avatar } from "@/components/ui/Avatar";
+import { useAuth } from "@/context/AuthContext";
 import { useServiceRequest, useCancelRequest } from "@/hooks/useServiceRequests";
-import { useProvider } from "@/hooks/useProviders";
+import { useApplicationsForRequest, useSelectApplicant } from "@/hooks/useApplications";
+import { useProviders } from "@/hooks/useProviders";
+import { specialtyLabel } from "@/lib/catalog";
 
-// Estado "buscando profesional" (mapa de UX 2.6,
-// docs/promatch_buscando_profesional_mockup.html). Solo aplica a la
-// modalidad "Ahora". Nota: el reenvío automático a otro profesional
-// cercano si no responde a tiempo requiere un job de backend (cron/edge
-// function) que este MVP todavía no tiene — acá se refleja el estado real
-// del pedido (intento actual, si el prestador ya respondió) sin fingir una
-// reasignación automática que no existe.
+// Comparar postulantes (mapa de UX 2.6, modelo de postulaciones): el
+// cliente publicó el pedido sin elegir profesional, y a medida que los
+// profesionales que matchean especialidad se postulan, van apareciendo
+// acá para que el cliente compare y elija con quién seguir. Reemplaza la
+// vieja pantalla de "esperando respuesta de un solo profesional".
 export default function Searching() {
   const { requestId } = useParams();
-  const [params] = useSearchParams();
   const navigate = useNavigate();
-  const conversationId = params.get("conversation");
+  const { profile } = useAuth();
 
   const { data: request } = useServiceRequest(requestId, { refetchInterval: 3000 });
-  const { data: provider } = useProvider(request?.provider_id ?? undefined);
+  const { data: applications } = useApplicationsForRequest(requestId, { refetchInterval: 2000 });
+  const { data: candidates } = useProviders(request?.specialty ?? "");
   const cancelRequest = useCancelRequest();
+  const selectApplicant = useSelectApplicant();
 
   useEffect(() => {
-    if (request?.status === "aceptada" && conversationId) {
-      navigate(`/chat/${conversationId}?request=${request.id}`, { replace: true });
+    if (request?.status === "aceptada" && request.provider_id) {
+      navigate(`/chat/mock-conversation-${request.id}?request=${request.id}`, { replace: true });
     }
-  }, [request?.status, conversationId, navigate, request?.id]);
+  }, [request?.status, request?.provider_id, request?.id, navigate]);
 
   if (!request) return <p className="p-6 font-tech text-sm text-navy/50 dark:text-cream/50">Cargando...</p>;
 
-  const rejected = request.status === "rechazada" || request.status === "expirada";
+  const applicants = (applications ?? [])
+    .map((a) => ({ application: a, provider: candidates?.find((p) => p.profile_id === a.provider_id) }))
+    .filter((a) => !!a.provider);
 
   return (
     <div className="flex min-h-screen flex-col bg-cream dark:bg-navy-dark px-6 pt-10">
       <div className="flex items-center justify-between">
         <span className="font-rounded text-sm font-bold text-navy dark:text-cream">Tu solicitud</span>
-        <span className="font-tech text-xs text-navy/50 dark:text-cream/50">
-          Intento {request.attempt_count} de {request.max_attempts}
-        </span>
+        <span className="font-tech text-xs text-navy/50 dark:text-cream/50">{request.mode === "ahora" ? "Ahora" : "Agendado"}</span>
       </div>
 
       <div className="mt-5 flex items-center gap-2 rounded-xl border-2 border-navy/15 dark:border-cream/15 bg-cream dark:bg-navy-dark px-3 py-2.5">
         <Icon name="tools" className="text-sm text-navy dark:text-cream" />
         <span className="font-tech text-xs text-navy dark:text-cream">
-          {request.reason_chips[0] ?? request.specialty} · Ahora
+          {request.reason_chips[0] ?? specialtyLabel(request.specialty)}
         </span>
       </div>
 
-      {!rejected ? (
+      {applicants.length === 0 ? (
         <>
           <div className="my-10 flex justify-center">
             <div className="relative flex h-24 w-24 items-center justify-center">
@@ -61,35 +64,55 @@ export default function Searching() {
           </div>
 
           <p className="text-center font-rounded text-sm font-bold text-navy dark:text-cream">
-            Buscando un profesional disponible cerca tuyo
+            Buscando profesionales disponibles cerca tuyo
           </p>
           <p className="mt-1 text-center font-tech text-xs text-navy/50 dark:text-cream/50">
-            Esperando respuesta de {provider?.profile.full_name ?? "el profesional"}.
+            Te avisamos en cuanto alguien se postule.
           </p>
         </>
       ) : (
-        <div className="mt-10 text-center">
-          <p className="font-rounded text-sm font-bold text-navy dark:text-cream">
-            {provider?.profile.full_name ?? "El profesional"} no puede tomar tu pedido ahora.
+        <div className="mt-6">
+          <p className="mb-2 font-rounded text-sm font-bold text-navy dark:text-cream">
+            {applicants.length} profesional{applicants.length > 1 ? "es" : ""} se {applicants.length > 1 ? "postularon" : "postuló"}
           </p>
-          <p className="mt-1 font-tech text-xs text-navy/50 dark:text-cream/50">Elegí a otro profesional cercano para seguir.</p>
-          <button
-            onClick={() => navigate("/categoria/hogar/plomeria")}
-            className="mt-4 rounded-pill bg-orange px-5 py-2.5 font-rounded text-sm font-bold text-navy dark:text-cream"
-          >
-            Elegir otro profesional
-          </button>
+          <div className="space-y-2.5">
+            {applicants.map(({ application, provider }) => (
+              <div
+                key={application.id}
+                className="flex items-center gap-3 rounded-2xl border-2 border-navy/15 dark:border-cream/15 bg-cream dark:bg-navy-dark p-3"
+              >
+                <Avatar name={provider!.profile.full_name} src={provider!.profile.avatar_url} size="lg" />
+                <div className="flex-1">
+                  <p className="font-caption text-sm font-bold text-navy dark:text-cream">{provider!.profile.full_name}</p>
+                  {provider!.rating_avg !== null && (
+                    <p className="font-tech text-xs text-navy/50 dark:text-cream/50">
+                      {provider!.rating_avg.toFixed(1)} <Icon name="star-solid" /> ({provider!.rating_count ?? 0})
+                    </p>
+                  )}
+                  {application.message && <p className="mt-0.5 font-tech text-xs text-navy/70 dark:text-cream/70">{application.message}</p>}
+                </div>
+                <button
+                  onClick={() =>
+                    profile &&
+                    requestId &&
+                    selectApplicant.mutate({ requestId, providerId: provider!.profile_id, clientId: profile.id })
+                  }
+                  className="rounded-pill bg-orange px-4 py-2 font-rounded text-xs font-bold text-navy dark:text-cream"
+                >
+                  Elegir
+                </button>
+              </div>
+            ))}
+          </div>
         </div>
       )}
 
-      {!rejected && (
-        <button
-          onClick={() => requestId && cancelRequest.mutate(requestId)}
-          className="mt-auto mb-8 text-center font-tech text-xs text-navy/50 dark:text-cream/50 underline"
-        >
-          Cancelar búsqueda
-        </button>
-      )}
+      <button
+        onClick={() => requestId && cancelRequest.mutate(requestId)}
+        className="mt-auto mb-8 text-center font-tech text-xs text-navy/50 dark:text-cream/50 underline"
+      >
+        Cancelar búsqueda
+      </button>
     </div>
   );
 }

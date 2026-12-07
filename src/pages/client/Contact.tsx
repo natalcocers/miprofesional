@@ -4,10 +4,8 @@ import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { useAuth } from "@/context/AuthContext";
 import { useCreateServiceRequest } from "@/hooks/useServiceRequests";
-import { useCreateConversation } from "@/hooks/useConversation";
-import { useProvider } from "@/hooks/useProviders";
 import { categoryLabel, getSpecialty, specialtyLabel } from "@/lib/catalog";
-import { isDayAvailable, slotsForDay } from "@/lib/mockAvailability";
+import { TIME_SLOTS } from "@/lib/mockAvailability";
 
 function startOfDay(date: Date) {
   return new Date(date.getFullYear(), date.getMonth(), date.getDate());
@@ -15,18 +13,18 @@ function startOfDay(date: Date) {
 
 type Step = "modalidad" | "formulario" | "agenda";
 
-// Contacto → formulario → (agenda si es "Agendado") → chat/espera (mapa de
-// UX 2.5). Al confirmar, crea el service_request y su conversación. En
-// "Ahora" el cliente pasa primero por la pantalla de búsqueda (2.6); en
-// "Agendado" va directo al chat con el pedido ya armado.
+// Pedir servicio → formulario → (agenda si es "Agendado") → esperando
+// postulaciones (mapa de UX 2.5/2.6, reescrito para el modelo de
+// postulaciones: el pedido se publica sin elegir profesional — provider_id
+// null — y el cliente recién elige con quién seguir cuando compara a los
+// que se postulan, en Searching.tsx). Por eso "agendado" ya no salta
+// directo al chat: también espera postulantes, igual que "ahora".
 export default function ClientContact() {
-  const { providerId } = useParams();
+  const { specialtyId } = useParams();
   const navigate = useNavigate();
   const { profile } = useAuth();
-  const { data: provider } = useProvider(providerId);
   const fileInput = useRef<HTMLInputElement>(null);
 
-  const specialtyId = provider?.specialties[0];
   const reasonChips = getSpecialty(specialtyId)?.specialty.reasonChips ?? [];
 
   const [step, setStep] = useState<Step>("modalidad");
@@ -41,7 +39,6 @@ export default function ClientContact() {
   const [selectedTime, setSelectedTime] = useState<string | null>(null);
 
   const createRequest = useCreateServiceRequest();
-  const createConversation = useCreateConversation();
 
   const today = startOfDay(new Date());
 
@@ -53,14 +50,12 @@ export default function ClientContact() {
     [today]
   );
 
-  const slots = selectedDate && providerId ? slotsForDay(providerId, selectedDate) : [];
-
   function toggleChip(chip: string) {
     setSelectedChips((current) => (current.includes(chip) ? current.filter((c) => c !== chip) : [...current, chip]));
   }
 
   async function handleSubmit() {
-    if (!profile || !providerId) return;
+    if (!profile || !specialtyId) return;
 
     const chips = otherSelected && otherReason ? [...selectedChips, otherReason] : selectedChips;
     const pad = (n: number) => String(n).padStart(2, "0");
@@ -71,8 +66,7 @@ export default function ClientContact() {
 
     const request = await createRequest.mutateAsync({
       clientId: profile.id,
-      providerId,
-      specialty: specialtyId ?? "plomeria",
+      specialty: specialtyId,
       reasonChips: chips,
       description: description || undefined,
       locationLabel: location || undefined,
@@ -80,17 +74,7 @@ export default function ClientContact() {
       scheduledFor
     });
 
-    const conversation = await createConversation.mutateAsync({
-      serviceRequestId: request.id,
-      clientId: profile.id,
-      providerId
-    });
-
-    if (mode === "ahora") {
-      navigate(`/solicitud/${request.id}/buscando?conversation=${conversation.id}`);
-    } else {
-      navigate(`/chat/${conversation.id}?request=${request.id}`);
-    }
+    navigate(`/solicitud/${request.id}/buscando`);
   }
 
   if (step === "modalidad") {
@@ -221,12 +205,12 @@ export default function ClientContact() {
 
       <h1 className="mb-1 mt-2 font-logo text-2xl font-normal text-[#070f33] dark:text-cream">Selecciona el día</h1>
       <p className="font-tech text-xs text-navy/50 dark:text-cream/50">
-        Disponibilidad horaria de {provider?.profile.full_name ?? "el profesional"}
+        Elegí el día y horario que te queden cómodos — recién cuando elijas con quién seguir, ese profesional confirma.
       </p>
 
       <div className="mt-4 flex gap-2 overflow-x-auto pb-2">
         {upcomingDays.map((day) => {
-          const available = providerId && isDayAvailable(providerId, day);
+          const available = day.getDay() !== 0;
           const isSelected = selectedDate && day.getTime() === selectedDate.getTime();
           const weekday = day.toLocaleDateString("es-AR", { weekday: "short" }).replace(".", "");
 
@@ -268,24 +252,21 @@ export default function ClientContact() {
       {selectedDate && (
         <>
           <p className="mb-2 mt-5 font-tech text-xs text-navy/50 dark:text-cream/50">
-            Horarios disponibles el {selectedDate.getDate()} de{" "}
+            Horarios el {selectedDate.getDate()} de{" "}
             {selectedDate.toLocaleDateString("es-AR", { month: "long" })}
           </p>
           <div className="flex flex-wrap gap-2">
-            {slots.map((slot) => (
+            {TIME_SLOTS.map((time) => (
               <button
-                key={slot.time}
-                disabled={!slot.available}
-                onClick={() => setSelectedTime(slot.time)}
+                key={time}
+                onClick={() => setSelectedTime(time)}
                 className={`rounded-pill px-3.5 py-2 font-tech text-xs ${
-                  selectedTime === slot.time
+                  selectedTime === time
                     ? "bg-navy text-cream"
-                    : slot.available
-                      ? "border-2 border-navy/15 dark:border-cream/15 bg-cream dark:bg-navy-dark text-navy dark:text-cream"
-                      : "border-2 border-navy/10 dark:border-cream/10 bg-cream dark:bg-navy-dark text-navy/30 line-through dark:text-cream/30"
+                    : "border-2 border-navy/15 dark:border-cream/15 bg-cream dark:bg-navy-dark text-navy dark:text-cream"
                 }`}
               >
-                {slot.time}
+                {time}
               </button>
             ))}
           </div>

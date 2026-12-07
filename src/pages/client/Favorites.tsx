@@ -3,6 +3,7 @@ import { TabBar } from "@/components/layout/TabBar";
 import { ProviderCard } from "@/components/ui/ProviderCard";
 import { useAuth } from "@/context/AuthContext";
 import { useFavorites } from "@/hooks/useFavorites";
+import { getSpecialty } from "@/lib/catalog";
 
 // Favoritos del cliente (mapa de UX sección 7, docs/promatch_favoritos_mockup.html).
 export default function Favorites() {
@@ -22,10 +23,10 @@ export default function Favorites() {
           <div key={p.profile_id}>
             <ProviderCard provider={p} />
             <button
-              onClick={() => navigate(`/profesional/${p.profile_id}/contacto`)}
+              onClick={() => navigate(`/categoria/${getSpecialty(p.specialties[0])?.category.id}/${p.specialties[0]}/pedir`)}
               className="mt-1 block w-full text-center font-tech text-xs text-accent"
             >
-              Contactar directo →
+              Pedir servicio →
             </button>
           </div>
         ))}

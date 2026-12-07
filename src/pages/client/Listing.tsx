@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { TabBar } from "@/components/layout/TabBar";
 import { BackHeader } from "@/components/layout/BackHeader";
 import { ProviderCard } from "@/components/ui/ProviderCard";
@@ -7,7 +7,7 @@ import { Icon } from "@/components/ui/Icon";
 import { Button } from "@/components/ui/Button";
 import { useProviders } from "@/hooks/useProviders";
 import { useProviderRatings } from "@/hooks/useReviews";
-import { specialtyLabel } from "@/lib/catalog";
+import { getSpecialty, specialtyLabel } from "@/lib/catalog";
 import { ProvidersMap } from "@/components/ui/ProvidersMap";
 
 const filters = ["Disponible ahora", "Mejor calificado", "Más cerca"] as const;
@@ -41,7 +41,10 @@ export default function ClientListing() {
   return (
     <div className="min-h-screen bg-cream dark:bg-navy-dark px-6 pb-32 pt-6">
       <BackHeader label="Categorías" to="/" />
-      <h1 className="mb-3 mt-2 font-logo text-4xl font-normal text-[#070f33] dark:text-cream">{specialtyLabel(specialtyId)}</h1>
+      <h1 className="mb-1 mt-2 font-logo text-4xl font-normal text-[#070f33] dark:text-cream">{specialtyLabel(specialtyId)}</h1>
+      <Link to={`/categoria/${getSpecialty(specialtyId)?.category.id}/${specialtyId}/pedir`}>
+        <Button className="mb-3 w-full">Pedir {specialtyLabel(specialtyId).toLowerCase()}</Button>
+      </Link>
 
       <div className="flex gap-2 overflow-x-auto pb-1">
         {filters.map((f) => {

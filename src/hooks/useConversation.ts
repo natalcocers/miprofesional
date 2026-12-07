@@ -1,13 +1,17 @@
 import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/lib/supabaseClient";
+import { GUEST_PROFILE_ID } from "@/context/AuthContext";
 import {
   addMockMessage,
   getMockConversationWithParties,
   getMockMessages,
   isMockConversationId,
+  registerMockConversation,
   subscribeMockMessages
 } from "@/lib/mockConversations";
+import { getOpenRequest } from "@/lib/mockApplications";
+import { mockProviders } from "@/lib/mockProviders";
 import type { Conversation, Message } from "@/types/database";
 
 // Busca (o crea) la conversación de un pedido. Un service_request tiene
@@ -36,6 +40,52 @@ export function useCreateConversation() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async (input: { serviceRequestId: string; clientId: string; providerId: string }) => {
+      if (input.clientId === GUEST_PROFILE_ID) {
+        const conversation: Conversation = {
+          id: `mock-conversation-${input.serviceRequestId}`,
+          service_request_id: input.serviceRequestId,
+          client_id: input.clientId,
+          provider_id: input.providerId,
+          archived: false,
+          created_at: new Date().toISOString()
+        };
+        const provider = mockProviders.find((p) => p.profile_id === input.providerId);
+        const openRequest = getOpenRequest(input.serviceRequestId);
+        registerMockConversation({
+          conversation,
+          serviceRequest: openRequest ?? {
+            id: input.serviceRequestId,
+            client_id: input.clientId,
+            provider_id: input.providerId,
+            specialty: provider?.specialties[0] ?? "",
+            reason_chips: [],
+            description: null,
+            photo_url: null,
+            location_label: null,
+            mode: "ahora",
+            status: "aceptada",
+            scheduled_for: null,
+            attempt_count: 0,
+            max_attempts: 3,
+            requested_at: conversation.created_at,
+            responded_at: conversation.created_at,
+            completed_at: null,
+            closed_at: null,
+            created_at: conversation.created_at
+          },
+          parties: {
+            client: { id: input.clientId, full_name: "Vos", avatar_url: null },
+            provider: {
+              id: input.providerId,
+              full_name: provider?.profile.full_name ?? "Profesional",
+              avatar_url: provider?.profile.avatar_url ?? null
+            }
+          },
+          initialMessages: []
+        });
+        return conversation;
+      }
+
       const { data: existing, error: existingError } = await supabase
         .from("conversations")
         .select("*")

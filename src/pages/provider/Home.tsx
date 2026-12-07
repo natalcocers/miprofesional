@@ -15,7 +15,6 @@ import { useIncomingRequests } from "@/hooks/useServiceRequests";
 export default function ProviderHome() {
   const { profile, guest, guestAvailableNow, toggleGuestAvailability } = useAuth();
   const { data: details } = useOwnProviderDetails(profile?.id);
-  const { data: requests } = useIncomingRequests(profile?.id);
   const toggleAvailability = useToggleAvailability();
   const firstName = profile?.full_name?.split(" ")[0] ?? "";
   const greeting = firstName ? `Hola, ${firstName}` : "Hola de nuevo";
@@ -24,6 +23,10 @@ export default function ProviderHome() {
   // corte, el toggle quedaba pegado en "No estás disponible" y el click
   // intentaba actualizar un prestador que no existe en Supabase.
   const availableNow = guest ? guestAvailableNow : details?.available_now;
+  // Con el modelo de postulaciones, un profesional desconectado no debe
+  // ver (ni poder postularse a) pedidos abiertos — se corta directamente
+  // en el fetch, no solo en la UI.
+  const { data: requests } = useIncomingRequests(availableNow ? profile?.id : undefined);
 
   return (
     <div className="min-h-screen bg-cream dark:bg-navy-dark pb-24">
@@ -80,7 +83,12 @@ export default function ProviderHome() {
         <div className="mt-4 rounded-2xl bg-[#052c7c] p-4">
           <p className="mb-2 font-logo text-2xl font-normal text-cream">Solicitudes nuevas</p>
 
-          {!requests?.length && <p className="font-tech text-sm text-cream/60">No tenés solicitudes pendientes.</p>}
+          {!availableNow && (
+            <p className="font-tech text-sm text-cream/60">Conectate para ver pedidos abiertos cerca tuyo.</p>
+          )}
+          {availableNow && !requests?.length && (
+            <p className="font-tech text-sm text-cream/60">No hay pedidos abiertos para tu especialidad por ahora.</p>
+          )}
 
           <div className="space-y-4">
             {requests?.map((r, i) => (
@@ -93,11 +101,14 @@ export default function ProviderHome() {
                     <p className="font-tech text-base font-medium text-navy capitalize">{r.specialty}</p>
                     <p className="mt-0.5 font-tech text-xs text-navy/50">{r.reason_chips.join(", ")}</p>
                   </div>
-                  {r.mode === "ahora" ? (
-                    <Badge tone="urgent">Nueva</Badge>
-                  ) : (
-                    <Badge tone="neutral">Agendado</Badge>
-                  )}
+                  <div className="flex flex-col items-end gap-1">
+                    {r.mode === "ahora" ? (
+                      <Badge tone="urgent">Nueva</Badge>
+                    ) : (
+                      <Badge tone="neutral">Agendado</Badge>
+                    )}
+                    <span className="font-tech text-xs text-accent">Postularme →</span>
+                  </div>
                 </div>
               </Link>
             ))}

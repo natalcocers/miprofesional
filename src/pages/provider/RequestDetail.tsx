@@ -4,42 +4,29 @@ import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { Avatar } from "@/components/ui/Avatar";
 import { BackHeader } from "@/components/layout/BackHeader";
-import { useServiceRequest, useRespondToRequest } from "@/hooks/useServiceRequests";
-import { useCreateConversation } from "@/hooks/useConversation";
+import { useServiceRequest } from "@/hooks/useServiceRequests";
+import { useApplyToRequest } from "@/hooks/useApplications";
 import { useAuth } from "@/context/AuthContext";
 import { supabase } from "@/lib/supabaseClient";
 import type { Profile } from "@/types/database";
 import { categoryLabel, specialtyLabel } from "@/lib/catalog";
 
-// Se asume una ventana de 10 minutos para responder un pedido "Ahora" —
-// no hay una columna de vencimiento explícita en el esquema todavía, así
-// que este countdown es una aproximación visual sobre requested_at.
-const RESPONSE_WINDOW_MS = 10 * 60 * 1000;
-
-function useCountdown(deadline: number | null) {
-  const [remaining, setRemaining] = useState(deadline ? deadline - Date.now() : 0);
-  useEffect(() => {
-    if (!deadline) return;
-    const interval = setInterval(() => setRemaining(deadline - Date.now()), 1000);
-    return () => clearInterval(interval);
-  }, [deadline]);
-  return Math.max(0, remaining);
-}
-
-// Detalle de solicitud entrante (mapa de UX 3.2,
-// docs/promatch_solicitud_entrante_mockup.html). Aceptar/Rechazar; al
-// aceptar se abre el mismo chat con contexto que ve el cliente.
+// Detalle de pedido abierto (mapa de UX 3.2, modelo de postulaciones): ya
+// no hay Aceptar/Rechazar — el profesional se postula (con un mensaje
+// opcional, ej. un presupuesto estimado) y espera a que el cliente elija
+// con quién seguir en Searching.tsx. Si el pedido ya tiene este
+// profesional asignado (lo eligieron), se muestra de solo lectura.
 export default function ProviderRequestDetail() {
   const { requestId } = useParams();
   const navigate = useNavigate();
   const { profile } = useAuth();
-  const { data: request } = useServiceRequest(requestId);
+  const { data: request } = useServiceRequest(requestId, { refetchInterval: 3000 });
   const [client, setClient] = useState<Profile | null>(null);
-  const respond = useRespondToRequest();
-  const createConversation = useCreateConversation();
+  const [message, setMessage] = useState("");
+  const applyToRequest = useApplyToRequest();
 
   useEffect(() => {
-    if (!request?.client_id) return;
+    if (!request?.client_id || request.client_id.startsWith("mock-")) return;
     supabase
       .from("profiles")
       .select("*")
@@ -48,37 +35,14 @@ export default function ProviderRequestDetail() {
       .then(({ data }) => setClient(data as Profile));
   }, [request?.client_id]);
 
-  const deadline = request ? new Date(request.requested_at).getTime() + RESPONSE_WINDOW_MS : null;
-  const remainingMs = useCountdown(request?.mode === "ahora" ? deadline : null);
-  const minutes = Math.floor(remainingMs / 60000);
-  const seconds = Math.floor((remainingMs % 60000) / 1000);
-
   if (!request) return <p className="p-6 font-tech text-sm text-navy/50 dark:text-cream/50">Cargando...</p>;
 
-  async function goToChat(prefill?: string) {
+  const isOpen = request.provider_id === null;
+  const isMine = request.provider_id === profile?.id;
+
+  async function handleApply() {
     if (!request || !profile) return;
-    const conversation = await createConversation.mutateAsync({
-      serviceRequestId: request.id,
-      clientId: request.client_id,
-      providerId: profile.id
-    });
-    const query = prefill ? `&draft=${encodeURIComponent(prefill)}` : "";
-    navigate(`/chat/${conversation.id}?request=${request.id}${query}`);
-  }
-
-  async function handleAccept() {
-    await respond.mutateAsync({ id: request!.id, accept: true });
-    await goToChat();
-  }
-
-  async function handleReject() {
-    await respond.mutateAsync({ id: request!.id, accept: false });
-    navigate("/prestador");
-  }
-
-  async function handleProposeOther() {
-    await respond.mutateAsync({ id: request!.id, accept: true });
-    await goToChat("¿Podemos coordinar otro horario? Contame qué días te quedan cómodos.");
+    await applyToRequest.mutateAsync({ requestId: request.id, providerId: profile.id, message: message || undefined });
   }
 
   return (
@@ -88,7 +52,7 @@ export default function ProviderRequestDetail() {
       <div className="mt-4 flex items-center gap-2.5">
         <Avatar name={client?.full_name ?? "Cliente"} src={client?.avatar_url} size="md" />
         <div className="flex-1">
-          <p className="font-caption text-sm font-semibold text-navy dark:text-cream">{client?.full_name ?? "Cargando..."}</p>
+          <p className="font-caption text-sm font-semibold text-navy dark:text-cream">{client?.full_name ?? "Cliente"}</p>
           {request.mode === "agendado" && request.scheduled_for && (
             <p className="font-tech text-xs text-navy/50 dark:text-cream/50">
               {new Date(request.scheduled_for).toLocaleString("es-AR", { dateStyle: "short", timeStyle: "short" })}
@@ -98,14 +62,9 @@ export default function ProviderRequestDetail() {
       </div>
 
       {request.mode === "ahora" && (
-        <div className="mt-4 flex items-center justify-between rounded-xl bg-orange px-3 py-2.5">
-          <span className="flex items-center gap-1.5 font-rounded text-xs font-bold text-navy dark:text-cream">
-            <Icon name="bolt" />
-            Ahora · urgente
-          </span>
-          <span className="font-rounded text-xs font-bold text-navy dark:text-cream">
-            {remainingMs > 0 ? `${minutes.toString().padStart(2, "0")}:${seconds.toString().padStart(2, "0")} restantes` : "Vencido"}
-          </span>
+        <div className="mt-4 flex items-center gap-1.5 rounded-xl bg-orange px-3 py-2.5">
+          <Icon name="bolt" />
+          <span className="font-rounded text-xs font-bold text-navy dark:text-cream">Ahora · urgente</span>
         </div>
       )}
 
@@ -129,19 +88,36 @@ export default function ProviderRequestDetail() {
         )}
       </div>
 
-      <div className="mt-8 flex flex-col gap-2.5">
-        <Button onClick={handleAccept} disabled={respond.isPending}>
-          Aceptar
-        </Button>
-        {request.mode === "agendado" && (
-          <Button variant="neutral" onClick={handleProposeOther} disabled={respond.isPending}>
-            Proponer otro horario
+      {isOpen && (
+        <div className="mt-6">
+          <p className="mb-2 font-tech text-xs text-navy/50 dark:text-cream/50">
+            Mensaje para el cliente (opcional, ej. un presupuesto estimado)
+          </p>
+          <textarea
+            value={message}
+            onChange={(e) => setMessage(e.target.value)}
+            rows={3}
+            placeholder="Puedo pasar hoy a la tarde, el presupuesto estimado es de..."
+            className="w-full rounded-xl border-2 border-navy/15 dark:border-cream/15 bg-cream dark:bg-navy-dark px-4 py-3 font-tech text-sm text-navy dark:text-cream placeholder:text-navy/30 dark:placeholder:text-cream/30"
+          />
+          <Button className="mt-4 w-full" onClick={handleApply} disabled={applyToRequest.isPending || applyToRequest.isSuccess}>
+            {applyToRequest.isSuccess ? "Postulación enviada" : applyToRequest.isPending ? "Enviando..." : "Postularme"}
           </Button>
-        )}
-        <Button variant="neutral" onClick={handleReject} disabled={respond.isPending}>
-          Rechazar
-        </Button>
-      </div>
+        </div>
+      )}
+
+      {!isOpen && isMine && (
+        <div className="mt-6">
+          <p className="font-tech text-sm text-navy/70 dark:text-cream/70">El cliente te eligió para este pedido.</p>
+          <Button className="mt-4 w-full" onClick={() => navigate(`/chat/mock-conversation-${request.id}?request=${request.id}`)}>
+            Ir al chat
+          </Button>
+        </div>
+      )}
+
+      {!isOpen && !isMine && (
+        <p className="mt-6 font-tech text-sm text-navy/50 dark:text-cream/50">El cliente ya eligió a otro profesional.</p>
+      )}
     </div>
   );
 }

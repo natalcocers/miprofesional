@@ -79,6 +79,17 @@ export interface ServiceRequest {
   created_at: string;
 }
 
+// Postulación de un profesional a un pedido abierto (provider_id null en
+// ServiceRequest) — el cliente compara postulaciones y elige una, lo que
+// asigna provider_id y crea la conversación (ver mockApplications.ts).
+export interface Application {
+  id: string;
+  service_request_id: string;
+  provider_id: string;
+  message: string | null;
+  created_at: string;
+}
+
 export interface Conversation {
   id: string;
   service_request_id: string;

@@ -2,55 +2,20 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/lib/supabaseClient";
 import { GUEST_PROFILE_ID } from "@/context/AuthContext";
 import { getMockServiceRequest } from "@/lib/mockConversations";
+import {
+  ensureSeedOpenRequests,
+  getOpenRequest,
+  getOpenRequestsForSpecialty,
+  registerOpenRequest,
+  setOpenRequestStatus
+} from "@/lib/mockApplications";
 import type { Notification, RequestMode, ServiceRequest } from "@/types/database";
 
-// El invitado no tiene filas reales en service_requests (ver
-// AuthContext.tsx) — sin este corte, la consulta a Supabase fallaba
-// (provider_id = "guest" no es un uuid válido) y el home de prestador
-// se veía siempre vacío. Dos ejemplos fijos (uno urgente, uno agendado)
-// para que el invitado vea cómo se ve una solicitud nueva.
-const GUEST_INCOMING_REQUESTS: ServiceRequest[] = [
-  {
-    id: "guest-req-urgente",
-    client_id: "guest-client",
-    provider_id: GUEST_PROFILE_ID,
-    specialty: "plomeria",
-    reason_chips: ["Pérdida de agua"],
-    description: null,
-    photo_url: null,
-    location_label: "Palermo, CABA",
-    mode: "ahora",
-    status: "buscando",
-    scheduled_for: null,
-    attempt_count: 0,
-    max_attempts: 3,
-    requested_at: new Date().toISOString(),
-    responded_at: null,
-    completed_at: null,
-    closed_at: null,
-    created_at: new Date().toISOString()
-  },
-  {
-    id: "guest-req-agendado",
-    client_id: "guest-client",
-    provider_id: GUEST_PROFILE_ID,
-    specialty: "plomeria",
-    reason_chips: ["Instalación de grifería"],
-    description: null,
-    photo_url: null,
-    location_label: "Belgrano, CABA",
-    mode: "agendado",
-    status: "pendiente",
-    scheduled_for: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString(),
-    attempt_count: 0,
-    max_attempts: 3,
-    requested_at: new Date(Date.now() - 60 * 60 * 1000).toISOString(),
-    responded_at: null,
-    completed_at: null,
-    closed_at: null,
-    created_at: new Date(Date.now() - 60 * 60 * 1000).toISOString()
-  }
-];
+// Especialidad asumida para el invitado en su rol de prestador — no tiene
+// fila real en provider_details (ver AuthContext.tsx), así que no hay de
+// dónde leer con qué especialidad matchear los pedidos abiertos. Mismo
+// criterio que ya usaba GUEST_INCOMING_REQUESTS antes de este cambio.
+const GUEST_PROVIDER_SPECIALTY = "plomeria";
 
 // Centro de notificaciones (mapa de UX sección 6) — se dispara acá, en el
 // mismo punto donde cambia el estado real, para no duplicar la lógica de
@@ -68,7 +33,6 @@ function notify(input: Pick<Notification, "profile_id" | "type" | "title" | "bod
 
 interface CreateRequestInput {
   clientId: string;
-  providerId: string;
   specialty: string;
   reasonChips: string[];
   description?: string;
@@ -77,19 +41,46 @@ interface CreateRequestInput {
   scheduledFor?: string;
 }
 
-// Formulario de contacto → arma el pedido (mapa de UX 2.5). Al crearse,
-// el llamador es responsable de abrir/crear la conversación asociada
-// (ver useConversation) para que el pedido sea la primera tarjeta pineada.
+// Formulario de "pedir servicio" → publica el pedido abierto, sin
+// profesional asignado (mapa de UX 2.5 — modelo de postulaciones): los
+// profesionales que matcheen especialidad se postulan y el cliente elige
+// con quién seguir en Searching.tsx (ver useApplications.ts), que también
+// es responsable de crear la conversación en ese momento.
 export function useCreateServiceRequest() {
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: async (input: CreateRequestInput): Promise<ServiceRequest> => {
+      if (input.clientId === GUEST_PROFILE_ID) {
+        const request: ServiceRequest = {
+          id: `mock-open-${Date.now()}`,
+          client_id: input.clientId,
+          provider_id: null,
+          specialty: input.specialty,
+          reason_chips: input.reasonChips,
+          description: input.description ?? null,
+          photo_url: null,
+          location_label: input.locationLabel ?? null,
+          mode: input.mode,
+          status: input.mode === "ahora" ? "buscando" : "pendiente",
+          scheduled_for: input.scheduledFor ?? null,
+          attempt_count: 0,
+          max_attempts: 3,
+          requested_at: new Date().toISOString(),
+          responded_at: null,
+          completed_at: null,
+          closed_at: null,
+          created_at: new Date().toISOString()
+        };
+        registerOpenRequest(request);
+        return request;
+      }
+
       const { data, error } = await supabase
         .from("service_requests")
         .insert({
           client_id: input.clientId,
-          provider_id: input.providerId,
+          provider_id: null,
           specialty: input.specialty,
           reason_chips: input.reasonChips,
           description: input.description ?? null,
@@ -102,16 +93,6 @@ export function useCreateServiceRequest() {
         .single();
 
       if (error) throw error;
-
-      await notify({
-        profile_id: input.providerId,
-        type: "solicitud_nueva",
-        title: input.mode === "ahora" ? "Nueva solicitud urgente" : "Nueva solicitud agendada",
-        body: input.reasonChips[0] ?? input.specialty,
-        urgency: input.mode === "ahora" ? "urgente" : "informativo",
-        related_request_id: data.id
-      });
-
       return data as ServiceRequest;
     },
     onSuccess: () => {
@@ -129,6 +110,9 @@ export function useServiceRequest(id: string | undefined, options?: { refetchInt
       const mockRequest = id ? getMockServiceRequest(id) : undefined;
       if (mockRequest) return mockRequest;
 
+      const openRequest = id ? getOpenRequest(id) : undefined;
+      if (openRequest) return openRequest;
+
       const { data, error } = await supabase.from("service_requests").select("*").eq("id", id).single();
       if (error) throw error;
       return data as ServiceRequest;
@@ -136,18 +120,25 @@ export function useServiceRequest(id: string | undefined, options?: { refetchInt
   });
 }
 
-// Solicitudes entrantes del prestador (mapa de UX 3.1) — más nuevas primero.
+// Pedidos abiertos (sin profesional asignado) que coinciden con la
+// especialidad del prestador — "solicitudes nuevas" en provider/Home.tsx.
+// Antes esto era "pedidos que me mandaron a mí"; con el modelo de
+// postulaciones pasa a ser "pedidos a los que me puedo postular".
 export function useIncomingRequests(providerId: string | undefined) {
   return useQuery({
     queryKey: ["service-requests", "incoming", providerId],
     enabled: !!providerId,
+    refetchInterval: providerId === GUEST_PROFILE_ID ? 3000 : undefined,
     queryFn: async (): Promise<ServiceRequest[]> => {
-      if (providerId === GUEST_PROFILE_ID) return GUEST_INCOMING_REQUESTS;
+      if (providerId === GUEST_PROFILE_ID) {
+        ensureSeedOpenRequests();
+        return getOpenRequestsForSpecialty(GUEST_PROVIDER_SPECIALTY, providerId);
+      }
 
       const { data, error } = await supabase
         .from("service_requests")
         .select("*")
-        .eq("provider_id", providerId)
+        .is("provider_id", null)
         .in("status", ["buscando", "pendiente"])
         .order("requested_at", { ascending: false });
 
@@ -169,32 +160,6 @@ export function useProviderAgenda(providerId: string | undefined) {
       if (error) throw error;
       return (data ?? []) as ServiceRequest[];
     }
-  });
-}
-
-export function useRespondToRequest() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: async ({ id, accept }: { id: string; accept: boolean }) => {
-      const { data, error } = await supabase
-        .from("service_requests")
-        .update({ status: accept ? "aceptada" : "rechazada", responded_at: new Date().toISOString() })
-        .eq("id", id)
-        .select("client_id, specialty, reason_chips")
-        .single();
-      if (error) throw error;
-
-      await notify({
-        profile_id: data.client_id,
-        type: accept ? "solicitud_aceptada" : "solicitud_rechazada",
-        title: accept ? "El profesional aceptó tu pedido" : "El profesional no puede tomar tu pedido",
-        body: data.reason_chips?.[0] ?? data.specialty,
-        urgency: "informativo",
-        related_request_id: id
-      });
-    },
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["service-requests"] })
   });
 }
 
@@ -231,6 +196,11 @@ export function useCancelRequest() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async (id: string) => {
+      if (getOpenRequest(id)) {
+        setOpenRequestStatus(id, "expirada");
+        return;
+      }
+
       const { error } = await supabase.from("service_requests").update({ status: "expirada" }).eq("id", id);
       if (error) throw error;
     },

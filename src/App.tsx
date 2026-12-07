@@ -84,7 +84,7 @@ export default function App() {
         }
       />
       <Route
-        path="/profesional/:providerId/contacto"
+        path="/categoria/:categoryId/:specialtyId/pedir"
         element={
           <RequireAuth>
             <ClientContact />

@@ -9,13 +9,13 @@ import enchufeQuemadoPhoto from "@/assets/gallery/enchufe-quemado.webp";
 import { GUEST_PROFILE_ID } from "@/context/AuthContext";
 import type { Conversation, Message, ServiceRequest } from "@/types/database";
 
-interface MockParty {
+export interface MockParty {
   id: string;
   full_name: string;
   avatar_url: string | null;
 }
 
-interface MockChat {
+export interface MockChat {
   conversation: Conversation;
   serviceRequest: ServiceRequest;
   parties: { client: MockParty; provider: MockParty };
@@ -288,6 +288,16 @@ export function addMockMessage(conversationId: string, message: Message) {
 export function subscribeMockMessages(conversationId: string, listener: () => void) {
   listeners[conversationId]?.add(listener);
   return () => listeners[conversationId]?.delete(listener);
+}
+
+// El cliente eligió un postulante (useSelectApplicant) — recién ahí nace
+// la conversación, con el profesional elegido como única parte y sin
+// mensajes previos.
+export function registerMockConversation(chat: MockChat) {
+  if (mockChats[chat.conversation.id]) return;
+  mockChats[chat.conversation.id] = chat;
+  stores[chat.conversation.id] = [...chat.initialMessages];
+  listeners[chat.conversation.id] = new Set();
 }
 
 export function getMockConversationListItems() {

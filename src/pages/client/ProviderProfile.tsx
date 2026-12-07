@@ -9,7 +9,7 @@ import { useProvider } from "@/hooks/useProviders";
 import { useProviderReviews } from "@/hooks/useReviews";
 import { useProviderGallery } from "@/hooks/useGallery";
 import { useIsFavorite, useToggleFavorite } from "@/hooks/useFavorites";
-import { specialtyLabel } from "@/lib/catalog";
+import { getSpecialty, specialtyLabel } from "@/lib/catalog";
 
 // Perfil del profesional (mapa de UX 2.4, docs/promatch_perfil_profesional_mockup.html).
 // Sin precio publicado a propósito — se negocia en el chat (Transparencia
@@ -131,8 +131,8 @@ export default function ProviderProfile() {
       </div>
 
       <div className="fixed inset-x-0 bottom-0 border-t border-navy/10 dark:border-cream/10 bg-cream dark:bg-navy-dark p-4">
-        <Link to={`/profesional/${providerId}/contacto`}>
-          <Button className="w-full">Contactar</Button>
+        <Link to={`/categoria/${getSpecialty(provider.specialties[0])?.category.id}/${provider.specialties[0]}/pedir`}>
+          <Button className="w-full">Pedir {specialtyLabel(provider.specialties[0]).toLowerCase()}</Button>
         </Link>
       </div>
     </div>
