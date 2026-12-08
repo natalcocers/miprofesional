@@ -13,14 +13,15 @@ export default function Search() {
 
   return (
     <div className="min-h-screen bg-cream dark:bg-navy-dark px-6 pb-24 pt-10">
-      <h1 className="mb-4 font-logo text-4xl font-normal text-[#070f33] dark:text-cream">Buscar</h1>
+      <h1 className="font-logo text-4xl font-normal text-[#070f33] dark:text-cream">¿Ya conocés a un profesional?</h1>
+      <p className="mb-4 mt-1 font-tech text-xs text-navy/50 dark:text-cream/50">Buscalo y mirá su perfil y reseñas.</p>
       <div className="flex items-center gap-3 rounded-pill bg-gradient-to-r from-[#052c7c] to-[#052361] px-4 py-2">
         <img src={lupaIcon} alt="" className="h-[50px] w-[50px] shrink-0" />
         <input
           autoFocus
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Buscar un profesional por nombre"
+          placeholder="Buscar por nombre"
           className="flex-1 bg-transparent font-tech text-base text-cream placeholder:text-cream/60 focus:outline-none"
         />
       </div>
