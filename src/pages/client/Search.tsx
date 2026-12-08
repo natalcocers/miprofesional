@@ -26,10 +26,6 @@ export default function Search() {
         />
       </div>
 
-      <div className="mt-3 rounded-2xl bg-[#327af3] p-5">
-        <p className="font-logo text-2xl font-normal leading-tight text-[#052c7c]">Tu hogar en manos de profesionales de confianza.</p>
-      </div>
-
       <div className="mt-4 space-y-2">
         {query.trim().length <= 1 && (
           <p className="text-center font-tech text-sm text-navy/40 dark:text-cream/40">Escribí al menos 2 letras para buscar.</p>
@@ -45,6 +41,10 @@ export default function Search() {
             ))}
           </div>
         )}
+      </div>
+
+      <div className="mt-3 rounded-2xl bg-[#327af3] p-5">
+        <p className="font-logo text-2xl font-normal leading-tight text-[#052c7c]">Tu hogar en manos de profesionales de confianza.</p>
       </div>
 
       <TabBar mode="client" />
