@@ -130,7 +130,10 @@ export function ensureSeedAssignedRequests(providerId: string) {
     location_label: "Caballito, CABA",
     mode: "agendado",
     status: "aceptada",
-    scheduled_for: new Date(now + 3 * day).toISOString(),
+    // Relativo al momento en que se entra al sitio (no una fecha fija), así
+    // el ejemplo nunca queda "vencido" para quien prueba la demo más
+    // adelante — se ve como un turno de hoy, no como algo pasado.
+    scheduled_for: new Date(now + 60 * 60 * 1000).toISOString(),
     attempt_count: 0,
     max_attempts: 3,
     requested_at: new Date(now - 2 * 60 * 60 * 1000).toISOString(),
