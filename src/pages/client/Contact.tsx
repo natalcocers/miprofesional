@@ -11,14 +11,16 @@ function startOfDay(date: Date) {
   return new Date(date.getFullYear(), date.getMonth(), date.getDate());
 }
 
-type Step = "modalidad" | "formulario" | "agenda";
+type Step = "formulario" | "modalidad" | "agenda";
 
-// Pedir servicio → formulario → (agenda si es "Agendado") → esperando
+// Formulario → ¿Ahora o agendado? → (agenda si es "Agendado") → esperando
 // postulaciones (mapa de UX 2.5/2.6, reescrito para el modelo de
 // postulaciones: el pedido se publica sin elegir profesional — provider_id
 // null — y el cliente recién elige con quién seguir cuando compara a los
-// que se postulan, en Searching.tsx). Por eso "agendado" ya no salta
-// directo al chat: también espera postulantes, igual que "ahora".
+// que se postulan, en Searching.tsx). El orden sigue al informe del
+// proyecto: primero el servicio/problema/ubicación, y recién al final la
+// urgencia — antes era al revés. Por eso "agendado" ya no salta directo al
+// chat: también espera postulantes, igual que "ahora".
 export default function ClientContact() {
   const { specialtyId } = useParams();
   const navigate = useNavigate();
@@ -27,8 +29,7 @@ export default function ClientContact() {
 
   const reasonChips = getSpecialty(specialtyId)?.specialty.reasonChips ?? [];
 
-  const [step, setStep] = useState<Step>("modalidad");
-  const [mode, setMode] = useState<"ahora" | "agendado">("ahora");
+  const [step, setStep] = useState<Step>("formulario");
   const [selectedChips, setSelectedChips] = useState<string[]>([]);
   const [otherSelected, setOtherSelected] = useState(false);
   const [otherReason, setOtherReason] = useState("");
@@ -54,13 +55,13 @@ export default function ClientContact() {
     setSelectedChips((current) => (current.includes(chip) ? current.filter((c) => c !== chip) : [...current, chip]));
   }
 
-  async function handleSubmit() {
+  async function handleSubmit(submitMode: "ahora" | "agendado") {
     if (!profile || !specialtyId) return;
 
     const chips = otherSelected && otherReason ? [...selectedChips, otherReason] : selectedChips;
     const pad = (n: number) => String(n).padStart(2, "0");
     const scheduledFor =
-      mode === "agendado" && selectedDate && selectedTime
+      submitMode === "agendado" && selectedDate && selectedTime
         ? `${selectedDate.getFullYear()}-${pad(selectedDate.getMonth() + 1)}-${pad(selectedDate.getDate())}T${selectedTime}:00`
         : undefined;
 
@@ -70,47 +71,17 @@ export default function ClientContact() {
       reasonChips: chips,
       description: description || undefined,
       locationLabel: location || undefined,
-      mode,
+      mode: submitMode,
       scheduledFor
     });
 
     navigate(`/solicitud/${request.id}/buscando`);
   }
 
-  if (step === "modalidad") {
-    return (
-      <div className="min-h-screen bg-cream dark:bg-navy-dark px-6 pt-10">
-        <h1 className="font-logo text-4xl font-normal text-[#070f33] dark:text-cream">¿Ahora o agendado?</h1>
-        <div className="mt-6 space-y-3">
-          <button
-            onClick={() => {
-              setMode("ahora");
-              setStep("formulario");
-            }}
-            className="w-full rounded-2xl bg-[#052c7c] p-5 text-left"
-          >
-            <p className="font-logo text-2xl font-normal text-cream">Ahora</p>
-            <p className="font-tech text-sm text-cream/60">Necesito que alguien venga lo antes posible.</p>
-          </button>
-          <button
-            onClick={() => {
-              setMode("agendado");
-              setStep("formulario");
-            }}
-            className="w-full rounded-2xl bg-[#052c7c] p-5 text-left"
-          >
-            <p className="font-logo text-2xl font-normal text-cream">Agendado</p>
-            <p className="font-tech text-sm text-cream/60">Puedo coordinar un día y horario.</p>
-          </button>
-        </div>
-      </div>
-    );
-  }
-
   if (step === "formulario") {
     return (
       <div className="min-h-screen bg-cream dark:bg-navy-dark px-6 pt-10 pb-10">
-        <button onClick={() => setStep("modalidad")} className="flex items-center gap-2 text-navy dark:text-cream">
+        <button onClick={() => navigate(-1)} className="flex items-center gap-2 text-navy dark:text-cream">
           <Icon name="chevron-left" className="text-base" />
           <span className="font-tech text-xs text-navy/60 dark:text-cream/60">
             {categoryLabel(specialtyId)} · {specialtyLabel(specialtyId)}
@@ -188,19 +159,50 @@ export default function ClientContact() {
         <Button
           className="mt-6 w-full"
           disabled={(selectedChips.length === 0 && !otherReason) || !location.trim()}
-          onClick={() => (mode === "agendado" ? setStep("agenda") : handleSubmit())}
+          onClick={() => setStep("modalidad")}
         >
-          {createRequest.isPending ? "Enviando..." : "Continuar"}
+          Continuar
         </Button>
+      </div>
+    );
+  }
+
+  if (step === "modalidad") {
+    return (
+      <div className="min-h-screen bg-cream dark:bg-navy-dark px-6 pt-10">
+        <button onClick={() => setStep("formulario")} className="flex items-center gap-2 text-navy dark:text-cream">
+          <Icon name="chevron-left" className="text-base" />
+          <span className="font-tech text-xs text-navy/60 dark:text-cream/60">Volver al pedido</span>
+        </button>
+        <h1 className="mb-4 mt-2 font-logo text-4xl font-normal text-[#070f33] dark:text-cream">¿Ahora o agendado?</h1>
+        <div className="space-y-3">
+          <button
+            onClick={() => handleSubmit("ahora")}
+            disabled={createRequest.isPending}
+            className="w-full rounded-2xl bg-[#052c7c] p-5 text-left"
+          >
+            <p className="font-logo text-2xl font-normal text-cream">Ahora</p>
+            <p className="font-tech text-sm text-cream/60">
+              {createRequest.isPending ? "Enviando..." : "Necesito que alguien venga lo antes posible."}
+            </p>
+          </button>
+          <button
+            onClick={() => setStep("agenda")}
+            className="w-full rounded-2xl bg-[#052c7c] p-5 text-left"
+          >
+            <p className="font-logo text-2xl font-normal text-cream">Agendado</p>
+            <p className="font-tech text-sm text-cream/60">Puedo coordinar un día y horario.</p>
+          </button>
+        </div>
       </div>
     );
   }
 
   return (
     <div className="min-h-screen bg-cream dark:bg-navy-dark px-6 pb-10 pt-10">
-      <button onClick={() => setStep("formulario")} className="flex items-center gap-2 text-navy dark:text-cream">
+      <button onClick={() => setStep("modalidad")} className="flex items-center gap-2 text-navy dark:text-cream">
         <Icon name="chevron-left" className="text-base" />
-        <span className="font-tech text-xs text-navy/60 dark:text-cream/60">Volver al pedido</span>
+        <span className="font-tech text-xs text-navy/60 dark:text-cream/60">Volver</span>
       </button>
 
       <h1 className="mb-1 mt-2 font-logo text-2xl font-normal text-[#070f33] dark:text-cream">Selecciona el día</h1>
@@ -276,7 +278,7 @@ export default function ClientContact() {
       <Button
         className="mt-6 w-full"
         disabled={!selectedDate || !selectedTime || createRequest.isPending}
-        onClick={handleSubmit}
+        onClick={() => handleSubmit("agendado")}
       >
         {createRequest.isPending ? "Enviando..." : "Confirmar pedido"}
       </Button>
