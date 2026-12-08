@@ -200,7 +200,15 @@ export default function ProviderProfile() {
       ) : (
         <>
           <div className="mt-4 flex items-center gap-3 rounded-2xl bg-[#052c7c] p-4">
-            <Avatar name={profile.full_name} src={profile.avatar_url} size="xl" />
+            <div className="flex flex-col items-center gap-1">
+              <Avatar name={profile.full_name} src={profile.avatar_url} size="xl" />
+              <button
+                onClick={() => window.alert("Todavía no está disponible. Pronto vas a poder subir tu foto.")}
+                className="font-tech text-[10px] text-[#bce1fc] underline"
+              >
+                Agregá una foto tuya
+              </button>
+            </div>
             <div className="flex-1">
               <p className="font-caption text-sm font-bold text-cream">{profile.full_name}</p>
               <p className="font-tech text-xs text-cream/60">
