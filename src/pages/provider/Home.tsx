@@ -39,7 +39,7 @@ export default function ProviderHome() {
           </span>
         </Link>
         <div className="flex items-center gap-1">
-          <NotificationBell />
+          <NotificationBell count={requests?.length} />
           <RoleSwitch active="provider" />
         </div>
       </header>
@@ -100,7 +100,7 @@ export default function ProviderHome() {
                 >
                   <div className="flex-1">
                     <p className="font-tech text-base font-medium text-navy capitalize">{r.specialty}</p>
-                    <p className="mt-0.5 font-tech text-xs text-navy/50">{r.reason_chips.join(", ")}</p>
+                    <p className="mt-0.5 font-tech text-xs text-navy/70">{r.reason_chips.join(", ")}</p>
                   </div>
                   <div className="flex flex-col items-end gap-1">
                     {r.mode === "ahora" ? (
@@ -109,7 +109,7 @@ export default function ProviderHome() {
                         Urgente
                       </Badge>
                     ) : (
-                      <span className="flex items-center gap-1 font-tech text-xs text-navy/50">
+                      <span className="flex items-center gap-1 font-tech text-xs text-navy/70">
                         <Icon name="calendar" className="text-xs" />
                         {r.scheduled_for
                           ? new Date(r.scheduled_for).toLocaleString("es-AR", { dateStyle: "short", timeStyle: "short" })
