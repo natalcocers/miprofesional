@@ -7,6 +7,8 @@ import { NotificationBell } from "@/components/ui/NotificationBell";
 import { RoleSwitch } from "@/components/ui/RoleSwitch";
 import { useAuth } from "@/context/AuthContext";
 import { useNearbyProviders } from "@/hooks/useProviders";
+import { useOwnProviderDetails } from "@/hooks/useOwnProvider";
+import { useIncomingRequests } from "@/hooks/useServiceRequests";
 import { getMockScheduledDates } from "@/lib/mockConversations";
 import { categories } from "@/lib/catalog";
 
@@ -31,8 +33,16 @@ function getCurrentWeek(): Date[] {
 }
 
 export default function ClientHome() {
-  const { profile } = useAuth();
+  const { profile, guest, guestAvailableNow } = useAuth();
   const { data: nearby, isLoading } = useNearbyProviders();
+  // El numerito de la campana sigue viéndose al pasar a la vista cliente
+  // (pedido de Natalia) — si no, cambiar de rol "esconde" que hay
+  // solicitudes nuevas esperando del lado prestador.
+  const { data: providerDetails } = useOwnProviderDetails(profile?.is_provider_active ? profile.id : undefined);
+  const providerAvailableNow = guest ? guestAvailableNow : providerDetails?.available_now;
+  const { data: providerRequests } = useIncomingRequests(
+    profile?.is_provider_active && providerAvailableNow ? profile.id : undefined
+  );
   const firstName = profile?.full_name?.split(" ")[0] ?? "";
   const greeting = firstName ? `Hola, ${firstName}` : "Hola de nuevo";
   // Única categoría (Hogar) — la tarjeta de categoría ya no tiene sentido
@@ -54,7 +64,7 @@ export default function ClientHome() {
           </span>
         </Link>
         <div className="flex items-center gap-1">
-          <NotificationBell />
+          <NotificationBell count={providerRequests?.length} />
           {profile?.is_provider_active && <RoleSwitch active="client" />}
         </div>
       </header>
