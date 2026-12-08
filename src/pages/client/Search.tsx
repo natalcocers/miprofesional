@@ -26,8 +26,8 @@ export default function Search() {
         />
       </div>
 
-      <div className="mt-3 rounded-2xl bg-[#bce1fc] dark:bg-[#052c7c] p-4">
-        <p className="text-center font-caption text-sm text-orange">Tu hogar en manos de profesionales de confianza.</p>
+      <div className="mt-3 rounded-2xl bg-[#bce1fc] dark:bg-[#052c7c] p-5">
+        <p className="font-logo text-2xl font-normal leading-tight text-orange">Tu hogar en manos de profesionales de confianza.</p>
       </div>
 
       <div className="mt-4 space-y-2">
