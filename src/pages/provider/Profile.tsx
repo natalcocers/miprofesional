@@ -18,10 +18,39 @@ import { supabase } from "@/lib/supabaseClient";
 const WORK_ZONES = ["Palermo, CABA", "Belgrano, CABA", "Caballito, CABA"];
 // "Horarios habituales" todavía no tiene tabla propia (ver comentario más
 // abajo) — se guarda en localStorage como preferencia liviana, no como
-// dato real del backend.
+// dato real del backend. Días (mini calendario semanal) + bloques del día,
+// cada uno con un rango horario de texto libre opcional.
+const WEEK_DAYS = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
 const HOUR_BLOCKS = ["Mañana", "Tarde", "Noche", "Fines de semana"];
 const GUEST_WORK_ZONE_KEY = "pm_guest_work_zone";
 const USUAL_HOURS_KEY = "pm_usual_hours";
+
+interface UsualHours {
+  days: string[];
+  blocks: string[];
+  ranges: Record<string, string>;
+}
+
+const EMPTY_USUAL_HOURS: UsualHours = { days: [], blocks: [], ranges: {} };
+
+function readUsualHours(): UsualHours {
+  const raw = localStorage.getItem(USUAL_HOURS_KEY);
+  if (!raw) return EMPTY_USUAL_HOURS;
+  try {
+    return { ...EMPTY_USUAL_HOURS, ...JSON.parse(raw) };
+  } catch {
+    return EMPTY_USUAL_HOURS;
+  }
+}
+
+function usualHoursLabel(hours: UsualHours): string {
+  const parts: string[] = [];
+  if (hours.days.length) parts.push(hours.days.join(", "));
+  if (hours.blocks.length) {
+    parts.push(hours.blocks.map((b) => (hours.ranges[b] ? `${b} (${hours.ranges[b]})` : b)).join(", "));
+  }
+  return parts.length ? parts.join(" · ") : "No configurado";
+}
 
 // Perfil profesional editable (mapa de UX 3.3, docs/promatch_perfil_prestador_editable_mockup.html).
 // Separación clara entre lo editable y los estados de confianza de solo
@@ -41,13 +70,12 @@ export default function ProviderProfile() {
   const [workZone, setWorkZone] = useState("");
 
   const [guestWorkZone, setGuestWorkZone] = useState(() => localStorage.getItem(GUEST_WORK_ZONE_KEY) ?? "");
-  const [usualHours, setUsualHours] = useState<string[]>(() => {
-    const raw = localStorage.getItem(USUAL_HOURS_KEY);
-    return raw ? raw.split(",").filter(Boolean) : [];
-  });
+  const [usualHours, setUsualHours] = useState<UsualHours>(readUsualHours);
   const [sheet, setSheet] = useState<"zona" | "horarios" | null>(null);
   const [draftZone, setDraftZone] = useState("");
-  const [draftHours, setDraftHours] = useState<string[]>([]);
+  const [draftDays, setDraftDays] = useState<string[]>([]);
+  const [draftBlocks, setDraftBlocks] = useState<string[]>([]);
+  const [draftRanges, setDraftRanges] = useState<Record<string, string>>({});
 
   const isActive = profile?.is_provider_active;
   const currentWorkZone = guest ? guestWorkZone : details?.work_zone ?? "";
@@ -58,12 +86,18 @@ export default function ProviderProfile() {
   }
 
   function openHorariosSheet() {
-    setDraftHours(usualHours);
+    setDraftDays(usualHours.days);
+    setDraftBlocks(usualHours.blocks);
+    setDraftRanges(usualHours.ranges);
     setSheet("horarios");
   }
 
-  function toggleDraftHour(block: string) {
-    setDraftHours((current) => (current.includes(block) ? current.filter((h) => h !== block) : [...current, block]));
+  function toggleDraftDay(day: string) {
+    setDraftDays((current) => (current.includes(day) ? current.filter((d) => d !== day) : [...current, day]));
+  }
+
+  function toggleDraftBlock(block: string) {
+    setDraftBlocks((current) => (current.includes(block) ? current.filter((b) => b !== block) : [...current, block]));
   }
 
   async function saveZona() {
@@ -77,8 +111,13 @@ export default function ProviderProfile() {
   }
 
   function saveHorarios() {
-    localStorage.setItem(USUAL_HOURS_KEY, draftHours.join(","));
-    setUsualHours(draftHours);
+    const next: UsualHours = {
+      days: draftDays,
+      blocks: draftBlocks,
+      ranges: Object.fromEntries(draftBlocks.map((b) => [b, draftRanges[b] ?? ""]))
+    };
+    localStorage.setItem(USUAL_HOURS_KEY, JSON.stringify(next));
+    setUsualHours(next);
     setSheet(null);
   }
 
@@ -209,7 +248,7 @@ export default function ProviderProfile() {
                 Horarios habituales
               </span>
               <span className="flex items-center gap-1 font-tech text-xs text-cream/60">
-                {usualHours.length ? usualHours.join(" · ") : "No configurado"}
+                {usualHoursLabel(usualHours)}
                 <Icon name="chevron-right" className="text-cream/40" />
               </span>
             </button>
@@ -278,13 +317,34 @@ export default function ProviderProfile() {
 
       {sheet === "horarios" && (
         <BottomSheet title="Horarios habituales" onClose={() => setSheet(null)}>
+          <p className="mb-2 font-tech text-xs text-navy/50 dark:text-cream/50">Días</p>
+          <div className="grid grid-cols-7 gap-1.5">
+            {WEEK_DAYS.map((day) => {
+              const selected = draftDays.includes(day);
+              return (
+                <button
+                  key={day}
+                  onClick={() => toggleDraftDay(day)}
+                  className={`flex h-10 items-center justify-center rounded-full font-tech text-xs ${
+                    selected
+                      ? "bg-navy text-cream"
+                      : "border-2 border-navy/15 dark:border-cream/15 bg-cream dark:bg-navy-dark text-navy dark:text-cream"
+                  }`}
+                >
+                  {day}
+                </button>
+              );
+            })}
+          </div>
+
+          <p className="mb-2 mt-5 font-tech text-xs text-navy/50 dark:text-cream/50">Horarios</p>
           <div className="flex flex-wrap gap-2">
             {HOUR_BLOCKS.map((block) => {
-              const selected = draftHours.includes(block);
+              const selected = draftBlocks.includes(block);
               return (
                 <button
                   key={block}
-                  onClick={() => toggleDraftHour(block)}
+                  onClick={() => toggleDraftBlock(block)}
                   className={`rounded-pill px-3.5 py-2 font-tech text-xs ${
                     selected
                       ? "bg-navy text-cream"
@@ -296,6 +356,23 @@ export default function ProviderProfile() {
               );
             })}
           </div>
+
+          {draftBlocks.length > 0 && (
+            <div className="mt-3 space-y-2">
+              {draftBlocks.map((block) => (
+                <div key={block} className="flex items-center gap-2">
+                  <span className="w-28 shrink-0 font-tech text-xs text-navy/60 dark:text-cream/60">{block}</span>
+                  <input
+                    value={draftRanges[block] ?? ""}
+                    onChange={(e) => setDraftRanges((current) => ({ ...current, [block]: e.target.value }))}
+                    placeholder="Ej: 9:00 a 13:00"
+                    className="flex-1 rounded-xl border-2 border-navy/15 dark:border-cream/15 bg-cream dark:bg-navy-dark px-3 py-2 font-tech text-xs text-navy dark:text-cream placeholder:text-navy/30 dark:placeholder:text-cream/30"
+                  />
+                </div>
+              ))}
+            </div>
+          )}
+
           <Button className="mt-6 w-full" onClick={saveHorarios}>
             Guardar
           </Button>
