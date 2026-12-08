@@ -39,10 +39,12 @@ export function useSelectApplicant() {
   return useMutation({
     mutationFn: async (input: { requestId: string; providerId: string; clientId: string }) => {
       selectApplicant(input.requestId, input.providerId);
+      const openingMessage = getApplications(input.requestId).find((a) => a.provider_id === input.providerId)?.message;
       return createConversation.mutateAsync({
         serviceRequestId: input.requestId,
         clientId: input.clientId,
-        providerId: input.providerId
+        providerId: input.providerId,
+        openingMessage: openingMessage ?? undefined
       });
     },
     onSuccess: (_data, vars) => {

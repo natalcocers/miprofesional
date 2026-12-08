@@ -75,7 +75,7 @@ export default function ProviderRequestDetail() {
       )}
 
       <div className="mt-4 rounded-xl border-2 border-navy/15 dark:border-cream/15 bg-cream dark:bg-navy-dark p-3">
-        <p className="mb-2 font-rounded text-xs font-bold text-navy dark:text-cream">
+        <p className="mb-2 font-rounded text-sm font-bold text-navy dark:text-cream">
           {categoryLabel(request.specialty) || "Categoría"} · {specialtyLabel(request.specialty)}
         </p>
         <div className="mb-2.5 flex flex-wrap gap-1.5">
@@ -122,7 +122,7 @@ export default function ProviderRequestDetail() {
 
       {!isOpen && isMine && (
         <div className="mt-6">
-          <p className="font-tech text-sm text-navy/70 dark:text-cream/70">El cliente te eligió para este pedido.</p>
+          <p className="font-rounded text-sm font-bold text-navy dark:text-cream">El cliente te eligió para este pedido.</p>
           <Button className="mt-4 w-full" onClick={() => navigate(`/chat/mock-conversation-${request.id}?request=${request.id}`)}>
             Ir al chat
           </Button>
@@ -130,7 +130,7 @@ export default function ProviderRequestDetail() {
       )}
 
       {!isOpen && !isMine && (
-        <p className="mt-6 font-tech text-sm text-navy/50 dark:text-cream/50">El cliente ya eligió a otro profesional.</p>
+        <p className="mt-6 font-rounded text-sm font-bold text-navy/50 dark:text-cream/50">El cliente ya eligió a otro profesional.</p>
       )}
     </div>
   );

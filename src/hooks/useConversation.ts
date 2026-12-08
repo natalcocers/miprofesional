@@ -12,7 +12,21 @@ import {
 } from "@/lib/mockConversations";
 import { getOpenRequest } from "@/lib/mockApplications";
 import { mockProviders } from "@/lib/mockProviders";
-import type { Conversation, Message } from "@/types/database";
+import type { Conversation, Message, ServiceRequest } from "@/types/database";
+
+// Respuesta automática del cliente al arrancar el chat (ver
+// useCreateConversation acá abajo) — sin un cliente real que conteste
+// cuando el invitado se postula a un pedido, el chat arrancaba vacío pese
+// a haber mandado un mensaje al postularse.
+function buildAutoReply(request: ServiceRequest | undefined): string {
+  if (!request) return "Perfecto, gracias por postularte.";
+  if (request.mode === "ahora") return "Genial, te necesito lo antes posible. ¿Cuánto tardás en llegar?";
+  if (request.scheduled_for) {
+    const when = new Date(request.scheduled_for).toLocaleString("es-AR", { dateStyle: "short", timeStyle: "short" });
+    return `Perfecto, te espero el ${when}, ¡gracias!`;
+  }
+  return "Perfecto, coordinamos el horario por acá. ¡Gracias!";
+}
 
 // Busca (o crea) la conversación de un pedido. Un service_request tiene
 // como mucho una conversación — se crea al aceptar la solicitud.
@@ -39,7 +53,7 @@ export function useConversationForRequest(serviceRequestId: string | undefined) 
 export function useCreateConversation() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: async (input: { serviceRequestId: string; clientId: string; providerId: string }) => {
+    mutationFn: async (input: { serviceRequestId: string; clientId: string; providerId: string; openingMessage?: string }) => {
       // No alcanza con mirar solo clientId === invitado: un prestador
       // invitado también se postula a pedidos seedeados cuyo client_id es
       // un mock ("mock-client-2", etc.), no el propio invitado — sin este
@@ -83,14 +97,49 @@ export function useCreateConversation() {
             created_at: conversation.created_at
           },
           parties: {
-            client: { id: input.clientId, full_name: "Vos", avatar_url: null },
+            // "Vos" solo le cabe a la parte que es el propio invitado — con
+            // el prestador invitado postulándose a pedidos seedeados, el
+            // cliente es un mock ("mock-client-2") y no al revés.
+            client: {
+              id: input.clientId,
+              full_name: input.clientId === GUEST_PROFILE_ID ? "Vos" : "Cliente",
+              avatar_url: null
+            },
             provider: {
               id: input.providerId,
-              full_name: provider?.profile.full_name ?? "Profesional",
+              full_name:
+                provider?.profile.full_name ?? (input.providerId === GUEST_PROFILE_ID ? "Vos" : "Profesional"),
               avatar_url: provider?.profile.avatar_url ?? null
             }
           },
-          initialMessages: []
+          // Simula la primera interacción cuando quien se postuló es el
+          // propio invitado (ver RequestDetail.tsx): su mensaje al
+          // postularse arranca el chat, y el cliente responde algo acorde
+          // al pedido (urgente/agendado) — sin esto, sin cliente real del
+          // otro lado, el chat arrancaba vacío pese a haber escrito algo.
+          initialMessages:
+            input.providerId === GUEST_PROFILE_ID
+              ? [
+                  ...(input.openingMessage
+                    ? [
+                        {
+                          id: `mock-message-${input.serviceRequestId}-apply`,
+                          conversation_id: conversation.id,
+                          sender_id: input.providerId,
+                          body: input.openingMessage,
+                          created_at: conversation.created_at
+                        }
+                      ]
+                    : []),
+                  {
+                    id: `mock-message-${input.serviceRequestId}-auto-reply`,
+                    conversation_id: conversation.id,
+                    sender_id: input.clientId,
+                    body: buildAutoReply(openRequest),
+                    created_at: new Date(Date.parse(conversation.created_at) + 60 * 1000).toISOString()
+                  }
+                ]
+              : []
         });
         return conversation;
       }
