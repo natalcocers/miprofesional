@@ -105,7 +105,7 @@ export default function ProviderHome() {
                     {r.mode === "ahora" ? (
                       <Badge tone="urgent">Nueva</Badge>
                     ) : (
-                      <Badge tone="neutral">Agendado</Badge>
+                      <Badge tone="neutral">Programado</Badge>
                     )}
                     <span className="font-tech text-xs text-accent">Postularme →</span>
                   </div>
