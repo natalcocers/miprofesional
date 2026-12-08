@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { TabBar } from "@/components/layout/TabBar";
 import { BackHeader } from "@/components/layout/BackHeader";
@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { Avatar } from "@/components/ui/Avatar";
 import { useAuth } from "@/context/AuthContext";
-import { useOwnProviderDetails, useActivateProviderMode, useUpdateWorkZone } from "@/hooks/useOwnProvider";
+import { useOwnProviderDetails, useActivateProviderMode, useUpdateBio, useUpdateWorkZone } from "@/hooks/useOwnProvider";
 import { useSubscription } from "@/hooks/useSubscription";
 import { useProviderGallery } from "@/hooks/useGallery";
 import { supabase } from "@/lib/supabaseClient";
@@ -23,6 +23,7 @@ const WORK_ZONES = ["Palermo, CABA", "Belgrano, CABA", "Caballito, CABA"];
 const WEEK_DAYS = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
 const HOUR_BLOCKS = ["Mañana", "Tarde", "Noche", "Fines de semana"];
 const GUEST_WORK_ZONE_KEY = "pm_guest_work_zone";
+const GUEST_BIO_KEY = "pm_guest_bio";
 const USUAL_HOURS_KEY = "pm_usual_hours";
 
 interface UsualHours {
@@ -41,14 +42,6 @@ function readUsualHours(): UsualHours {
   } catch {
     return EMPTY_USUAL_HOURS;
   }
-}
-
-// "Completá tu perfil" con los ítems concretos que faltan en vez de un
-// texto genérico (pedido de Natalia) — así se ve qué hacer, no solo que
-// falta algo.
-function joinWithY(items: string[]): string {
-  if (items.length <= 1) return items.join("");
-  return `${items.slice(0, -1).join(", ")} y ${items[items.length - 1]}`;
 }
 
 function usualHoursLabel(hours: UsualHours): string {
@@ -75,10 +68,12 @@ export default function ProviderProfile() {
   const { data: gallery } = useProviderGallery(profile?.id);
   const activate = useActivateProviderMode();
   const updateWorkZone = useUpdateWorkZone();
+  const updateBio = useUpdateBio();
   const [bio, setBio] = useState("");
   const [workZone, setWorkZone] = useState("");
 
   const [guestWorkZone, setGuestWorkZone] = useState(() => localStorage.getItem(GUEST_WORK_ZONE_KEY) ?? "");
+  const [guestBio, setGuestBio] = useState(() => localStorage.getItem(GUEST_BIO_KEY) ?? "");
   const [usualHours, setUsualHours] = useState<UsualHours>(readUsualHours);
   const [sheet, setSheet] = useState<"zona" | "horarios" | null>(null);
   const [draftZone, setDraftZone] = useState("");
@@ -88,12 +83,22 @@ export default function ProviderProfile() {
 
   const isActive = profile?.is_provider_active;
   const currentWorkZone = guest ? guestWorkZone : details?.work_zone ?? "";
+  const currentBio = guest ? guestBio : details?.bio ?? "";
 
-  const missingProfileItems: string[] = [];
-  if (!details?.bio) missingProfileItems.push("una bio");
-  if (!currentWorkZone) missingProfileItems.push("tu zona de trabajo");
-  if (!usualHours.days.length && !usualHours.blocks.length) missingProfileItems.push("tus horarios habituales");
-  if (!gallery?.length) missingProfileItems.push("fotos de trabajos realizados");
+  // Textarea editable de "Biografía" (sección propia, separada del resto
+  // del perfil) — se resincroniza cuando cambia el valor guardado (ej. al
+  // cargar provider_details), no solo al montar.
+  const [bioDraft, setBioDraft] = useState(currentBio);
+  useEffect(() => setBioDraft(currentBio), [currentBio]);
+
+  function saveBio() {
+    if (guest) {
+      localStorage.setItem(GUEST_BIO_KEY, bioDraft);
+      setGuestBio(bioDraft);
+      return;
+    }
+    profile && updateBio.mutate({ profileId: profile.id, bio: bioDraft });
+  }
 
   function openZonaSheet() {
     setDraftZone(currentWorkZone || WORK_ZONES[0]);
@@ -210,13 +215,24 @@ export default function ProviderProfile() {
               </button>
             </div>
             <div className="flex-1">
-              <p className="font-caption text-sm font-bold text-cream">{profile.full_name}</p>
-              <p className="font-tech text-xs text-cream/60">
-                {missingProfileItems.length
-                  ? `Completá tu perfil: agregá ${joinWithY(missingProfileItems)}.`
-                  : "Prestador activo"}
-              </p>
+              <p className="font-caption text-sm font-bold text-cream">{profile.full_name || "Invitado"}</p>
             </div>
+          </div>
+
+          <p className="mb-1 mt-6 font-logo text-2xl font-normal text-[#070f33] dark:text-cream">Biografía</p>
+          <div className="rounded-xl bg-[#052c7c] p-3">
+            <textarea
+              placeholder="Contanos tu experiencia, para que los clientes te conozcan."
+              value={bioDraft}
+              onChange={(e) => setBioDraft(e.target.value)}
+              rows={3}
+              className="w-full rounded-xl border-2 border-cream/20 bg-transparent px-3 py-2 font-tech text-sm text-cream placeholder:text-cream/40"
+            />
+            {bioDraft !== currentBio && (
+              <Button className="mt-2 w-full" onClick={saveBio} disabled={updateBio.isPending}>
+                {updateBio.isPending ? "Guardando..." : "Guardar"}
+              </Button>
+            )}
           </div>
 
           <div className="mt-3 rounded-xl bg-[#052c7c] px-3 py-1">
@@ -319,6 +335,13 @@ export default function ProviderProfile() {
               <p className="font-tech text-xs text-navy/40 dark:text-cream/40">Todavía no subiste fotos de trabajos.</p>
             )}
           </div>
+          <button
+            onClick={() => window.alert("Todavía no está disponible. Pronto vas a poder subir fotos de tus trabajos.")}
+            className="mt-2 flex items-center gap-1.5 font-tech text-xs text-accent underline"
+          >
+            <Icon name="camera-plus" className="text-sm" />
+            Adjuntá fotos de tus mejores trabajos
+          </button>
         </>
       )}
 

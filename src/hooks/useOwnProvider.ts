@@ -67,6 +67,17 @@ export function useUpdateWorkZone() {
   });
 }
 
+export function useUpdateBio() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (input: { profileId: string; bio: string }) => {
+      const { error } = await supabase.from("provider_details").update({ bio: input.bio }).eq("profile_id", input.profileId);
+      if (error) throw error;
+    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["own-provider-details"] })
+  });
+}
+
 export function useToggleAvailability() {
   const queryClient = useQueryClient();
   return useMutation({
