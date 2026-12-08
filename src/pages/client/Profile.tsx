@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { TabBar } from "@/components/layout/TabBar";
 import { Avatar } from "@/components/ui/Avatar";
 import { Badge } from "@/components/ui/Badge";
@@ -31,8 +31,9 @@ function useLocalToggle(key: string, initial: boolean) {
 // el home, entrada a activar/ver el modo prestador, configuración y cerrar
 // sesión.
 export default function ClientProfile() {
-  const { profile, refreshProfile } = useAuth();
+  const { profile, guest, exitGuest, refreshProfile } = useAuth();
   const { theme, toggleTheme } = useTheme();
+  const navigate = useNavigate();
   const [editingLocation, setEditingLocation] = useState(false);
   const [location, setLocation] = useState(profile?.location_label ?? "");
   const [saving, setSaving] = useState(false);
@@ -40,7 +41,10 @@ export default function ClientProfile() {
   const [locationVisible, setLocationVisible] = useLocalToggle("promatch-pref-location-visible", true);
 
   async function handleLogout() {
-    if (window.confirm("¿Cerrar sesión?")) await supabase.auth.signOut();
+    if (!window.confirm("¿Cerrar sesión?")) return;
+    if (guest) exitGuest();
+    else await supabase.auth.signOut();
+    navigate("/bienvenida");
   }
 
   async function saveLocation() {

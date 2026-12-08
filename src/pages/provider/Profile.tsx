@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { TabBar } from "@/components/layout/TabBar";
 import { BackHeader } from "@/components/layout/BackHeader";
 import { BottomSheet } from "@/components/ui/BottomSheet";
@@ -60,7 +60,8 @@ function usualHoursLabel(hours: UsualHours): string {
 // bio/zona en provider_details), así que se guarda solo como preferencia
 // local en vez de inventar una columna.
 export default function ProviderProfile() {
-  const { profile, refreshProfile, guest, activateGuestProviderMode } = useAuth();
+  const { profile, refreshProfile, guest, exitGuest, activateGuestProviderMode } = useAuth();
+  const navigate = useNavigate();
   const { data: details } = useOwnProviderDetails(profile?.id);
   const { data: subscription } = useSubscription(profile?.id);
   const { data: gallery } = useProviderGallery(profile?.id);
@@ -135,7 +136,10 @@ export default function ProviderProfile() {
   }
 
   async function handleLogout() {
-    if (window.confirm("¿Cerrar sesión?")) await supabase.auth.signOut();
+    if (!window.confirm("¿Cerrar sesión?")) return;
+    if (guest) exitGuest();
+    else await supabase.auth.signOut();
+    navigate("/bienvenida");
   }
 
   return (

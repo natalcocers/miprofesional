@@ -11,6 +11,7 @@ interface AuthContextValue {
   guest: boolean;
   guestAvailableNow: boolean;
   enterAsGuest: () => void;
+  exitGuest: () => void;
   activateGuestProviderMode: () => void;
   toggleGuestAvailability: () => void;
   refreshProfile: () => Promise<void>;
@@ -62,6 +63,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setGuest(true);
   }
 
+  // "Cerrar sesión" en modo invitado no tiene sesión real que cerrar (ver
+  // nota de más arriba) — sin esto, el invitado volvía a caer en la misma
+  // pantalla en vez de volver a la de bienvenida para poder reingresar.
+  function exitGuest() {
+    localStorage.removeItem(GUEST_KEY);
+    localStorage.removeItem(GUEST_PROVIDER_KEY);
+    localStorage.removeItem(GUEST_AVAILABLE_KEY);
+    setGuest(false);
+    setGuestProviderActive(false);
+    setGuestAvailableNow(false);
+  }
+
   function activateGuestProviderMode() {
     localStorage.setItem(GUEST_PROVIDER_KEY, "1");
     setGuestProviderActive(true);
@@ -109,6 +122,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         guest,
         guestAvailableNow,
         enterAsGuest,
+        exitGuest,
         activateGuestProviderMode,
         toggleGuestAvailability,
         refreshProfile
