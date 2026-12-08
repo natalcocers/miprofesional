@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { TabBar } from "@/components/layout/TabBar";
 import { Badge } from "@/components/ui/Badge";
+import { Icon } from "@/components/ui/Icon";
 import { useAuth } from "@/context/AuthContext";
 import { useOwnProviderDetails } from "@/hooks/useOwnProvider";
 import { useIncomingRequests } from "@/hooks/useServiceRequests";
@@ -40,9 +41,17 @@ export default function ProviderRequests() {
               </div>
               <div className="flex flex-col items-end gap-1">
                 {r.mode === "ahora" ? (
-                  <Badge tone="urgent">Nueva</Badge>
+                  <Badge tone="urgent">
+                    <Icon name="bolt" className="text-xs" />
+                    Urgente
+                  </Badge>
                 ) : (
-                  <Badge tone="neutral">Programado</Badge>
+                  <span className="flex items-center gap-1 font-tech text-xs text-cream/50">
+                    <Icon name="calendar" className="text-xs" />
+                    {r.scheduled_for
+                      ? new Date(r.scheduled_for).toLocaleString("es-AR", { dateStyle: "short", timeStyle: "short" })
+                      : "A coordinar"}
+                  </span>
                 )}
                 <span className="font-tech text-xs text-accent">Postularme →</span>
               </div>

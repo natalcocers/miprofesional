@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { TabBar } from "@/components/layout/TabBar";
 import { Avatar } from "@/components/ui/Avatar";
 import { Badge } from "@/components/ui/Badge";
+import { Icon } from "@/components/ui/Icon";
 import { NotificationBell } from "@/components/ui/NotificationBell";
 import { RoleSwitch } from "@/components/ui/RoleSwitch";
 import { useAuth } from "@/context/AuthContext";
@@ -103,9 +104,17 @@ export default function ProviderHome() {
                   </div>
                   <div className="flex flex-col items-end gap-1">
                     {r.mode === "ahora" ? (
-                      <Badge tone="urgent">Nueva</Badge>
+                      <Badge tone="urgent">
+                        <Icon name="bolt" className="text-xs" />
+                        Urgente
+                      </Badge>
                     ) : (
-                      <Badge tone="neutral">Programado</Badge>
+                      <span className="flex items-center gap-1 font-tech text-xs text-navy/50">
+                        <Icon name="calendar" className="text-xs" />
+                        {r.scheduled_for
+                          ? new Date(r.scheduled_for).toLocaleString("es-AR", { dateStyle: "short", timeStyle: "short" })
+                          : "A coordinar"}
+                      </span>
                     )}
                     <span className="font-tech text-xs text-accent">Postularme →</span>
                   </div>
