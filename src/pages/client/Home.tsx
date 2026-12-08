@@ -108,8 +108,8 @@ export default function ClientHome() {
       <section className="px-6 pt-4">
         <p className="mb-1 font-logo text-2xl font-normal text-[#070f33] dark:text-cream">Cerca tuyo ahora</p>
         <div className="mb-2 flex items-center gap-3 rounded-2xl bg-[#2EB574] p-4">
-          <Icon name="shield-check" className="text-2xl shrink-0 text-cream" />
-          <p className="font-tech text-xs leading-relaxed text-cream/90">
+          <Icon name="shield-check" className="text-2xl shrink-0 text-navy" />
+          <p className="font-tech text-xs leading-relaxed text-navy">
             Profesionales verificados, con reseñas reales de otros usuarios. Por ahora, en Palermo, Belgrano y
             Caballito.
           </p>
