@@ -9,7 +9,6 @@ import { useAuth } from "@/context/AuthContext";
 import { useNearbyProviders } from "@/hooks/useProviders";
 import { getMockScheduledDates } from "@/lib/mockConversations";
 import { categories } from "@/lib/catalog";
-import lupaIcon from "@/assets/icons/lupa.png";
 
 function dateKey(d: Date): string {
   return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
@@ -74,18 +73,8 @@ export default function ClientHome() {
         )}
       </div>
 
-      <div className="px-6 pt-4">
-        <Link
-          to="/categoria/hogar"
-          className="flex items-center gap-3 rounded-pill bg-gradient-to-r from-[#052c7c] to-[#052361] px-4 py-2"
-        >
-          <img src={lupaIcon} alt="" className="h-[50px] w-[50px] shrink-0" />
-          <span className="font-tech text-base text-cream">¿Qué necesitás resolver hoy?</span>
-        </Link>
-      </div>
-
       <section className="px-6 pt-4">
-        <p className="mb-1 font-logo text-2xl font-normal text-[#070f33] dark:text-cream">Categorías</p>
+        <p className="mb-1 font-logo text-2xl font-normal text-[#070f33] dark:text-cream">¿Qué necesitás resolver hoy?</p>
         <div className="grid grid-cols-2 gap-3">
           {oficios.map((sp) => (
             <Link key={sp.id} to={`/categoria/${hogar.id}/${sp.id}`}>
