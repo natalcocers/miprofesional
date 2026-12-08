@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { TabBar } from "@/components/layout/TabBar";
 import { Icon } from "@/components/ui/Icon";
@@ -35,14 +36,16 @@ function getCurrentWeek(): Date[] {
 export default function ClientHome() {
   const { profile, guest, guestAvailableNow } = useAuth();
   const { data: nearby, isLoading } = useNearbyProviders();
-  // El numerito de la campana sigue viéndose al pasar a la vista cliente
-  // (pedido de Natalia) — si no, cambiar de rol "esconde" que hay
-  // solicitudes nuevas esperando del lado prestador.
+  // El numerito de la campana es solo del modo prestador (pedido de
+  // Natalia) — en la vista cliente, en cambio, se avisa con un banner
+  // descartable para no esconder que hay solicitudes nuevas esperando,
+  // pero sin duplicar el numerito en las dos pantallas.
   const { data: providerDetails } = useOwnProviderDetails(profile?.is_provider_active ? profile.id : undefined);
   const providerAvailableNow = guest ? guestAvailableNow : providerDetails?.available_now;
   const { data: providerRequests } = useIncomingRequests(
     profile?.is_provider_active && providerAvailableNow ? profile.id : undefined
   );
+  const [pendingBannerDismissed, setPendingBannerDismissed] = useState(false);
   const firstName = profile?.full_name?.split(" ")[0] ?? "";
   const greeting = firstName ? `Hola, ${firstName}` : "Hola de nuevo";
   // Única categoría (Hogar) — la tarjeta de categoría ya no tiene sentido
@@ -64,10 +67,27 @@ export default function ClientHome() {
           </span>
         </Link>
         <div className="flex items-center gap-1">
-          <NotificationBell count={providerRequests?.length} />
+          <NotificationBell />
           {profile?.is_provider_active && <RoleSwitch active="client" />}
         </div>
       </header>
+
+      {!!providerRequests?.length && !pendingBannerDismissed && (
+        <div className="mx-6 mt-4 flex items-center gap-2 rounded-2xl bg-orange/15 px-4 py-3">
+          <Icon name="bolt" className="shrink-0 text-base text-orange" />
+          <p className="flex-1 font-tech text-xs text-navy dark:text-cream">
+            Tenés {providerRequests.length === 1 ? "una solicitud nueva" : `${providerRequests.length} solicitudes nuevas`} en
+            modo prestador.
+          </p>
+          <button
+            onClick={() => setPendingBannerDismissed(true)}
+            aria-label="Cerrar aviso"
+            className="shrink-0 text-navy/50 dark:text-cream/50"
+          >
+            <Icon name="x" className="text-sm" />
+          </button>
+        </div>
+      )}
 
       <div className="px-6 pt-4">
         <p className="font-logo text-3xl font-normal text-[#070f33] dark:text-cream">{greeting}</p>
