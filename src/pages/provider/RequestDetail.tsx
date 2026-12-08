@@ -5,7 +5,7 @@ import { Icon } from "@/components/ui/Icon";
 import { Avatar } from "@/components/ui/Avatar";
 import { BackHeader } from "@/components/layout/BackHeader";
 import { useServiceRequest } from "@/hooks/useServiceRequests";
-import { useApplyToRequest } from "@/hooks/useApplications";
+import { useApplyToRequest, useSelectApplicant } from "@/hooks/useApplications";
 import { useAuth } from "@/context/AuthContext";
 import { supabase } from "@/lib/supabaseClient";
 import type { Profile } from "@/types/database";
@@ -24,6 +24,7 @@ export default function ProviderRequestDetail() {
   const [client, setClient] = useState<Profile | null>(null);
   const [message, setMessage] = useState("");
   const applyToRequest = useApplyToRequest();
+  const selectApplicant = useSelectApplicant();
 
   useEffect(() => {
     if (!request?.client_id || request.client_id.startsWith("mock-")) return;
@@ -40,9 +41,14 @@ export default function ProviderRequestDetail() {
   const isOpen = request.provider_id === null;
   const isMine = request.provider_id === profile?.id;
 
+  // Sin un cliente real esperando del otro lado (ver mockApplications.ts),
+  // postularse implica directamente que te eligieron — si no, el pedido
+  // quedaba en el limbo: afuera de "Solicitudes nuevas" (ya te postulaste)
+  // pero nunca entraba a "Próximos agendados" porque nadie lo aceptaba.
   async function handleApply() {
     if (!request || !profile) return;
     await applyToRequest.mutateAsync({ requestId: request.id, providerId: profile.id, message: message || undefined });
+    await selectApplicant.mutateAsync({ requestId: request.id, providerId: profile.id, clientId: request.client_id });
   }
 
   return (
@@ -100,8 +106,16 @@ export default function ProviderRequestDetail() {
             placeholder="Puedo pasar hoy a la tarde, el presupuesto estimado es de..."
             className="w-full rounded-xl border-2 border-navy/15 dark:border-cream/15 bg-cream dark:bg-navy-dark px-4 py-3 font-tech text-sm text-navy dark:text-cream placeholder:text-navy/30 dark:placeholder:text-cream/30"
           />
-          <Button className="mt-4 w-full" onClick={handleApply} disabled={applyToRequest.isPending || applyToRequest.isSuccess}>
-            {applyToRequest.isSuccess ? "Postulación enviada" : applyToRequest.isPending ? "Enviando..." : "Postularme"}
+          <Button
+            className="mt-4 w-full"
+            onClick={handleApply}
+            disabled={applyToRequest.isPending || selectApplicant.isPending || selectApplicant.isSuccess}
+          >
+            {selectApplicant.isSuccess
+              ? "Postulación enviada"
+              : applyToRequest.isPending || selectApplicant.isPending
+                ? "Enviando..."
+                : "Postularme"}
           </Button>
         </div>
       )}

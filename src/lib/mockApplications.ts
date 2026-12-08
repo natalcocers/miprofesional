@@ -110,38 +110,15 @@ let assignedSeeded = false;
 
 // Un prestador invitado recién activado no tiene trabajos reales todavía
 // — se siembran un par de "completada" (recientes, para que el resumen
-// de la semana no arranque en cero) y uno "aceptada" a futuro (para que
-// "Próximos agendados" tenga contenido), mismo criterio que
-// ensureSeedOpenRequests.
+// de la semana no arranque en cero). "Próximos agendados" en cambio
+// arranca vacío a propósito: solo debe tener contenido una vez que el
+// prestador se postula a un pedido agendado y lo aceptan (ver
+// useApplyToRequest), nunca antes.
 export function ensureSeedAssignedRequests(providerId: string) {
   if (assignedSeeded) return;
   assignedSeeded = true;
   const now = Date.now();
   const day = 24 * 60 * 60 * 1000;
-
-  registerOpenRequest({
-    id: "mock-assigned-1",
-    client_id: "mock-client-3",
-    provider_id: providerId,
-    specialty: "plomeria",
-    reason_chips: ["Instalación de grifería"],
-    description: null,
-    photo_url: null,
-    location_label: "Caballito, CABA",
-    mode: "agendado",
-    status: "aceptada",
-    // Relativo al momento en que se entra al sitio (no una fecha fija), así
-    // el ejemplo nunca queda "vencido" para quien prueba la demo más
-    // adelante — se ve como un turno de hoy, no como algo pasado.
-    scheduled_for: new Date(now + 60 * 60 * 1000).toISOString(),
-    attempt_count: 0,
-    max_attempts: 3,
-    requested_at: new Date(now - 2 * 60 * 60 * 1000).toISOString(),
-    responded_at: new Date(now - 60 * 60 * 1000).toISOString(),
-    completed_at: null,
-    closed_at: null,
-    created_at: new Date(now - 2 * 60 * 60 * 1000).toISOString()
-  });
 
   registerOpenRequest({
     id: "mock-assigned-2",

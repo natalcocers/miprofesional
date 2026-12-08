@@ -40,7 +40,16 @@ export function useCreateConversation() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async (input: { serviceRequestId: string; clientId: string; providerId: string }) => {
-      if (input.clientId === GUEST_PROFILE_ID) {
+      // No alcanza con mirar solo clientId === invitado: un prestador
+      // invitado también se postula a pedidos seedeados cuyo client_id es
+      // un mock ("mock-client-2", etc.), no el propio invitado — sin este
+      // chequeo, esa conversación terminaba intentando crearse en Supabase
+      // con un service_request_id que no es un uuid real.
+      const isMock =
+        input.clientId === GUEST_PROFILE_ID ||
+        input.providerId === GUEST_PROFILE_ID ||
+        input.serviceRequestId.startsWith("mock-");
+      if (isMock) {
         const conversation: Conversation = {
           id: `mock-conversation-${input.serviceRequestId}`,
           service_request_id: input.serviceRequestId,
