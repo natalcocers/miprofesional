@@ -92,16 +92,6 @@ export default function ClientHome() {
       </section>
 
       <section className="px-6 pt-4">
-        <div className="flex items-center gap-3 rounded-2xl bg-[#052c7c] p-4">
-          <Icon name="shield-check" className="text-2xl shrink-0 text-[#bce1fc]" />
-          <p className="font-tech text-xs leading-relaxed text-cream/80">
-            Profesionales verificados, con reseñas reales de otros usuarios. Por ahora, en Palermo, Belgrano y
-            Caballito.
-          </p>
-        </div>
-      </section>
-
-      <section className="px-6 pt-4">
         <p className="mb-1 font-logo text-2xl font-normal text-[#070f33] dark:text-cream">¿Qué necesitás resolver hoy?</p>
         <div className="grid grid-cols-2 gap-3">
           {oficios.map((sp) => (
@@ -117,6 +107,13 @@ export default function ClientHome() {
 
       <section className="px-6 pt-4">
         <p className="mb-1 font-logo text-2xl font-normal text-[#070f33] dark:text-cream">Cerca tuyo ahora</p>
+        <div className="mb-2 flex items-center gap-3 rounded-2xl bg-[#052c7c] p-4">
+          <Icon name="shield-check" className="text-2xl shrink-0 text-[#bce1fc]" />
+          <p className="font-tech text-xs leading-relaxed text-cream/80">
+            Profesionales verificados, con reseñas reales de otros usuarios. Por ahora, en Palermo, Belgrano y
+            Caballito.
+          </p>
+        </div>
 
         {isLoading && <p className="font-tech text-sm text-navy/40 dark:text-cream/40">Buscando profesionales...</p>}
         {!isLoading && !nearby?.length && (
