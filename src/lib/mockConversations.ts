@@ -300,18 +300,27 @@ export function registerMockConversation(chat: MockChat) {
   listeners[chat.conversation.id] = new Set();
 }
 
-export function getMockConversationListItems() {
-  return Object.values(mockChats).map((chat) => {
-    const messages = getMockMessages(chat.conversation.id);
-    const lastMessage = messages[messages.length - 1];
-    return {
-      id: chat.conversation.id,
-      service_request_id: chat.serviceRequest.id,
-      other_name: chat.parties.provider.full_name,
-      other_avatar: chat.parties.provider.avatar_url,
-      archived: chat.conversation.archived,
-      last_message: lastMessage?.body ?? null,
-      last_message_at: lastMessage?.created_at ?? null
-    };
-  });
+// Filtra por rol: en "Mensajes" del lado cliente se ven los chats donde
+// profileId es el cliente, y del lado prestador los chats donde profileId
+// es el prestador — antes no filtraba nada y las dos pestañas mostraban
+// exactamente la misma lista (pedido de Natalia, corregido acá).
+export function getMockConversationListItems(profileId: string, role: "client" | "provider") {
+  return Object.values(mockChats)
+    .filter((chat) =>
+      role === "client" ? chat.conversation.client_id === profileId : chat.conversation.provider_id === profileId
+    )
+    .map((chat) => {
+      const messages = getMockMessages(chat.conversation.id);
+      const lastMessage = messages[messages.length - 1];
+      const other = role === "client" ? chat.parties.provider : chat.parties.client;
+      return {
+        id: chat.conversation.id,
+        service_request_id: chat.serviceRequest.id,
+        other_name: other.full_name,
+        other_avatar: other.avatar_url,
+        archived: chat.conversation.archived,
+        last_message: lastMessage?.body ?? null,
+        last_message_at: lastMessage?.created_at ?? null
+      };
+    });
 }

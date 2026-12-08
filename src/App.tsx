@@ -22,6 +22,7 @@ import ClientFavorites from "@/pages/client/Favorites";
 import ClientProfile from "@/pages/client/Profile";
 
 import ProviderHome from "@/pages/provider/Home";
+import ProviderRequests from "@/pages/provider/Requests";
 import ProviderRequestDetail from "@/pages/provider/RequestDetail";
 import ProviderProfile from "@/pages/provider/Profile";
 import ProviderCalendar from "@/pages/provider/Calendar";
@@ -179,7 +180,7 @@ export default function App() {
         element={
           <RequireAuth>
             <RequireProviderMode>
-              <ProviderHome />
+              <ProviderRequests />
             </RequireProviderMode>
           </RequireAuth>
         }

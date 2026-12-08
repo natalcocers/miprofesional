@@ -16,7 +16,7 @@ function lastMessageLabel(lastMessageAt: string | null): string | null {
 
 export default function Messages({ mode }: { mode: "client" | "provider" }) {
   const { profile } = useAuth();
-  const { data: conversations, isLoading } = useConversationsList(profile?.id);
+  const { data: conversations, isLoading } = useConversationsList(profile?.id, mode);
 
   return (
     <div className="min-h-screen bg-cream dark:bg-navy-dark px-6 pb-24 pt-10">
