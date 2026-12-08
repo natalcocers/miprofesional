@@ -67,7 +67,15 @@ export default function ClientProfile() {
       <h1 className="mb-4 font-logo text-4xl font-normal text-[#070f33] dark:text-cream">Mi perfil</h1>
 
       <div className="flex items-center gap-3 rounded-2xl bg-[#052c7c] p-4">
-        <Avatar name={profile?.full_name || "Invitado"} src={profile?.avatar_url} size="xl" />
+        <div className="flex flex-col items-center gap-1">
+          <Avatar name={profile?.full_name || "Invitado"} src={profile?.avatar_url} size="xl" />
+          <button
+            onClick={() => window.alert("Todavía no está disponible. Pronto vas a poder subir tu foto.")}
+            className="font-tech text-[10px] text-[#bce1fc] underline"
+          >
+            Editar foto de perfil
+          </button>
+        </div>
         <div>
           <p className="font-caption text-sm font-bold text-cream">{profile?.full_name || "Invitado"}</p>
           <Badge tone={profile?.identity_verified ? "verified" : "neutral"} className="mt-1">

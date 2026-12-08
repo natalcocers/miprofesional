@@ -206,7 +206,7 @@ export default function ProviderProfile() {
                 onClick={() => window.alert("Todavía no está disponible. Pronto vas a poder subir tu foto.")}
                 className="font-tech text-[10px] text-[#bce1fc] underline"
               >
-                Agregá una foto tuya
+                Editar foto de perfil
               </button>
             </div>
             <div className="flex-1">
