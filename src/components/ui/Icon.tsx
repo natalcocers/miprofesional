@@ -69,7 +69,8 @@ import {
   IconWashMachine,
   IconPlant,
   IconSettings,
-  IconPool
+  IconPool,
+  IconGift
 } from "@tabler/icons-react";
 
 // Tipado laxo a propósito: cada ícono de @tabler/icons-react trae su
@@ -154,7 +155,8 @@ const ICONS: Record<string, IconComponent> = {
   walk: IconWalk,
   "arrow-right": IconArrowRight,
   "vacuum-cleaner": IconWashMachine,
-  pool: IconPool
+  pool: IconPool,
+  gift: IconGift
 };
 
 // Sigue el tamaño de fuente heredado (className="text-lg" etc. en todos

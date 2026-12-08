@@ -31,6 +31,10 @@ export default function ProviderSubscription() {
             $20.000 ARS/mes · sin comisión por servicio. El pago con Mercado Pago se integra en una próxima etapa —
             por ahora activás el plan en estado "pago pendiente".
           </p>
+          <p className="mt-3 flex items-center gap-1.5 rounded-xl bg-green-functional/10 px-3 py-2 font-tech text-xs text-green-functional">
+            <Icon name="gift" className="shrink-0 text-sm" />
+            Gratis hasta que consigas tu primer trabajo por la app — recién ahí empieza a cobrarse.
+          </p>
           <Button
             className="mt-4 w-full"
             onClick={() => profile && startSubscription.mutate(profile.id)}

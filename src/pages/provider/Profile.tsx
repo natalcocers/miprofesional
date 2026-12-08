@@ -67,6 +67,10 @@ export default function ProviderProfile() {
           <p className="mt-1 font-tech text-sm text-cream/60">
             Especialidad: Plomería (categoría Hogar) — la única disponible en este MVP.
           </p>
+          <p className="mt-2 flex items-center gap-1.5 font-tech text-xs text-green-functional">
+            <Icon name="gift" className="text-sm" />
+            Es gratis hasta que consigas tu primer trabajo por la app.
+          </p>
           <textarea
             placeholder="Contanos tu experiencia"
             value={bio}
