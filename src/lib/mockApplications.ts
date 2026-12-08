@@ -18,6 +18,21 @@ interface OpenRequestRecord {
 
 const store = new Map<string, OpenRequestRecord>();
 
+// Nombres ficticios de los clientes de ejemplo (pedido de Natalia: nada
+// de "Cliente" genérico en los chats) — mismo criterio que los nombres
+// de mockProviders.ts.
+const MOCK_CLIENT_NAMES: Record<string, string> = {
+  "mock-client-1": "Lucía Fernández",
+  "mock-client-2": "Martín Sosa",
+  "mock-client-3": "Carolina Ibáñez",
+  "mock-client-4": "Diego Ramírez",
+  "mock-client-5": "Valentina Gómez"
+};
+
+export function mockClientName(clientId: string): string {
+  return MOCK_CLIENT_NAMES[clientId] ?? "Cliente";
+}
+
 const APPLICANT_DELAY_MS = 2500;
 const MAX_SIMULATED_APPLICANTS = 3;
 

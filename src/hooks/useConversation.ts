@@ -10,7 +10,7 @@ import {
   registerMockConversation,
   subscribeMockMessages
 } from "@/lib/mockConversations";
-import { getOpenRequest } from "@/lib/mockApplications";
+import { getOpenRequest, mockClientName } from "@/lib/mockApplications";
 import { mockProviders } from "@/lib/mockProviders";
 import type { Conversation, Message, ServiceRequest } from "@/types/database";
 
@@ -102,7 +102,7 @@ export function useCreateConversation() {
             // cliente es un mock ("mock-client-2") y no al revés.
             client: {
               id: input.clientId,
-              full_name: input.clientId === GUEST_PROFILE_ID ? "Vos" : "Cliente",
+              full_name: input.clientId === GUEST_PROFILE_ID ? "Vos" : mockClientName(input.clientId),
               avatar_url: null
             },
             provider: {

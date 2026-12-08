@@ -43,6 +43,14 @@ function readUsualHours(): UsualHours {
   }
 }
 
+// "Completá tu perfil" con los ítems concretos que faltan en vez de un
+// texto genérico (pedido de Natalia) — así se ve qué hacer, no solo que
+// falta algo.
+function joinWithY(items: string[]): string {
+  if (items.length <= 1) return items.join("");
+  return `${items.slice(0, -1).join(", ")} y ${items[items.length - 1]}`;
+}
+
 function usualHoursLabel(hours: UsualHours): string {
   const parts: string[] = [];
   if (hours.days.length) parts.push(hours.days.join(", "));
@@ -80,6 +88,12 @@ export default function ProviderProfile() {
 
   const isActive = profile?.is_provider_active;
   const currentWorkZone = guest ? guestWorkZone : details?.work_zone ?? "";
+
+  const missingProfileItems: string[] = [];
+  if (!details?.bio) missingProfileItems.push("una bio");
+  if (!currentWorkZone) missingProfileItems.push("tu zona de trabajo");
+  if (!usualHours.days.length && !usualHours.blocks.length) missingProfileItems.push("tus horarios habituales");
+  if (!gallery?.length) missingProfileItems.push("fotos de trabajos realizados");
 
   function openZonaSheet() {
     setDraftZone(currentWorkZone || WORK_ZONES[0]);
@@ -189,7 +203,11 @@ export default function ProviderProfile() {
             <Avatar name={profile.full_name} src={profile.avatar_url} size="xl" />
             <div className="flex-1">
               <p className="font-caption text-sm font-bold text-cream">{profile.full_name}</p>
-              <p className="font-tech text-xs text-cream/60">{details?.bio ? "Prestador activo" : "Completá tu perfil"}</p>
+              <p className="font-tech text-xs text-cream/60">
+                {missingProfileItems.length
+                  ? `Completá tu perfil: agregá ${joinWithY(missingProfileItems)}.`
+                  : "Prestador activo"}
+              </p>
             </div>
           </div>
 

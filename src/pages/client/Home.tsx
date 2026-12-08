@@ -173,7 +173,7 @@ export default function ClientHome() {
       )}
 
       <section className="px-6 pt-4">
-        <p className="mb-1 font-logo text-2xl font-normal text-[#070f33] dark:text-cream">Calendario</p>
+        <p className="mb-1 font-logo text-2xl font-normal text-[#070f33] dark:text-cream">Mi calendario</p>
         <div className="flex justify-between gap-1.5">
           {weekDays.map((day) => {
             const isToday = day.getTime() === today.getTime();

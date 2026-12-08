@@ -8,6 +8,7 @@ import { useServiceRequest } from "@/hooks/useServiceRequests";
 import { useApplyToRequest, useSelectApplicant } from "@/hooks/useApplications";
 import { useAuth } from "@/context/AuthContext";
 import { supabase } from "@/lib/supabaseClient";
+import { mockClientName } from "@/lib/mockApplications";
 import type { Profile } from "@/types/database";
 import { categoryLabel, specialtyLabel } from "@/lib/catalog";
 
@@ -56,9 +57,15 @@ export default function ProviderRequestDetail() {
       <BackHeader label="Solicitud" to="/prestador" />
 
       <div className="mt-4 flex items-center gap-2.5">
-        <Avatar name={client?.full_name ?? "Cliente"} src={client?.avatar_url} size="md" />
+        <Avatar
+          name={client?.full_name ?? (request.client_id.startsWith("mock-") ? mockClientName(request.client_id) : "Cliente")}
+          src={client?.avatar_url}
+          size="md"
+        />
         <div className="flex-1">
-          <p className="font-caption text-sm font-semibold text-navy dark:text-cream">{client?.full_name ?? "Cliente"}</p>
+          <p className="font-caption text-sm font-semibold text-navy dark:text-cream">
+            {client?.full_name ?? (request.client_id.startsWith("mock-") ? mockClientName(request.client_id) : "Cliente")}
+          </p>
           {request.mode === "agendado" && request.scheduled_for && (
             <p className="font-tech text-xs text-navy/50 dark:text-cream/50">
               {new Date(request.scheduled_for).toLocaleString("es-AR", { dateStyle: "short", timeStyle: "short" })}
