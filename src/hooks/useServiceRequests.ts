@@ -3,7 +3,9 @@ import { supabase } from "@/lib/supabaseClient";
 import { GUEST_PROFILE_ID } from "@/context/AuthContext";
 import { getMockServiceRequest } from "@/lib/mockConversations";
 import {
+  ensureSeedAssignedRequests,
   ensureSeedOpenRequests,
+  getAssignedRequestsForProvider,
   getOpenRequest,
   getOpenRequestsForSpecialty,
   registerOpenRequest,
@@ -156,6 +158,11 @@ export function useProviderAgenda(providerId: string | undefined) {
     queryKey: ["service-requests", "agenda", providerId],
     enabled: !!providerId,
     queryFn: async (): Promise<ServiceRequest[]> => {
+      if (providerId === GUEST_PROFILE_ID) {
+        ensureSeedAssignedRequests(providerId);
+        return getAssignedRequestsForProvider(providerId);
+      }
+
       const { data, error } = await supabase.from("service_requests").select("*").eq("provider_id", providerId);
       if (error) throw error;
       return (data ?? []) as ServiceRequest[];

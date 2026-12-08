@@ -7,7 +7,13 @@ import { NotificationBell } from "@/components/ui/NotificationBell";
 import { RoleSwitch } from "@/components/ui/RoleSwitch";
 import { useAuth } from "@/context/AuthContext";
 import { useOwnProviderDetails, useToggleAvailability } from "@/hooks/useOwnProvider";
-import { useIncomingRequests } from "@/hooks/useServiceRequests";
+import { useIncomingRequests, useProviderAgenda } from "@/hooks/useServiceRequests";
+
+const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
+// El invitado no tiene fila real en provider_details (ver AuthContext.tsx),
+// así que no hay rating_avg/rating_count de dónde leer — se muestra un
+// promedio de ejemplo para que "Resumen de actividad" no arranque vacío.
+const GUEST_RATING = { avg: 4.8, count: 12 };
 
 // Home prestador (mapa de UX 3.1 y docs/promatch_home_prestador_mockup.html).
 // El toggle de disponibilidad es el elemento hero, en verde funcional — es
@@ -29,6 +35,17 @@ export default function ProviderHome() {
   // en el fetch, no solo en la UI.
   const { data: requests } = useIncomingRequests(availableNow ? profile?.id : undefined);
 
+  const { data: agenda } = useProviderAgenda(profile?.id);
+  const now = Date.now();
+  const completedThisWeek =
+    agenda?.filter((r) => r.status === "completada" && r.completed_at && now - new Date(r.completed_at).getTime() <= WEEK_MS)
+      .length ?? 0;
+  const upcoming = (agenda ?? [])
+    .filter((r) => r.status === "aceptada" && r.scheduled_for && new Date(r.scheduled_for).getTime() > now)
+    .sort((a, b) => new Date(a.scheduled_for!).getTime() - new Date(b.scheduled_for!).getTime());
+  const ratingAvg = guest ? GUEST_RATING.avg : details?.rating_avg;
+  const ratingCount = guest ? GUEST_RATING.count : details?.rating_count;
+
   return (
     <div className="min-h-screen bg-cream dark:bg-navy-dark pb-24">
       <header className="flex items-center justify-between px-4 pt-10">
@@ -46,6 +63,24 @@ export default function ProviderHome() {
 
       <div className="px-6">
         <p className="mt-4 font-logo text-3xl font-normal text-[#070f33] dark:text-cream">{greeting}</p>
+
+        <div className="mt-3 grid grid-cols-2 gap-2">
+          <div className="rounded-2xl bg-navy/5 dark:bg-cream/5 p-3">
+            <p className="font-rounded text-2xl font-bold text-navy dark:text-cream">{completedThisWeek}</p>
+            <p className="mt-0.5 font-tech text-xs text-navy/60 dark:text-cream/60">Trabajos esta semana</p>
+          </div>
+          <div className="rounded-2xl bg-navy/5 dark:bg-cream/5 p-3">
+            <div className="flex items-center gap-1">
+              <Icon name="star-solid" className="text-lg text-[#f5a524]" />
+              <p className="font-rounded text-2xl font-bold text-navy dark:text-cream">
+                {ratingAvg ? ratingAvg.toFixed(1) : "—"}
+              </p>
+            </div>
+            <p className="mt-0.5 font-tech text-xs text-navy/60 dark:text-cream/60">
+              {ratingCount ? `${ratingCount} reseñas` : "Todavía sin reseñas"}
+            </p>
+          </div>
+        </div>
 
         <button
           onClick={() => {
@@ -123,6 +158,30 @@ export default function ProviderHome() {
             ))}
           </div>
         </div>
+
+        {!!upcoming.length && (
+          <div className="mt-4">
+            <p className="mb-2 font-logo text-2xl font-normal text-[#070f33] dark:text-cream">Próximos agendados</p>
+            <div className="space-y-2">
+              {upcoming.map((r) => (
+                <Link key={r.id} to={`/prestador/solicitudes/${r.id}`} className="block">
+                  <div className="flex items-center gap-3 rounded-xl bg-navy/5 dark:bg-cream/5 p-3">
+                    <div className="flex-1">
+                      <p className="font-tech text-base font-medium text-navy dark:text-cream capitalize">{r.specialty}</p>
+                      <p className="mt-0.5 font-tech text-xs text-navy/60 dark:text-cream/60">
+                        {r.reason_chips.join(", ")}
+                      </p>
+                    </div>
+                    <span className="flex items-center gap-1 font-tech text-xs text-navy/70 dark:text-cream/70">
+                      <Icon name="calendar" className="text-xs" />
+                      {new Date(r.scheduled_for!).toLocaleString("es-AR", { dateStyle: "short", timeStyle: "short" })}
+                    </span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
 
       <TabBar mode="provider" />

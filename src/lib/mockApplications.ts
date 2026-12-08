@@ -97,6 +97,92 @@ export function getOpenRequestsForSpecialty(specialty: string, excludeProviderId
     .sort((a, b) => new Date(b.requested_at).getTime() - new Date(a.requested_at).getTime());
 }
 
+// Pedidos ya asignados a un prestador (agenda) — se guardan en el mismo
+// store que los abiertos (registerOpenRequest no mira provider_id, solo
+// evita duplicados), pero con provider_id seteado, así no aparecen en
+// getOpenRequestsForSpecialty. Usado por "Resumen de actividad" y
+// "Próximos agendados" en provider/Home.tsx.
+export function getAssignedRequestsForProvider(providerId: string): ServiceRequest[] {
+  return [...store.values()].map((record) => record.request).filter((request) => request.provider_id === providerId);
+}
+
+let assignedSeeded = false;
+
+// Un prestador invitado recién activado no tiene trabajos reales todavía
+// — se siembran un par de "completada" (recientes, para que el resumen
+// de la semana no arranque en cero) y uno "aceptada" a futuro (para que
+// "Próximos agendados" tenga contenido), mismo criterio que
+// ensureSeedOpenRequests.
+export function ensureSeedAssignedRequests(providerId: string) {
+  if (assignedSeeded) return;
+  assignedSeeded = true;
+  const now = Date.now();
+  const day = 24 * 60 * 60 * 1000;
+
+  registerOpenRequest({
+    id: "mock-assigned-1",
+    client_id: "mock-client-3",
+    provider_id: providerId,
+    specialty: "plomeria",
+    reason_chips: ["Instalación de grifería"],
+    description: null,
+    photo_url: null,
+    location_label: "Caballito, CABA",
+    mode: "agendado",
+    status: "aceptada",
+    scheduled_for: new Date(now + 3 * day).toISOString(),
+    attempt_count: 0,
+    max_attempts: 3,
+    requested_at: new Date(now - 2 * 60 * 60 * 1000).toISOString(),
+    responded_at: new Date(now - 60 * 60 * 1000).toISOString(),
+    completed_at: null,
+    closed_at: null,
+    created_at: new Date(now - 2 * 60 * 60 * 1000).toISOString()
+  });
+
+  registerOpenRequest({
+    id: "mock-assigned-2",
+    client_id: "mock-client-4",
+    provider_id: providerId,
+    specialty: "plomeria",
+    reason_chips: ["Arreglo de pérdida"],
+    description: null,
+    photo_url: null,
+    location_label: "Palermo, CABA",
+    mode: "ahora",
+    status: "completada",
+    scheduled_for: null,
+    attempt_count: 1,
+    max_attempts: 3,
+    requested_at: new Date(now - 2 * day).toISOString(),
+    responded_at: new Date(now - 2 * day).toISOString(),
+    completed_at: new Date(now - 2 * day).toISOString(),
+    closed_at: new Date(now - 2 * day).toISOString(),
+    created_at: new Date(now - 2 * day - 60 * 60 * 1000).toISOString()
+  });
+
+  registerOpenRequest({
+    id: "mock-assigned-3",
+    client_id: "mock-client-5",
+    provider_id: providerId,
+    specialty: "plomeria",
+    reason_chips: ["Destape de cañería"],
+    description: null,
+    photo_url: null,
+    location_label: "Belgrano, CABA",
+    mode: "ahora",
+    status: "completada",
+    scheduled_for: null,
+    attempt_count: 1,
+    max_attempts: 3,
+    requested_at: new Date(now - 5 * day).toISOString(),
+    responded_at: new Date(now - 5 * day).toISOString(),
+    completed_at: new Date(now - 5 * day).toISOString(),
+    closed_at: new Date(now - 5 * day).toISOString(),
+    created_at: new Date(now - 5 * day - 60 * 60 * 1000).toISOString()
+  });
+}
+
 let seeded = false;
 
 // Un par de pedidos abiertos de ejemplo para que provider/Home.tsx tenga
