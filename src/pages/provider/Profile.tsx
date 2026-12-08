@@ -96,9 +96,12 @@ export default function ProviderProfile() {
 
           <div className="mt-3 rounded-xl bg-[#052c7c] px-3 py-1">
             <div className="flex items-center justify-between py-2">
-              <span className="flex items-center gap-1.5 font-caption text-base text-cream">
-                <Icon name="fingerprint" className="text-sm text-green-functional" />
-                Identidad verificada
+              <span className="flex flex-col">
+                <span className="flex items-center gap-1.5 font-caption text-base text-cream">
+                  <Icon name="fingerprint" className="text-sm text-green-functional" />
+                  Identidad verificada
+                </span>
+                <span className="ml-5 font-tech text-[10px] text-cream/50">Validado con RENAPER</span>
               </span>
               {profile.identity_verified ? (
                 <Icon name="check" className="text-sm text-green-functional" />
@@ -108,9 +111,12 @@ export default function ProviderProfile() {
             </div>
             <div className="h-px bg-cream/10" />
             <div className="flex items-center justify-between py-2">
-              <span className="flex items-center gap-1.5 font-caption text-base text-cream">
-                <Icon name="file-invoice" className="text-sm text-amber-700" />
-                Situación fiscal
+              <span className="flex flex-col">
+                <span className="flex items-center gap-1.5 font-caption text-base text-cream">
+                  <Icon name="file-invoice" className="text-sm text-amber-700" />
+                  Situación fiscal
+                </span>
+                <span className="ml-5 font-tech text-[10px] text-cream/50">Validado con ARCA</span>
               </span>
               {profile.fiscal_status === "aprobado" ? (
                 <Icon name="check" className="text-sm text-green-functional" />

@@ -70,6 +70,12 @@ export default function ProviderProfile() {
               <p className="font-caption text-xs text-cream/60">
                 {specialtyLabel(provider.specialties[0])} · {provider.work_zone}
               </p>
+              {provider.profile.identity_verified && (
+                <p className="mt-0.5 flex items-center gap-1 font-tech text-[10px] text-cream/50">
+                  <Icon name="shield-check" className="text-xs text-green-functional" />
+                  Identidad verificada con RENAPER
+                </p>
+              )}
               {ratingCount > 0 && (
                 <p className="font-tech text-xs text-[#bce1fc]">
                   {ratingAvg.toFixed(1)} <Icon name="star-solid" /> · {ratingCount} reseñas
