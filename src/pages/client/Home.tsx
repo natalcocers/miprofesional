@@ -74,6 +74,34 @@ export default function ClientHome() {
       </div>
 
       <section className="px-6 pt-4">
+        <p className="mb-2 font-logo text-2xl font-normal text-[#070f33] dark:text-cream">Cómo funciona</p>
+        <div className="grid grid-cols-3 gap-2">
+          <div className="rounded-2xl bg-navy/5 dark:bg-cream/5 p-3 text-center">
+            <Icon name="message" className="text-xl text-navy dark:text-cream" />
+            <p className="mt-1.5 font-tech text-xs text-navy dark:text-cream">Contás tu problema</p>
+          </div>
+          <div className="rounded-2xl bg-navy/5 dark:bg-cream/5 p-3 text-center">
+            <Icon name="user-search" className="text-xl text-navy dark:text-cream" />
+            <p className="mt-1.5 font-tech text-xs text-navy dark:text-cream">Profesionales se postulan</p>
+          </div>
+          <div className="rounded-2xl bg-navy/5 dark:bg-cream/5 p-3 text-center">
+            <Icon name="circle-check" className="text-xl text-navy dark:text-cream" />
+            <p className="mt-1.5 font-tech text-xs text-navy dark:text-cream">Elegís con quién seguir</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="px-6 pt-4">
+        <div className="flex items-center gap-3 rounded-2xl bg-[#052c7c] p-4">
+          <Icon name="shield-check" className="text-2xl shrink-0 text-[#bce1fc]" />
+          <p className="font-tech text-xs leading-relaxed text-cream/80">
+            Profesionales verificados, con reseñas reales de otros usuarios. Por ahora, en Palermo, Belgrano y
+            Caballito.
+          </p>
+        </div>
+      </section>
+
+      <section className="px-6 pt-4">
         <p className="mb-1 font-logo text-2xl font-normal text-[#070f33] dark:text-cream">¿Qué necesitás resolver hoy?</p>
         <div className="grid grid-cols-2 gap-3">
           {oficios.map((sp) => (
@@ -101,6 +129,21 @@ export default function ClientHome() {
           ))}
         </div>
       </section>
+
+      {!profile?.is_provider_active && (
+        <section className="px-6 pt-4">
+          <Link
+            to="/prestador/perfil"
+            className="flex items-center gap-3 rounded-2xl border-2 border-dashed border-navy/20 dark:border-cream/20 p-4"
+          >
+            <Icon name="briefcase" className="text-xl shrink-0 text-navy dark:text-cream" />
+            <div>
+              <p className="font-caption text-sm font-bold text-navy dark:text-cream">¿Sos profesional del hogar?</p>
+              <p className="font-tech text-xs text-navy/60 dark:text-cream/60">Sumate y conectate cuando quieras recibir pedidos.</p>
+            </div>
+          </Link>
+        </section>
+      )}
 
       <section className="px-6 pt-4">
         <p className="mb-1 font-logo text-2xl font-normal text-[#070f33] dark:text-cream">Calendario</p>
