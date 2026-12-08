@@ -2,33 +2,85 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { TabBar } from "@/components/layout/TabBar";
 import { BackHeader } from "@/components/layout/BackHeader";
+import { BottomSheet } from "@/components/ui/BottomSheet";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { Avatar } from "@/components/ui/Avatar";
 import { useAuth } from "@/context/AuthContext";
-import { useOwnProviderDetails, useActivateProviderMode } from "@/hooks/useOwnProvider";
+import { useOwnProviderDetails, useActivateProviderMode, useUpdateWorkZone } from "@/hooks/useOwnProvider";
 import { useSubscription } from "@/hooks/useSubscription";
 import { useProviderGallery } from "@/hooks/useGallery";
 import { supabase } from "@/lib/supabaseClient";
 
+// Las 3 zonas de lanzamiento (ver mockProviders.ts) — se eligen de una
+// lista en vez de texto libre, para no permitir zonas fuera de cobertura.
+const WORK_ZONES = ["Palermo, CABA", "Belgrano, CABA", "Caballito, CABA"];
+// "Horarios habituales" todavía no tiene tabla propia (ver comentario más
+// abajo) — se guarda en localStorage como preferencia liviana, no como
+// dato real del backend.
+const HOUR_BLOCKS = ["Mañana", "Tarde", "Noche", "Fines de semana"];
+const GUEST_WORK_ZONE_KEY = "pm_guest_work_zone";
+const USUAL_HOURS_KEY = "pm_usual_hours";
+
 // Perfil profesional editable (mapa de UX 3.3, docs/promatch_perfil_prestador_editable_mockup.html).
 // Separación clara entre lo editable y los estados de confianza de solo
-// lectura. La edición inline de especialidades/zona/horarios queda para
-// una próxima pasada — acá se activa el modo prestador y se muestra todo
-// con datos reales; "Horarios habituales" no tiene tabla propia todavía
-// (solo bio/zona en provider_details), así que se marca honestamente sin
-// dato en vez de inventar un horario.
+// lectura. La edición inline de especialidades queda para una próxima
+// pasada — acá se activa el modo prestador y se muestra todo con datos
+// reales; "Horarios habituales" no tiene tabla propia todavía (solo
+// bio/zona en provider_details), así que se guarda solo como preferencia
+// local en vez de inventar una columna.
 export default function ProviderProfile() {
   const { profile, refreshProfile, guest, activateGuestProviderMode } = useAuth();
   const { data: details } = useOwnProviderDetails(profile?.id);
   const { data: subscription } = useSubscription(profile?.id);
   const { data: gallery } = useProviderGallery(profile?.id);
   const activate = useActivateProviderMode();
+  const updateWorkZone = useUpdateWorkZone();
   const [bio, setBio] = useState("");
   const [workZone, setWorkZone] = useState("");
 
+  const [guestWorkZone, setGuestWorkZone] = useState(() => localStorage.getItem(GUEST_WORK_ZONE_KEY) ?? "");
+  const [usualHours, setUsualHours] = useState<string[]>(() => {
+    const raw = localStorage.getItem(USUAL_HOURS_KEY);
+    return raw ? raw.split(",").filter(Boolean) : [];
+  });
+  const [sheet, setSheet] = useState<"zona" | "horarios" | null>(null);
+  const [draftZone, setDraftZone] = useState("");
+  const [draftHours, setDraftHours] = useState<string[]>([]);
+
   const isActive = profile?.is_provider_active;
+  const currentWorkZone = guest ? guestWorkZone : details?.work_zone ?? "";
+
+  function openZonaSheet() {
+    setDraftZone(currentWorkZone || WORK_ZONES[0]);
+    setSheet("zona");
+  }
+
+  function openHorariosSheet() {
+    setDraftHours(usualHours);
+    setSheet("horarios");
+  }
+
+  function toggleDraftHour(block: string) {
+    setDraftHours((current) => (current.includes(block) ? current.filter((h) => h !== block) : [...current, block]));
+  }
+
+  async function saveZona() {
+    if (guest) {
+      localStorage.setItem(GUEST_WORK_ZONE_KEY, draftZone);
+      setGuestWorkZone(draftZone);
+    } else if (profile) {
+      await updateWorkZone.mutateAsync({ profileId: profile.id, workZone: draftZone });
+    }
+    setSheet(null);
+  }
+
+  function saveHorarios() {
+    localStorage.setItem(USUAL_HOURS_KEY, draftHours.join(","));
+    setUsualHours(draftHours);
+    setSheet(null);
+  }
 
   async function handleActivate() {
     if (!profile) return;
@@ -140,21 +192,27 @@ export default function ProviderProfile() {
           </div>
 
           <div className="mt-3 divide-y divide-cream/10 rounded-xl bg-[#052c7c]">
-            <div className="flex items-center justify-between px-3 py-3">
+            <button onClick={openZonaSheet} className="flex w-full items-center justify-between px-3 py-3">
               <span className="flex items-center gap-1.5 font-caption text-base text-cream">
                 <Icon name="map-pin" className="text-cream" />
                 Zona de trabajo
               </span>
-              <span className="font-tech text-xs text-cream/60">{details?.work_zone || "No configurado"}</span>
-            </div>
+              <span className="flex items-center gap-1 font-tech text-xs text-cream/60">
+                {currentWorkZone || "No configurado"}
+                <Icon name="chevron-right" className="text-cream/40" />
+              </span>
+            </button>
 
-            <div className="flex items-center justify-between px-3 py-3">
+            <button onClick={openHorariosSheet} className="flex w-full items-center justify-between px-3 py-3">
               <span className="flex items-center gap-1.5 font-caption text-base text-cream">
                 <Icon name="clock" className="text-cream" />
                 Horarios habituales
               </span>
-              <span className="font-tech text-xs text-cream/60">No configurado</span>
-            </div>
+              <span className="flex items-center gap-1 font-tech text-xs text-cream/60">
+                {usualHours.length ? usualHours.join(" · ") : "No configurado"}
+                <Icon name="chevron-right" className="text-cream/40" />
+              </span>
+            </button>
 
             <Link to="/prestador/suscripcion" className="flex items-center justify-between px-3 py-3">
               <span className="flex items-center gap-1.5 font-caption text-base text-cream">
@@ -193,6 +251,55 @@ export default function ProviderProfile() {
             )}
           </div>
         </>
+      )}
+
+      {sheet === "zona" && (
+        <BottomSheet title="Zona de trabajo" onClose={() => setSheet(null)}>
+          <div className="flex flex-wrap gap-2">
+            {WORK_ZONES.map((zone) => (
+              <button
+                key={zone}
+                onClick={() => setDraftZone(zone)}
+                className={`rounded-pill px-3.5 py-2 font-tech text-xs ${
+                  draftZone === zone
+                    ? "bg-navy text-cream"
+                    : "border-2 border-navy/15 dark:border-cream/15 bg-cream dark:bg-navy-dark text-navy dark:text-cream"
+                }`}
+              >
+                {zone}
+              </button>
+            ))}
+          </div>
+          <Button className="mt-6 w-full" onClick={saveZona} disabled={updateWorkZone.isPending}>
+            {updateWorkZone.isPending ? "Guardando..." : "Guardar"}
+          </Button>
+        </BottomSheet>
+      )}
+
+      {sheet === "horarios" && (
+        <BottomSheet title="Horarios habituales" onClose={() => setSheet(null)}>
+          <div className="flex flex-wrap gap-2">
+            {HOUR_BLOCKS.map((block) => {
+              const selected = draftHours.includes(block);
+              return (
+                <button
+                  key={block}
+                  onClick={() => toggleDraftHour(block)}
+                  className={`rounded-pill px-3.5 py-2 font-tech text-xs ${
+                    selected
+                      ? "bg-navy text-cream"
+                      : "border-2 border-navy/15 dark:border-cream/15 bg-cream dark:bg-navy-dark text-navy dark:text-cream"
+                  }`}
+                >
+                  {block}
+                </button>
+              );
+            })}
+          </div>
+          <Button className="mt-6 w-full" onClick={saveHorarios}>
+            Guardar
+          </Button>
+        </BottomSheet>
       )}
 
       <TabBar mode="provider" />
