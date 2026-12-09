@@ -1,8 +1,9 @@
-import { useState, type FormEvent } from "react";
+import { useState, type FormEvent, type MouseEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/lib/supabaseClient";
 import { useAuth } from "@/context/AuthContext";
 import { Button } from "@/components/ui/Button";
+import { useCircleTransition, CIRCLE_TRANSITION_DURATION_MS } from "@/context/CircleTransitionContext";
 import logoCeleste from "@/assets/logo-celeste.png";
 
 // Login/registro único (mapa de UX, arquitectura general): misma pantalla
@@ -10,6 +11,7 @@ import logoCeleste from "@/assets/logo-celeste.png";
 export default function Login() {
   const navigate = useNavigate();
   const { enterAsGuest } = useAuth();
+  const { trigger } = useCircleTransition();
   const [mode, setMode] = useState<"login" | "signup">("login");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -108,9 +110,18 @@ export default function Login() {
 
         <button
           type="button"
-          onClick={() => {
-            enterAsGuest();
-            navigate("/");
+          onClick={(e: MouseEvent) => {
+            const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            if (reduceMotion) {
+              enterAsGuest();
+              navigate("/");
+              return;
+            }
+            trigger(e.clientX, e.clientY);
+            setTimeout(() => {
+              enterAsGuest();
+              navigate("/");
+            }, CIRCLE_TRANSITION_DURATION_MS / 2);
           }}
           className="w-full text-center font-tech text-sm font-bold text-navy/60 underline"
         >
