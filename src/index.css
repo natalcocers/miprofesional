@@ -159,6 +159,30 @@
   animation: pm-circle-reveal 0.7s ease-in-out both;
 }
 
+/* Tarjetita de Login "dándose la vuelta" al llegar desde Bienvenida
+   (Onboarding.tsx → Login.tsx, pedido de Natalia): gira sobre su eje
+   vertical como si la carta se diera vuelta para mostrar el otro lado
+   (iniciar sesión / crear cuenta), con un pequeño rebote al final para
+   que se sienta "friendly" en vez de mecánico. */
+@keyframes pm-card-flip {
+  0% {
+    transform: perspective(1200px) rotateY(-100deg);
+    opacity: 0;
+  }
+  60% {
+    transform: perspective(1200px) rotateY(10deg);
+    opacity: 1;
+  }
+  100% {
+    transform: perspective(1200px) rotateY(0deg);
+    opacity: 1;
+  }
+}
+
+.pm-card-flip {
+  animation: pm-card-flip 0.65s cubic-bezier(0.25, 0.8, 0.4, 1) both;
+}
+
 /* Mapa (ProvidersMap.tsx) en duotone navy/accent — los colores exactos de
    marca (docs/promatch-brand-brief.md), no una aproximación con hue-rotate
    (versión anterior, quedaba sobresaturada). El filtro SVG que define los

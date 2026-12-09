@@ -50,7 +50,7 @@ export default function Login() {
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} className="w-full max-w-sm space-y-4 rounded-2xl bg-cream p-6">
+      <form onSubmit={handleSubmit} className="pm-card-flip w-full max-w-sm space-y-4 rounded-2xl bg-cream p-6">
         <div className="flex rounded-pill bg-navy/5 p-1">
           <button
             type="button"
