@@ -137,7 +137,7 @@ export default function ClientProfile() {
             <Icon name="moon" className="text-cream" />
             Modo oscuro
           </span>
-          <Switch checked={theme === "dark"} onChange={toggleTheme} label="Modo oscuro" />
+          <Switch checked={theme === "dark"} onChange={toggleTheme} label="Modo oscuro" withCircleTransition />
         </div>
 
         <div className="flex items-center justify-between px-3 py-3">
