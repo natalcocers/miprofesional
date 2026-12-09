@@ -77,6 +77,21 @@
 
   body {
     font-family: var(--font-tech), system-ui, sans-serif;
+    /* La app se usa como si fuera nativa (tocar, no leer texto corrido) —
+       sin esto, un click con mínimo arrastre selecciona texto y deja ver
+       el cursor de selección en cualquier parte (pedido de Natalia). Los
+       campos donde sí hace falta escribir/seleccionar quedan exceptuados
+       abajo. */
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  input,
+  textarea,
+  [contenteditable="true"] {
+    -webkit-user-select: text;
+    user-select: text;
   }
 
   h1,
